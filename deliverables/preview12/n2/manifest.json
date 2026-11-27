@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\00 交付物总览与验收对照.docx",
+  "sourceSha256": "98166a2cfc414031a0b8673e23cbb0d68c1955d8ad975bb3196a69b38dd6b667",
+  "dpi": 110,
+  "pageCount": 2,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview12\\n2\\page-0001.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 76970
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview12\\n2\\page-0002.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 67911
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

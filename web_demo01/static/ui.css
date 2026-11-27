@@ -1,0 +1,113 @@
+/* 三个页面共用的可用性补丁。
+   只解决「看不见焦点 / 点不中 / 不知道在等什么 / 字太淡」这几类问题，不写业务样式，
+   免得和 tailwind 的任意值类抢优先级。加载顺序放在各页 <style> 之后。 */
+
+/* 1. 键盘焦点：原来所有控件都没有焦点样式，Tab 走一遍完全看不出停在哪 */
+:focus-visible { outline: 2px solid var(--accent1, #22d3ee); outline-offset: 2px; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible), input:focus:not(:focus-visible),
+select:focus:not(:focus-visible), textarea:focus:not(:focus-visible) { outline: none; }
+
+/* 2. 系统开了「减少动态效果」就别再动 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3. 只给读屏软件的文本；跳转链接聚焦时才现身 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only:focus { position: fixed; top: 8px; left: 8px; z-index: 100; width: auto; height: auto; margin: 0; padding: 8px 14px; clip: auto; border-radius: 10px; background: #101822; color: #cffafe; font-size: 13px; font-weight: 700; }
+
+/* 4. 对比度：深色底上 slate-500/600/700 分别只有 3.4 / 2.6 / 2.2:1，
+      10~12px 的说明文字基本读不清。三档整体提亮到 5.6 / 5.6 / 5.3:1，
+      并保持 500 > 600 > 700 的明度次序，原来「越次要越暗」的层次不会乱。 */
+[class~="text-slate-500"] { color: #8b97a9 !important; }
+[class~="text-slate-600"] { color: #8390a2 !important; }
+[class~="text-slate-700"] { color: #7f8c9f !important; }
+
+/* 5. 请求进行中的细进度条：建模 / 拆镜 / 部署这类长请求期间，页面原来一点动静都没有 */
+#uiProgress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: var(--accent1, #22d3ee); box-shadow: 0 0 8px var(--accent1, #22d3ee);
+  opacity: 0; z-index: 90; pointer-events: none;
+  transition: width .25s ease, opacity .25s ease;
+}
+#uiProgress.on { width: 65%; opacity: 1; }
+#uiProgress.done { width: 100%; opacity: 0; }
+
+/* 6. 表单校验：红框 + 一行说明，不弹窗打断填写 */
+[aria-invalid="true"] { border-color: #f87171 !important; box-shadow: 0 0 0 1px rgba(248, 113, 113, .35); }
+.ui-field-error { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; line-height: 1.5; color: #fca5a5; }
+
+/* 7. 触摸设备专用：Windows 桌面（鼠标/触控板）主指针是 fine，这一整块不会命中。
+      pointer 与 any-pointer 的区别：触屏笔记本接鼠标时 pointer:coarse 为 false，
+      正是我们要的——用鼠标时保持紧凑排版，用手指时才放大。 */
+@media (pointer: coarse) {
+  [class~="text-[10px]"], [class~="text-[11px]"] { font-size: 12px !important; line-height: 1.5 !important; }
+  button, a, [role="button"], input, select, textarea { touch-action: manipulation; }
+  /* 卡片里那排 20×20 / 24×24 的图标按钮（删资产、换参考图、翻候选帧）手指按不中，
+     这里把盒子本身撑到 32px —— 比透明伪元素可靠，也不会盖住旁边的按钮。 */
+  button[class*="h-5"][class*="w-5"], button[class*="h-6"][class*="w-6"] { min-width: 32px; min-height: 32px; }
+  /* 搭建台顶栏那排 text-xs 按钮只有 30px 高，手指容易点偏 */
+  body[data-page="builder"] header button, body[data-page="builder"] header a { min-height: 34px; }
+  /* 流程搭建台：触摸小屏时左侧模块库改成横向工具条，别整块立在画布上面 */
+  body[data-page="builder"] .wf-lib { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+}
+
+/* 8. 小屏布局（<=767px，手机/竖屏平板）。
+      桌面窗口哪怕拖到 800px 宽也保持三栏 —— 之前断点写在 1023px，
+      笔记本 1366 屏开 125% 缩放（约 1093 CSS px）或者窗口不最大化时会误触发，所以收紧到 767。 */
+@media (max-width: 767px) {
+  /* 流程搭建台：三栏改纵向，参数栏折到画布下方（390px 宽时画布原来只剩 90px 可用） */
+  body[data-page="builder"] .wf-split { flex-direction: column; }
+  body[data-page="builder"] .wf-lib { width: 100%; max-height: 30vh; }
+  body[data-page="builder"] .wf-side { width: 100%; max-height: 46vh; }
+  body[data-page="builder"] #stage { bottom: 64px; }
+  /* 项目首页：顶栏那排导航原来不换行，把整页最小宽度撑到 600px */
+  body[data-page="home"] .home-head { padding-left: 16px; padding-right: 16px; }
+  body[data-page="home"] .home-head > div { flex-wrap: wrap; row-gap: 10px; }
+  body[data-page="home"] .home-nav { flex-wrap: wrap; row-gap: 8px; min-width: 0; }
+  body[data-page="home"] .home-main { padding-left: 16px; padding-right: 16px; padding-top: 28px; }
+  body[data-page="home"] .home-titlerow { flex-direction: column; align-items: stretch; gap: 16px; }
+  body[data-page="home"] .home-titlerow h1 { font-size: 1.65rem; line-height: 1.25; }
+  body[data-page="home"] .home-hero { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="home"] .home-hero > #featured { min-height: 230px; padding: 22px; }
+  body[data-page="home"] .home-hero > #featured h2 { font-size: 1.5rem; }
+}
+
+/* 9. 按钮忙碌态：点了没反应是最容易让人重复点击的地方。
+      只加透明度和转圈，不动 disabled 语义，业务里的判断逻辑一律不碰。 */
+.ui-loading { position: relative; pointer-events: none; opacity: .72; }
+.ui-loading::after {
+  content: ""; position: absolute; right: 9px; top: 50%;
+  width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .3); border-top-color: currentColor;
+  animation: uiSpin .7s linear infinite;
+}
+@keyframes uiSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ui-loading::after { animation: none; } }
+
+/* 10. 空状态：原来只有一行灰字，分不清是「没有」还是「还没加载完」。
+       统一成图标 + 主文案 + 一句怎么办，并且留出后续放按钮的位置。 */
+.ui-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 40px 16px; text-align: center;
+}
+.ui-empty > iconify-icon { color: #4b5563; }
+.ui-empty-t { font-size: 13px; font-weight: 600; color: #cbd5e1; }
+.ui-empty-d { max-width: 34ch; font-size: 12px; line-height: 1.6; color: #7b8798; }
+.ui-empty .ui-empty-act { margin-top: 4px; }
+
+/* 11. 骨架屏：首屏数据回来之前先占位，避免页面从空白跳成满屏内容 */
+.ui-skel { border-radius: 8px; background: linear-gradient(90deg, #161a24 25%, #1e2331 37%, #161a24 63%);
+  background-size: 400% 100%; animation: uiShimmer 1.3s ease-in-out infinite; }
+@keyframes uiShimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .ui-skel { animation: none; background: #1a1f2b; } }
+
+/* 12. 「直接合成」自己就是进度条：disabled 那层 opacity 会把填充糊掉，进度态按满不透明放。
+       宽度也在这里定住，免得「过渡 3/12 45%」这类文字把按钮撑得一跳一跳。 */
+body[data-page="index"] #btnConcat[data-busy] { min-width: 176px; opacity: 1; cursor: progress; }

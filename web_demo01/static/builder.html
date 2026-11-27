@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html class="w-full min-h-full bg-[#080a10] text-slate-100" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>流程搭建台 · AI 视频导演台</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<script src="/static/vendor/tailwind.js"></script>
+<script src="/static/vendor/iconify-icon.min.js"></script>
+<style>
+  html,body{height:100%;overflow:hidden}
+  /* ---- 画布：网格底 + 缩放平移 ---- */
+  /* 画布里全是绝对定位的节点，必须显式给高度，否则整块塌成 0（节点渲染了却看不见） */
+  #stage{position:absolute;left:0;right:0;top:0;bottom:36px;overflow:hidden;cursor:grab;
+    background-color:#090b12;
+    background-image:radial-gradient(circle, rgba(255,255,255,.14) 1px, transparent 1px);
+    background-size:24px 24px}
+  #stage.panning{cursor:grabbing}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0}
+  #wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+  #wires path.wire{pointer-events:stroke;cursor:pointer}
+  #wires path.wire:hover{stroke-width:4}
+  /* ---- 节点 ---- */
+  .node{position:absolute;width:252px;border-radius:12px;border:1px solid rgba(255,255,255,.13);
+    background:#111520;box-shadow:0 8px 26px rgba(0,0,0,.5);user-select:none}
+  .node.sel{border-color:rgba(34,211,238,.85);box-shadow:0 0 0 3px rgba(34,211,238,.16),0 8px 26px rgba(0,0,0,.5)}
+  .node-hd{display:flex;align-items:center;gap:7px;padding:7px 8px 7px 10px;font-size:12px;font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,.08);border-radius:11px 11px 0 0;cursor:grab}
+  .node-hd .ttl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .node-x{width:18px;height:18px;line-height:16px;text-align:center;border-radius:5px;color:#94a3b8;font-size:13px}
+  .node-x:hover{background:rgba(244,63,94,.2);color:#fda4af}
+  .node-in{position:relative;display:flex;align-items:center;height:20px;padding-left:14px;font-size:11px;color:#94a3b8}
+  .node-out{position:relative;display:flex;align-items:center;justify-content:flex-end;height:22px;
+    padding-right:14px;font-size:11px;color:#67e8f9;border-top:1px solid rgba(255,255,255,.06)}
+  /* 端口要一眼看得见：深色描边 + 亮芯，悬停放大，能接的时候整圈发光 */
+  .dot{position:absolute;width:15px;height:15px;box-sizing:border-box;border-radius:50%;
+    border:3px solid #05070c;background:#7b8798;top:50%;margin-top:-7.5px;cursor:crosshair;
+    transition:transform .1s,box-shadow .1s,background .1s}
+  .node-in .dot{left:-8px}
+  .node-out .dot{right:-8px;background:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.5)}
+  .node-out.video .dot{background:#a78bfa;box-shadow:0 0 0 1px rgba(167,139,250,.5)}
+  .dot:hover{transform:scale(1.45)}
+  .node-in.hot{color:#67e8f9}
+  .node-in.hot .dot{background:#22d3ee;box-shadow:0 0 0 5px rgba(34,211,238,.3),0 0 10px rgba(34,211,238,.6)}
+  .node:hover .dot{transform:scale(1.2)}
+  .node:hover .node-in .dot{background:#94a3b8}
+  .node-body{padding:7px 10px 9px;display:flex;flex-direction:column;gap:6px}
+  .wl{display:block;font-size:10px;color:#7c8798;margin-bottom:3px}
+  .wf-in{width:100%;border-radius:7px;border:1px solid rgba(255,255,255,.13);background:#0a0d15;
+    padding:5px 7px;font-size:11px;color:#e2e8f0;outline:none;box-sizing:border-box}
+  .wf-in:focus{border-color:rgba(34,211,238,.6)}
+  textarea.wf-in{resize:vertical;min-height:52px;line-height:1.5}
+  .row2{display:flex;gap:6px}
+  .row2 > label{flex:1;min-width:0}
+  .chk{display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1}
+  /* ---- 模块库 ---- */
+  .lib{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.08);cursor:grab;background:rgba(255,255,255,.03)}
+  .lib:hover{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.07)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+</style>
+<link rel="stylesheet" href="/static/ui.css"/>
+</head>
+<body data-page="builder">
+<a href="#main" class="sr-only">跳到主要内容</a>
+<div id="uiProgress"></div>
+<div class="flex h-full flex-col">
+
+  <header class="flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-[#0d1019] px-4">
+    <div class="flex items-center gap-3">
+      <a href="/" class="grid h-9 w-9 place-items-center rounded-lg bg-cyan-400 text-[#08101c]" title="返回首页">
+        <iconify-icon icon="solar:clapperboard-play-bold" width="20"></iconify-icon></a>
+      <div class="h-6 w-px bg-white/10"></div>
+      <div>
+        <div class="text-sm font-semibold">流程搭建台</div>
+        <p class="text-[11px] text-slate-500">拖模块连线 · 在节点上直接改参数</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="status" class="mr-2 text-xs text-slate-500">ComfyUI 检查中…</span>
+      <button id="btnFit" class="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/5">适应视图</button>
+      <button id="btnDemo" class="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/5">示例</button>
+      <button id="btnClear" class="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/5">清空</button>
+      <button id="btnExport" class="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/5">
+        <iconify-icon class="mr-1" icon="solar:export-bold"></iconify-icon>存到工作流列表</button>
+      <button id="btnRun" class="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-[#08101c] hover:bg-cyan-300">
+        <iconify-icon class="mr-1" icon="solar:play-bold"></iconify-icon>运行</button>
+    </div>
+  </header>
+
+  <div class="wf-split flex min-h-0 flex-1">
+    <aside class="wf-lib flex w-[248px] shrink-0 flex-col border-r border-white/10 bg-[#0d1019]">
+      <div class="border-b border-white/10 p-3">
+        <p class="mb-2 text-[11px] font-medium tracking-wider text-slate-500">一句话搭建</p>
+        <textarea id="nlText" rows="3" aria-label="用一句话描述要生成的流程" class="wf-in resize-none" placeholder="例：画一张雪中小木屋，1024x768，写实电影感"></textarea>
+        <button id="btnParse" class="mt-2 w-full rounded-lg bg-cyan-400/90 py-2 text-xs font-semibold text-[#08101c] hover:bg-cyan-300">搭出来</button>
+        <p class="mt-2 text-[10px] leading-4 text-slate-500">纯规则解析，不调用任何大模型</p>
+      </div>
+      <div class="min-h-0 flex-1 overflow-y-auto p-3" id="palette"></div>
+    </aside>
+
+    <main id="main" class="relative min-w-0 flex-1">
+      <div id="stage">
+        <div id="world"><svg id="wires"></svg></div>
+        <div id="empty" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-600">
+          <iconify-icon icon="solar:widget-add-bold" width="36"></iconify-icon>
+          <p class="text-sm">从左边把模块拖进来</p>
+          <p class="text-xs">或者点右上角「示例」，直接看一份能跑的流程</p>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-3 border-t border-white/10 bg-[#0b0e17]/90 px-4 py-2 text-[11px] text-slate-400">
+        <span class="shrink-0 text-slate-500">流程</span>
+        <span id="chain" class="truncate">（空）</span>
+        <span id="hint" class="ml-auto shrink-0 text-slate-500">拖右边圆点到左边圆点连线（也可以先点右边、再点左边）</span>
+      </div>
+    </main>
+
+    <aside class="wf-side flex w-[300px] shrink-0 flex-col border-l border-white/10 bg-[#0d1019]">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <span class="text-sm font-semibold">运行</span>
+        <span id="jobStep" role="status" aria-live="polite" class="text-[11px] text-slate-500"></span>
+      </div>
+      <div id="result" role="status" aria-live="polite" class="min-h-0 flex-1 overflow-y-auto p-4 text-[11px] leading-5 text-slate-400">
+        <div class="ui-empty">
+          <iconify-icon icon="solar:play-circle-bold" width="28"></iconify-icon>
+          <p class="ui-empty-t">还没有运行</p>
+          <p class="ui-empty-d">从左边拖模块、连好线，再点右上角「运行」。出图和出片会按步骤显示在这里。</p>
+        </div>
+      </div>
+      <div id="tips" class="max-h-[190px] shrink-0 overflow-y-auto border-t border-white/10 p-4 text-[11px] leading-5 text-amber-200/80"></div>
+    </aside>
+  </div>
+</div>
+<script src="/static/ui.js"></script>
+<script src="/static/builder.js"></script>
+</body>
+</html>

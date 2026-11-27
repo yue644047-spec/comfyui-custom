@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"/><title>原型自检</title></head>
+<body style="margin:0;background:#111;color:#ddd;font:12px Consolas,monospace">
+<div id="log" style="padding:8px"></div>
+<script>
+var pages = ['overview','script','storyboard','shot','assets','three-d','jobs','deliver','settings'];
+var loaded = {};
+pages.forEach(function (p) {
+  var f = document.createElement('iframe');
+  f.id = 'f_' + p;
+  f.style.cssText = 'width:1440px;height:900px;border:1px solid #333;display:block';
+  f.src = p + '.html';
+  f.addEventListener('load', function () { loaded[p] = true; });
+  document.body.appendChild(f);
+});
+window.__ready = function () { return pages.every(function (p) { return loaded[p]; }); };
+</script>
+</body>
+</html>

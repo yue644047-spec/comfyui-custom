@@ -1,0 +1,17 @@
+包: D:\app\comfyui\migration\update_20261118.zip
+大小: 126.2 KB
+内容: 代码改动（画布「生成六视图」按钮 + 生产流程面板补第 2 步 + 出关键帧提示修正；make_package.ps1 加 /XJ）
+解压: 解到项目根目录，覆盖 web\static\ 下两个文件；刷新导演台页面即可，不用重启服务
+依赖: 没有新依赖，后端也没改（web\app.py 与 update_20261113 里那一份逐字节一致，所以不在包里）
+
+包含:
+   359.0 KB  2026-11-17 02:40  web/static/app.js
+   102.4 KB  2026-11-17 02:34  web/static/index.html
+     1.3 KB  2026-11-18 08:49  make_package.ps1
+
+不带: 项目存档（web\projects\*.json）、工作流（user\default\workflows）、日志、SQLite —— 项目数据请在源机自行同步
+
+验证:
+  - node --check web\static\app.js 通过；python -m py_compile web\app.py 通过
+  - 导演台实测：工具栏「资产补图」右侧有「生成六视图」；右侧生产流程为 5 步（拆资产 / 出六视图 / 出关键帧 / 出片段 / 合成成品）
+  - 资产都没底图时点按钮会提示「先点『资产补图』出图，再点一张设为底图」

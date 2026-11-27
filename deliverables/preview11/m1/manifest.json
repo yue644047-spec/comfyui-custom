@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\05 显存与耗时实测矩阵与排产规则.docx",
+  "sourceSha256": "a9a026b5db3f22582c69ac6a6cd1b9507cad8c1e3c80a2151b2bf08b6e52ac83",
+  "dpi": 110,
+  "pageCount": 4,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview11\\m1\\page-0001.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 86825
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview11\\m1\\page-0002.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 83675
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "path": "D:\\app\\comfyui\\deliverables\\preview11\\m1\\page-0003.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 78814
+    },
+    {
+      "index": 4,
+      "page": 4,
+      "path": "D:\\app\\comfyui\\deliverables\\preview11\\m1\\page-0004.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 57612
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

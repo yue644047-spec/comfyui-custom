@@ -13,6 +13,36 @@ from pydantic import (
 )
 
 
+def _split_tags_query(v):
+    """Accept "a,b,c" or ["a","b"] for the tag filter query params."""
+    if v is None:
+        return []
+    if isinstance(v, str):
+        return [t.strip() for t in v.split(",") if t.strip()]
+    if isinstance(v, list):
+        out: list[str] = []
+        for item in v:
+            if isinstance(item, str):
+                out.extend([t.strip() for t in item.split(",") if t.strip()])
+        return out
+    return v
+
+
+def _parse_metadata_query(v):
+    """Accept a JSON string (query param) or an already-parsed dict."""
+    if v is None or isinstance(v, dict):
+        return v
+    if isinstance(v, str) and v.strip():
+        try:
+            parsed = json.loads(v)
+        except Exception as e:
+            raise ValueError(f"metadata_filter must be JSON: {e}") from e
+        if not isinstance(parsed, dict):
+            raise ValueError("metadata_filter must be a JSON object")
+        return parsed
+    return None
+
+
 class UploadError(Exception):
     """Error during upload parsing with HTTP status and code."""
 
@@ -80,33 +110,12 @@ class ListAssetsQuery(BaseModel):
     )
     @classmethod
     def _split_csv_tags(cls, v):
-        # Accept "a,b,c" or ["a","b"] (we are liberal in what we accept)
-        if v is None:
-            return []
-        if isinstance(v, str):
-            return [t.strip() for t in v.split(",") if t.strip()]
-        if isinstance(v, list):
-            out: list[str] = []
-            for item in v:
-                if isinstance(item, str):
-                    out.extend([t.strip() for t in item.split(",") if t.strip()])
-            return out
-        return v
+        return _split_tags_query(v)
 
     @field_validator("metadata_filter", mode="before")
     @classmethod
     def _parse_metadata_json(cls, v):
-        if v is None or isinstance(v, dict):
-            return v
-        if isinstance(v, str) and v.strip():
-            try:
-                parsed = json.loads(v)
-            except Exception as e:
-                raise ValueError(f"metadata_filter must be JSON: {e}") from e
-            if not isinstance(parsed, dict):
-                raise ValueError("metadata_filter must be a JSON object")
-            return parsed
-        return None
+        return _parse_metadata_query(v)
 
 
 class UpdateAssetBody(BaseModel):
@@ -177,32 +186,12 @@ class TagsRefineQuery(BaseModel):
     )
     @classmethod
     def _split_csv_tags(cls, v):
-        if v is None:
-            return []
-        if isinstance(v, str):
-            return [t.strip() for t in v.split(",") if t.strip()]
-        if isinstance(v, list):
-            out: list[str] = []
-            for item in v:
-                if isinstance(item, str):
-                    out.extend([t.strip() for t in item.split(",") if t.strip()])
-            return out
-        return v
+        return _split_tags_query(v)
 
     @field_validator("metadata_filter", mode="before")
     @classmethod
     def _parse_metadata_json(cls, v):
-        if v is None or isinstance(v, dict):
-            return v
-        if isinstance(v, str) and v.strip():
-            try:
-                parsed = json.loads(v)
-            except Exception as e:
-                raise ValueError(f"metadata_filter must be JSON: {e}") from e
-            if not isinstance(parsed, dict):
-                raise ValueError("metadata_filter must be a JSON object")
-            return parsed
-        return None
+        return _parse_metadata_query(v)
 
 
 class TagsListQuery(BaseModel):
@@ -346,7 +335,3 @@ class UploadAssetSpec(BaseModel):
                 raise ValueError("user_metadata must be a JSON object")
             return parsed
         return {}
-
-    @model_validator(mode="after")
-    def _validate_order(self):
-        return self

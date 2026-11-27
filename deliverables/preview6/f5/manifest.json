@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\04 模型可用性台账与核对表.docx",
+  "sourceSha256": "8f8250b1ce3a6d0b10a53cd6ca1a73f83369fdf8173165ec21da703c28a4215a",
+  "dpi": 110,
+  "pageCount": 3,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview6\\f5\\page-0001.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 89423
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview6\\f5\\page-0002.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 85173
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "path": "D:\\app\\comfyui\\deliverables\\preview6\\f5\\page-0003.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 51369
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

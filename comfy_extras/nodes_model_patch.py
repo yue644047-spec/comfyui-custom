@@ -4,6 +4,7 @@ import folder_paths
 import comfy.utils
 import comfy.ops
 import comfy.model_management
+import comfy.model_prefetch
 import comfy.ldm.common_dit
 import comfy.latent_formats
 import comfy.ldm.lumina.controlnet
@@ -226,6 +227,28 @@ def z_image_convert(sd):
 
     return out_sd
 
+def dit_patch_operations(sd):
+    # 量化文件保持量化层 + bf16 计算，非量化文件按常规 bf16/fp32 选择。
+    # 量化这条路必须走通：bf16 版控制网要 7GB，和 6.9GB 的 unet 一起会把 16GB 显存压满，
+    # 采样慢到推不动；int8 版 3.5GB，显存刚好放得下。
+    quant = comfy.utils.detect_layer_quantization(sd, "")
+    if quant is not None:
+        return torch.bfloat16, comfy.ops.mixed_precision_ops(quant, torch.bfloat16)
+    load_device = comfy.model_management.get_torch_device()
+    dtype = comfy.model_management.unet_dtype(model_params=-1, supported_dtypes=[torch.bfloat16, torch.float32], weight_dtype=comfy.utils.weight_dtype(sd))
+    manual_cast_dtype = comfy.model_management.unet_manual_cast(dtype, load_device, supported_dtypes=[torch.bfloat16, torch.float32])
+    return dtype, comfy.ops.pick_operations(dtype, manual_cast_dtype, load_device=load_device)
+
+
+def in_sigma_range(transformer_options, sigma_range):
+    # 没有 sigmas 时一律当作"在范围内"，不要因为少一个键就把控制网静默关掉
+    sigmas = transformer_options.get("sigmas")
+    if sigmas is None:
+        return True
+    sigma = float(sigmas.flatten()[0])
+    return sigma_range[1] <= sigma <= sigma_range[0]
+
+
 class ModelPatchLoader:
     @classmethod
     def INPUT_TYPES(s):
@@ -266,6 +289,28 @@ class ModelPatchLoader:
                     if torch.count_nonzero(ref_weight) == 0:
                         config['broken'] = True
             model = comfy.ldm.lumina.controlnet.ZImage_Control(device=comfy.model_management.unet_offload_device(), dtype=dtype, operations=comfy.ops.manual_cast, **config)
+        elif 'control_img_in.weight' in sd and 'control_blocks.0.img_mlp.out.weight' in sd:  # Qwen Image 2.1 Fun ControlNet
+            # 必须写成 from ... import ...：在这个函数里写 import comfy.xxx 会让 comfy 变成局部名，
+            # 上面那些 comfy.utils / comfy.ops 会当场炸成 UnboundLocalError。
+            from comfy.ldm.qwen_image21.model import QwenImage21FunControl
+            dtype, operations = dit_patch_operations(sd)
+            inner_dim = sd["control_img_in.weight"].shape[0]
+            gate_up = sd.get("control_blocks.0.img_mlp.gate_up.weight", None)
+            hidden_dim = gate_up.shape[0] // 2 if gate_up is not None else sd["control_blocks.0.img_mlp.proj.weight"].shape[0]
+            num_blocks = 0
+            while "control_blocks.{}.after_proj.weight".format(num_blocks) in sd:
+                num_blocks += 1
+            model = QwenImage21FunControl(
+                num_blocks=num_blocks,
+                control_in_dim=129,
+                inner_dim=inner_dim,
+                attention_head_dim=sd["control_blocks.0.attn.norm_q.weight"].shape[0],
+                mlp_ratio=hidden_dim // inner_dim,
+                fused_mlp=gate_up is not None,
+                operations=operations,
+                device=comfy.model_management.unet_offload_device(),
+                dtype=dtype,
+            )
         elif 'controlnet_patch_embedding.weight' in sd:  # Uni3C controlnet for Wan
             attn_key_replace = {".self_attn.to_q.": ".self_attn.q.",
                                 ".self_attn.to_k.": ".self_attn.k.",
@@ -549,6 +594,144 @@ class ZImageControlPatch:
     def models(self):
         return [self.model_patch]
 
+class _MaybePauseMalloc:
+    # 本地的 comfy.model_prefetch 还没有 pause_malloc_graph 这个内存钩子。
+    # 它是纯粹的显存优化，缺了不影响正确性，所以有就进、没有就退化成空操作，
+    # 不要让控制网因为一个可选钩子整个跑不起来。
+    def __enter__(self):
+        fn = getattr(comfy.model_prefetch, "pause_malloc_graph", None)
+        self._ctx = fn() if fn is not None else None
+        if self._ctx is not None:
+            self._ctx.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        if self._ctx is not None:
+            return self._ctx.__exit__(*exc)
+        return False
+
+
+class QwenImage21FunControlPatch:
+    def __init__(self, model_patch, vae, image, strength, inpaint_image=None, mask=None, sigma_range=(float("inf"), 0.0)):
+        self.model_patch = model_patch
+        self.vae = vae
+        self.image = image
+        self.inpaint_image = inpaint_image
+        self.mask = mask
+        self.strength = strength
+        self.sigma_range = sigma_range
+        self.active = False
+        self.injection_layers = None
+        self.control = None
+        self.stream = None
+        self.pristine = None
+
+    def prepare(self, h, w):
+        # 每个目标 token 129 通道：控制 latent | 保留掩膜 | 被遮图的 latent，没给的部分填零
+        if self.control is not None and self.control.shape[-2:] == (h, w):
+            return
+        width, height = w * self.vae.spacial_compression_encode(), h * self.vae.spacial_compression_encode()
+        latent_format = comfy.latent_formats.QwenImage21()
+        loaded_models = comfy.model_management.loaded_models(only_currently_used=True)
+        try:
+            control = torch.zeros(1, latent_format.latent_channels, h, w)
+            if self.image is not None:
+                image = comfy.utils.common_upscale(self.image[:1].movedim(-1, 1), width, height, "bicubic", "disabled")
+                control = latent_format.process_in(self.vae.encode(image.movedim(1, -1))).float().cpu()
+            regen = torch.ones(1, 1, height, width)
+            if self.mask is not None:
+                mask = self.mask.reshape(-1, 1, *self.mask.shape[-2:])[:1].float().cpu()
+                regen = (comfy.utils.common_upscale(mask, width, height, "bilinear", "disabled") >= 0.5).float()
+            inpaint = torch.zeros_like(control)
+            if self.inpaint_image is not None:
+                # 重绘像素取中灰，也就是 VAE [-1,1] 输入的零点
+                image = comfy.utils.common_upscale(self.inpaint_image[:1].movedim(-1, 1), width, height, "bicubic", "disabled").float().cpu()
+                inpaint = latent_format.process_in(self.vae.encode((image * (1 - regen) + 0.5 * regen).movedim(1, -1))).float().cpu()
+            keep = 1 - torch.nn.functional.interpolate(regen, size=(h, w), mode="nearest")
+        finally:
+            comfy.model_management.load_models_gpu(loaded_models)
+        self.control = torch.cat([control, keep, inpaint], dim=1)
+
+    def diffusion_model_wrapper(self, executor, x, timestep, context, ref_latents, image_slots, transformer_options, **kwargs):
+        self.active = in_sigma_range(transformer_options, self.sigma_range)
+        if self.active:
+            with _MaybePauseMalloc():
+                self.prepare(*x.shape[-2:])
+        else:
+            # 范围之外把 block patch 摘掉，让模型能用自己的 prefix cache
+            dit = transformer_options.get("patches_replace", {}).get("dit", {})
+            dit = {k: p.previous if isinstance(p, QwenImage21FunControlBlockPatch) and p.control_patch is self else p for k, p in dit.items()}
+            dit = {k: p for k, p in dit.items() if p is not None}
+            transformer_options = {**transformer_options, "patches_replace": {**transformer_options["patches_replace"], "dit": dit}}
+        try:
+            return executor(x, timestep, context, ref_latents, image_slots, transformer_options, **kwargs)
+        finally:
+            self.stream = None
+            self.pristine = None
+
+    def before_block(self, block_index, args):
+        if self.active and block_index == self.injection_layers[0]:
+            # 基础 block 会就地改输入，先存一份原样
+            self.pristine = args["img"].clone()
+
+    def after_block(self, block_index, args, out):
+        if not self.active:
+            return out
+        model = self.model_patch.model
+        index = self.injection_layers.index(block_index)
+        if index == 0:
+            self.control = self.control.to(out["img"].device, out["img"].dtype)
+            self.stream = model.init_stream(self.pristine, self.control.flatten(2).transpose(1, 2), args["prefix_len"])
+            self.pristine = None
+        self.stream, skip = model.step(index, self.stream, args["mod"], args["pe"], args["attn_fn"], args["prefix_len"], args["transformer_options"])
+        out["img"].add_(skip, alpha=self.strength)
+        return out
+
+    def to(self, device_or_dtype):
+        if isinstance(device_or_dtype, torch.device):
+            if self.control is not None:
+                self.control = self.control.to(device_or_dtype)
+            self.stream = None
+        return self
+
+    def cleanup(self):
+        self.control = None
+        self.stream = None
+        self.pristine = None
+        self.active = False
+
+    def models(self):
+        return [self.model_patch]
+
+    def register(self, model):
+        # 控制 block 与基础 block 按 (num_base / num_control) 的步长配对
+        num_base = len(model.get_model_object("diffusion_model").transformer_blocks)
+        num_ctrl = len(self.model_patch.model.control_blocks)
+        # 按比例取注入点：不能拿 num_base // num_ctrl 当步长 —— 不整除时会产出比控制块更多的层，
+        # 采样中途 step() 拿到越界 index 直接 IndexError。
+        self.injection_layers = [(i * num_base) // num_ctrl for i in range(num_ctrl)]
+        model.add_wrapper(comfy.patcher_extension.WrappersMP.DIFFUSION_MODEL, self.diffusion_model_wrapper)
+        blocks_replace = model.model_options.get("transformer_options", {}).get("patches_replace", {}).get("dit", {})
+        for block_index in self.injection_layers:
+            previous = blocks_replace.get(("single_block", block_index))
+            model.set_model_patch_replace(QwenImage21FunControlBlockPatch(self, block_index, previous), "dit", "single_block", block_index)
+
+
+class QwenImage21FunControlBlockPatch:
+    def __init__(self, control_patch, block_index, previous):
+        self.control_patch = control_patch
+        self.block_index = block_index
+        self.previous = previous
+
+    def __call__(self, args, extra_args):
+        # 控制流的状态放在基础 block 的分配作用域之外
+        with _MaybePauseMalloc():
+            self.control_patch.before_block(self.block_index, args)
+        out = extra_args["original_block"](args) if self.previous is None else self.previous(args, extra_args)
+        with _MaybePauseMalloc():
+            return self.control_patch.after_block(self.block_index, args, out)
+
+
 class QwenImageDiffsynthControlnet:
     @classmethod
     def INPUT_TYPES(s):
@@ -571,6 +754,11 @@ class QwenImageDiffsynthControlnet:
             image = image[:, :, :, :3]
         if inpaint_image is not None:
             inpaint_image = inpaint_image[:, :, :, :3]
+        from comfy.ldm.qwen_image21.model import QwenImage21FunControl
+        if isinstance(model_patch.model, QwenImage21FunControl):
+            # Qwen-Image 2.1 的 Fun ControlNet 走的是另一套：按 block 注入跳连，不是双 block patch
+            QwenImage21FunControlPatch(model_patch, vae, image, strength, inpaint_image=inpaint_image, mask=mask).register(model_patched)
+            return (model_patched,)
         if mask is not None:
             if mask.ndim == 3:
                 mask = mask.unsqueeze(1)

@@ -378,3 +378,32 @@
 - In reviews, prioritize real user impact: crashes, wrong dtype/device behavior,
   memory regressions, broken model loading, workflow incompatibility, and noisy
   or misleading user-facing output.
+
+## Project-local Neo4j instance (starts and stops with this project)
+
+This project's graph data lives in a **dedicated** Neo4j instance - not shared with other projects.
+**Start it before using the graph.**
+
+| Item | Value |
+| --- | --- |
+| Windows service | `neo4j-comfyui` |
+| Endpoints | Bolt `bolt://127.0.0.1:7690`, HTTP `http://127.0.0.1:7477` (Browser: http://127.0.0.1:7477/browser/) |
+| home / data | `D:\app\comfyui\neo4j-comfyui` / `D:\app\comfyui\neo4j-comfyui\data` |
+| Auth | required - see `web\.env` (`NEO4J_USER` / `NEO4J_PASSWORD`) |
+| Startup type | Manual - does not start at boot, it follows this project |
+
+```bat
+D:\app\comfyui\neo4j-comfyui.bat status     rem status (default action)
+D:\app\comfyui\neo4j-comfyui.bat start      rem idempotent start
+D:\app\comfyui\neo4j-comfyui.bat stop       rem free memory when done
+D:\app\comfyui\neo4j-comfyui.bat console    rem foreground mode for debugging
+```
+
+**Rules**
+
+- Touch only this project's instance (`neo4j-comfyui`); never start/stop another project's instance.
+- `start` / `stop` wait until the service really reaches RUNNING / STOPPED and the Bolt port listens, so they can be chained safely.
+- Port map and the full inventory: `D:\app\neo4j\notes\Neo4j工具-一项目一实例绑定表.md`.
+- When you need the `neo4j.bat` CLI, always go through `D:\app\neo4j\neo4j-clean.bat`: this machine's
+  process environment has case-duplicate proxy variables that make .NET process launch throw
+  "An item with the same key has already been added".

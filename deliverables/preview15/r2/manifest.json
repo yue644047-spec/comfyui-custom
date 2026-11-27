@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\09 迁移与双人复现验收记录.docx",
+  "sourceSha256": "90decfb1a88d44b2791638d282c9bf3a88458e4c518b280dae373c72cfb4c2fc",
+  "dpi": 110,
+  "pageCount": 3,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview15\\r2\\page-0001.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 85647
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview15\\r2\\page-0002.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 57896
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "path": "D:\\app\\comfyui\\deliverables\\preview15\\r2\\page-0003.png",
+      "width": 910,
+      "height": 1287,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 45294
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

@@ -1,0 +1,1162 @@
+diff --git a/comfy/latent_formats.py b/comfy/latent_formats.py
+index 6a60a76..52d1ed3 100644
+--- a/comfy/latent_formats.py
++++ b/comfy/latent_formats.py
+@@ -926,6 +926,59 @@ class HunyuanImage21(LatentFormat):
+ 
+     latent_rgb_factors_bias = [0.0007, -0.0256, -0.0206]
+ 
++class QwenImage21(LatentFormat):
++    latent_channels = 64
++    latent_dimensions = 2
++    spacial_downscale_ratio = 16
++
++    latent_rgb_factors = [
++        [-0.0158, -0.0115, -0.0174], [ 0.0030,  0.0120,  0.0027], [ 0.0637,  0.0470, -0.0127], [ 0.0360,  0.0661, -0.0030],
++        [ 0.0159,  0.0181,  0.0082], [ 0.0132,  0.0326,  0.0169], [ 0.0191,  0.0261,  0.0136], [-0.0146, -0.0276, -0.0361],
++        [ 0.0187, -0.0024, -0.0072], [-0.1059, -0.0090,  0.0350], [-0.0195, -0.0226, -0.0138], [-0.0295,  0.0024, -0.0215],
++        [ 0.0191, -0.0393, -0.0001], [-0.0144, -0.0166, -0.0272], [ 0.0389,  0.0430,  0.0445], [-0.0153, -0.0336,  0.0031],
++        [ 0.0339,  0.0122,  0.0220], [-0.0136, -0.0078, -0.0120], [-0.0340, -0.0282, -0.0245], [-0.0133, -0.0176, -0.0133],
++        [ 0.0109, -0.0087,  0.0096], [-0.0010,  0.0044,  0.0016], [ 0.0301,  0.0053,  0.0361], [-0.0281, -0.0205, -0.0032],
++        [-0.0725,  0.0002,  0.0160], [-0.0036,  0.0158,  0.0807], [ 0.0087,  0.0040, -0.0053], [-0.0260,  0.0183, -0.0077],
++        [-0.0039, -0.0035, -0.0107], [-0.0026,  0.0172,  0.0237], [ 0.0088,  0.0078,  0.0078], [-0.0087, -0.0310, -0.0122],
++        [-0.0027,  0.0018,  0.0094], [-0.0064,  0.0292, -0.0256], [ 0.0594,  0.1049,  0.1180], [ 0.0103, -0.0103, -0.0026],
++        [-0.0091,  0.0025, -0.0015], [ 0.0178,  0.0243,  0.0292], [-0.0063, -0.0012,  0.0202], [ 0.0452,  0.0246,  0.0143],
++        [ 0.0149,  0.0270,  0.0052], [ 0.1484,  0.0801,  0.0804], [-0.0120,  0.0040,  0.0010], [ 0.0181,  0.0051, -0.0021],
++        [ 0.0132,  0.0050,  0.0019], [ 0.0291,  0.0020,  0.0092], [ 0.0066, -0.0410, -0.1314], [-0.1153, -0.0629, -0.0802],
++        [ 0.0258,  0.0378,  0.0298], [ 0.0375,  0.1139,  0.0468], [-0.0142, -0.0126, -0.0276], [ 0.0339,  0.0153,  0.0138],
++        [ 0.0346,  0.0211,  0.0267], [ 0.0369, -0.0431, -0.0993], [-0.0052, -0.0092,  0.0056], [-0.0279,  0.0410, -0.0357],
++        [ 0.0036,  0.0017, -0.0083], [-0.0441, -0.0367, -0.0454], [-0.0001, -0.0092, -0.0001], [-0.0222, -0.0183, -0.0051],
++        [ 0.0039,  0.0053, -0.0184], [-0.0094, -0.0075, -0.0143], [-0.0066, -0.0088, -0.0063], [ 0.0220,  0.0074,  0.0100],
++    ]
++    latent_rgb_factors_bias = [-0.1228, -0.1869, -0.3083]
++
++    def __init__(self):
++        self.latents_mean = torch.tensor([
++            0.5126, 0.7721, -0.0631, 1.3506, -0.7855, -2.1025, -0.3458, 1.3722,
++            1.8873, -1.7177, -0.6510, 0.2732, 0.7562, -0.6163, -1.0277, 3.8363,
++            2.0210, 0.0472, 0.9320, 2.0087, 2.4954, -0.1391, -1.4249, 1.8464,
++            -0.5236, 1.2826, 3.7046, -1.3035, 2.7286, -1.4518, -1.9036, -1.9955,
++            -0.0342, -1.0265, -0.7636, 3.0555, 0.0746, -3.0751, -0.1076, 1.7376,
++            -1.0914, -1.9435, -0.2784, -1.3680, 0.4809, -0.4433, 0.3764, 0.5729,
++            -2.0595, 1.0960, -1.3260, -2.0211, -5.0179, 0.5275, 4.0162, 1.8505,
++            0.3026, 1.9373, 1.4937, 0.2632, 0.5547, -1.7121, -0.1562, 0.0304,
++        ]).view(1, self.latent_channels, 1, 1)
++        self.latents_std = torch.tensor([
++            3.2001, 3.2936, 3.4321, 3.0091, 3.1061, 4.0379, 4.0705, 3.7910,
++            3.0785, 3.6500, 3.9308, 3.0904, 2.8778, 3.7675, 3.7320, 5.0756,
++            3.2864, 4.0397, 3.1317, 4.0443, 2.9249, 3.9454, 3.0988, 4.2489,
++            3.4896, 3.8513, 3.9323, 3.4719, 3.7498, 4.2830, 3.5694, 4.2467,
++            3.9037, 3.2947, 5.0770, 3.5075, 3.2700, 3.4767, 2.8063, 5.1125,
++            3.5327, 4.7833, 3.1286, 4.1819, 3.8527, 3.8312, 3.5605, 4.3875,
++            3.9624, 4.0168, 3.5643, 4.0550, 5.5614, 4.2963, 4.4080, 3.4959,
++            3.8747, 3.7608, 3.5735, 3.1490, 3.7662, 3.6746, 3.4563, 3.8161,
++        ]).view(1, self.latent_channels, 1, 1)
++
++    def process_in(self, latent):
++        return (latent - self.latents_mean.to(latent.device, latent.dtype)) / self.latents_std.to(latent.device, latent.dtype)
++
++    def process_out(self, latent):
++        return latent * self.latents_std.to(latent.device, latent.dtype) + self.latents_mean.to(latent.device, latent.dtype)
++
+ class HunyuanImage21Refiner(LatentFormat):
+     latent_channels = 64
+     latent_dimensions = 3
+diff --git a/comfy/ldm/minimax/model.py b/comfy/ldm/minimax/model.py
+index 35f387b..72dd53b 100644
+--- a/comfy/ldm/minimax/model.py
++++ b/comfy/ldm/minimax/model.py
+@@ -391,7 +391,8 @@ class PackedLayout:
+             for blk in refs:
+                 kind = blk["kind"]
+                 if kind == "image":
+-                    r_frame, _ = _frame_grid(blk["latent_h"], blk["latent_w"])
++                    # pad refs to the 2x2 patch like the target stream so layout rows match the patchified cond latents
++                    r_frame, _ = _frame_grid((blk["latent_h"] + 1) // 2 * 2, (blk["latent_w"] + 1) // 2 * 2)
+                     n = r_frame.shape[0]
+                     g = torch.empty(n, 3, dtype=torch.float64)
+                     g[:, 0] = cursor
+@@ -416,7 +417,7 @@ class PackedLayout:
+                     # rows, both sharing the cursor origin
+                     rt = blk["ref_audio_t"]
+                     vt = blk["latent_t"]
+-                    r_frame, r_w_grid = _frame_grid(blk["latent_h"], blk["latent_w"])
++                    r_frame, r_w_grid = _frame_grid((blk["latent_h"] + 1) // 2 * 2, (blk["latent_w"] + 1) // 2 * 2)
+                     if rt > 0:
+                         segments.append(("ref_audio", rt * 2))
+                         pos.append(_audio_grid(cursor, rt, float(r_w_grid[0]), float(r_w_grid[-1])))
+@@ -529,7 +530,8 @@ class MiniMaxH3Model(nn.Module):
+         seed = int(payload.get("seed", 0))
+         # every condition intentionally restarts the same RNG stream
+         for z in payload.get("cond_video_latents", []):
+-            r = patchify_video(z.to(torch.float32), self.patch_size)
++            z = comfy.ldm.common_dit.pad_to_patch_size(z.to(torch.float32), self.patch_size)
++            r = patchify_video(z, self.patch_size)
+             if aug < 1.0:
+                 gen = torch.Generator("cpu").manual_seed(seed)
+                 noise = torch.randn(r.shape, generator=gen, dtype=torch.float32)
+diff --git a/comfy/ldm/wan/model_animate2.py b/comfy/ldm/wan/model_animate2.py
+index dc34cad..a8a4876 100644
+--- a/comfy/ldm/wan/model_animate2.py
++++ b/comfy/ldm/wan/model_animate2.py
+@@ -116,7 +116,8 @@ class PoseBranchCache:
+     Caching the block input rather than its K/V halves the memory; reprojecting K/V on read
+     costs ~4% of re-running the block. One slot per distinct pose sequence, so under
+     context windows each window keeps its own; least recently used slots are evicted when
+-    the store device runs low on memory. Created and freed by WanAnimate2Cache.
++    the store device runs low on memory. Created and freed by WanAnimate2Cache; Qwen-Image 2.1
++    also stores its prefix K/V in it.
+     """
+ 
+     CONVROT_GROUPSIZE = 256
+@@ -129,21 +130,22 @@ class PoseBranchCache:
+         self._pending = {}
+         self._staging = {}
+ 
+-    def select(self, pose_latents):
++    def select(self, k, create=True):
+         # select runs at a forward boundary: an interrupted forward can leave copies in flight that a different slot's forward would then mistake for its own
+         if self._pending:
+             for t, stream in self._pending.values():
+                 if stream is not None:
+                     stream.synchronize()
+             self._pending = {}
+-        # keyed on batch element 0, so a cond batch size change mid-run stays valid
+-        k = pose_latents[:1]
+         for s in self.slots:
+             if s["key"].shape == k.shape and torch.equal(s["key"], k.to(s["key"].device)):
+                 self.slots.remove(s)
+                 self.slots.append(s)
+                 self.slot = s
+-                return
++                return True
++        self.slot = None
++        if not create:
++            return False
+         # cache what fits: a filled slot is the size estimate for the next one, and least recently used slots make room when the store device runs low
+         est = max((self._slot_bytes(s) for s in self.slots), default=0) * 1.5
+         while self.slots and comfy.model_management.get_free_memory(self.store_device) < est:
+@@ -169,8 +171,7 @@ class PoseBranchCache:
+     def filled(self, num_blocks):
+         return self.slot is not None and len(self.slot["blocks"]) == num_blocks
+ 
+-    def put(self, i, x_pose):
+-        t = x_pose[:1]
++    def put(self, i, t):
+         params = None
+         if self.dtype in ("int8", "int4"):
+             # convrot is what lets low-bit survive the ~125x per-channel outliers here, and over a [tokens, dim] view per-row scale means per-token. The kernels want 2D and a power-of-4 group that divides dim.
+@@ -294,7 +295,7 @@ class WanAnimate2Model(WanModel):
+ 
+         cache = transformer_options.get("animate2_cache", None) if apply_pose else None
+         if cache is not None:
+-            cache.select(pose_latents)
++            cache.select(pose_latents[:1])  # keyed on batch element 0, so a cond batch size change mid-run stays valid
+         cached = cache is not None and cache.filled(len(self.blocks))
+ 
+         x_pose = None
+@@ -342,7 +343,7 @@ class WanAnimate2Model(WanModel):
+             # pose-only prepass, to avoid inflating dynamic VRAM calibration when using multiple context windows
+             for i, block in enumerate(self.blocks):
+                 transformer_options["block_index"] = i
+-                cache.put(i, x_pose)
++                cache.put(i, x_pose[:1])
+                 x_pose = block.forward_pose(x_pose, e0_pose, freqs_pose, context_pose, context_img_len=context_img_len_pose, transformer_options=transformer_options)[0]
+             x_pose = None
+             cached = True
+@@ -365,7 +366,7 @@ class WanAnimate2Model(WanModel):
+                 del x_pose_in
+             else:
+                 if cache is not None:
+-                    cache.put(i, x_pose)
++                    cache.put(i, x_pose[:1])
+                 # runs even under a block replace: its state has to reach block i+1
+                 x_pose, k_pose, v_pose = block.forward_pose(x_pose, e0_pose, freqs_pose, context_pose, context_img_len=context_img_len_pose, transformer_options=transformer_options)
+             if v_pose is not None and pose_strength != 1.0:
+diff --git a/comfy/ldm/wan/vae2_2.py b/comfy/ldm/wan/vae2_2.py
+index 8e1593a..06d0621 100644
+--- a/comfy/ldm/wan/vae2_2.py
++++ b/comfy/ldm/wan/vae2_2.py
+@@ -1,6 +1,7 @@
+ # original version: https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/vae2_2.py
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ 
++
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+@@ -15,7 +16,7 @@ CACHE_T = 2
+ 
+ class Resample(nn.Module):
+ 
+-    def __init__(self, dim, mode):
++    def __init__(self, dim, mode, temporal_kernel=3):
+         assert mode in (
+             "none",
+             "upsample2d",
+@@ -40,7 +41,7 @@ class Resample(nn.Module):
+                 # ops.Conv2d(dim, dim//2, 3, padding=1)
+             )
+             self.time_conv = CausalConv3d(
+-                dim, dim * 2, (3, 1, 1), padding=(1, 0, 0))
++                dim, dim * 2, (temporal_kernel, 1, 1), padding=(temporal_kernel // 2, 0, 0))
+         elif mode == "downsample2d":
+             self.resample = nn.Sequential(
+                 nn.ZeroPad2d((0, 1, 0, 1)),
+@@ -50,7 +51,7 @@ class Resample(nn.Module):
+                 nn.ZeroPad2d((0, 1, 0, 1)),
+                 ops.Conv2d(dim, dim, 3, stride=(2, 2)))
+             self.time_conv = CausalConv3d(
+-                dim, dim, (3, 1, 1), stride=(2, 1, 1), padding=(0, 0, 0))
++                dim, dim, (temporal_kernel, 1, 1), stride=(2, 1, 1), padding=(0, 0, 0))
+         else:
+             self.resample = nn.Identity()
+ 
+@@ -96,7 +97,10 @@ class Resample(nn.Module):
+                     x = x.reshape(b, c, t * 2, h, w)
+         t = x.shape[2]
+         x = rearrange(x, "b c t h w -> (b t) c h w")
+-        x = self.resample(x)
++        if feat_cache is None and self.mode in ("upsample2d", "upsample3d"):
++            x = strip_apply(self.resample, x, scale=2)
++        else:
++            x = self.resample(x)
+         x = rearrange(x, "(b t) c h w -> b c t h w", t=t)
+ 
+         if self.mode == "downsample3d":
+@@ -114,9 +118,38 @@ class Resample(nn.Module):
+         return x
+ 
+ 
++STRIP_ELEMS = 2 ** 24
++
++
++def strip_apply(fn, x, scale=1, halo=1, out=None):
++    # strips of rows bound cudnn's conv workspace, a halo row per 3x3 conv keeps them exact
++    n = -(-x.numel() * scale * scale // STRIP_ELEMS)
++    if n <= 1 and out is None:
++        return fn(x)
++    add = out is not None
++    size = x.shape[-2]
++    step = -(-size // n)
++    for a in range(0, size, step):
++        b = min(size, a + step)
++        lo = max(0, a - halo)
++        y = fn(x.narrow(-2, lo, min(size, b + halo) - lo)).narrow(-2, (a - lo) * scale, (b - a) * scale)
++        if out is None:
++            out = y.new_empty(*y.shape[:-2], size * scale, y.shape[-1])
++        dst = out.narrow(-2, a * scale, (b - a) * scale)
++        if add:
++            dst.add_(y)
++        else:
++            dst.copy_(y)
++    return out
++
++
++def conv3x3(in_dim, out_dim, temporal_kernel=3):
++    return CausalConv3d(in_dim, out_dim, (temporal_kernel, 3, 3), padding=(temporal_kernel // 2, 1, 1))
++
++
+ class ResidualBlock(nn.Module):
+ 
+-    def __init__(self, in_dim, out_dim, dropout=0.0):
++    def __init__(self, in_dim, out_dim, dropout=0.0, temporal_kernel=3):
+         super().__init__()
+         self.in_dim = in_dim
+         self.out_dim = out_dim
+@@ -125,17 +158,20 @@ class ResidualBlock(nn.Module):
+         self.residual = nn.Sequential(
+             RMS_norm(in_dim, images=False),
+             nn.SiLU(),
+-            CausalConv3d(in_dim, out_dim, 3, padding=1),
++            conv3x3(in_dim, out_dim, temporal_kernel),
+             RMS_norm(out_dim, images=False),
+             nn.SiLU(),
+             nn.Dropout(dropout),
+-            CausalConv3d(out_dim, out_dim, 3, padding=1),
++            conv3x3(out_dim, out_dim, temporal_kernel),
+         )
+         self.shortcut = (
+             CausalConv3d(in_dim, out_dim, 1)
+             if in_dim != out_dim else nn.Identity())
+ 
+     def forward(self, x, feat_cache=None, feat_idx=[0]):
++        if feat_cache is None:
++            # single image: the whole block runs in strips so its intermediates never exist at full size
++            return strip_apply(lambda s: self.residual(s).add_(self.shortcut(s)), x, halo=2)
+         old_x = x
+         for layer in self.residual:
+             if isinstance(layer, CausalConv3d) and feat_cache is not None:
+@@ -302,7 +338,8 @@ class Down_ResidualBlock(nn.Module):
+                  dropout,
+                  mult,
+                  temperal_downsample=False,
+-                 down_flag=False):
++                 down_flag=False,
++                 temporal_kernel=3):
+         super().__init__()
+ 
+         # Shortcut path with downsample
+@@ -316,13 +353,13 @@ class Down_ResidualBlock(nn.Module):
+         # Main path with residual blocks and downsample
+         downsamples = []
+         for _ in range(mult):
+-            downsamples.append(ResidualBlock(in_dim, out_dim, dropout))
++            downsamples.append(ResidualBlock(in_dim, out_dim, dropout, temporal_kernel=temporal_kernel))
+             in_dim = out_dim
+ 
+         # Add the final downsample block
+         if down_flag:
+             mode = "downsample3d" if temperal_downsample else "downsample2d"
+-            downsamples.append(Resample(out_dim, mode=mode))
++            downsamples.append(Resample(out_dim, mode=mode, temporal_kernel=temporal_kernel))
+ 
+         self.downsamples = nn.Sequential(*downsamples)
+ 
+@@ -342,7 +379,8 @@ class Up_ResidualBlock(nn.Module):
+                  dropout,
+                  mult,
+                  temperal_upsample=False,
+-                 up_flag=False):
++                 up_flag=False,
++                 temporal_kernel=3):
+         super().__init__()
+         # Shortcut path with upsample
+         if up_flag:
+@@ -358,13 +396,13 @@ class Up_ResidualBlock(nn.Module):
+         # Main path with residual blocks and upsample
+         upsamples = []
+         for _ in range(mult):
+-            upsamples.append(ResidualBlock(in_dim, out_dim, dropout))
++            upsamples.append(ResidualBlock(in_dim, out_dim, dropout, temporal_kernel=temporal_kernel))
+             in_dim = out_dim
+ 
+         # Add the final upsample block
+         if up_flag:
+             mode = "upsample3d" if temperal_upsample else "upsample2d"
+-            upsamples.append(Resample(out_dim, mode=mode))
++            upsamples.append(Resample(out_dim, mode=mode, temporal_kernel=temporal_kernel))
+ 
+         self.upsamples = nn.Sequential(*upsamples)
+ 
+@@ -373,6 +411,8 @@ class Up_ResidualBlock(nn.Module):
+         for module in self.upsamples:
+             x_main = module(x_main, feat_cache, feat_idx)
+         if self.avg_shortcut is not None:
++            if feat_cache is None:
++                return strip_apply(lambda s: self.avg_shortcut(s, first_chunk), x, scale=self.avg_shortcut.factor_s, halo=0, out=x_main)
+             x_shortcut = self.avg_shortcut(x, first_chunk)
+             return x_main + x_shortcut
+         else:
+@@ -390,6 +430,8 @@ class Encoder3d(nn.Module):
+         attn_scales=[],
+         temperal_downsample=[True, True, False],
+         dropout=0.0,
++        in_channels=12,
++        temporal_kernel=3,
+     ):
+         super().__init__()
+         self.dim = dim
+@@ -404,7 +446,7 @@ class Encoder3d(nn.Module):
+         scale = 1.0
+ 
+         # init block
+-        self.conv1 = CausalConv3d(12, dims[0], 3, padding=1)
++        self.conv1 = conv3x3(in_channels, dims[0], temporal_kernel)
+ 
+         # downsample blocks
+         downsamples = []
+@@ -420,22 +462,23 @@ class Encoder3d(nn.Module):
+                     mult=num_res_blocks,
+                     temperal_downsample=t_down_flag,
+                     down_flag=i != len(dim_mult) - 1,
++                    temporal_kernel=temporal_kernel,
+                 ))
+             scale /= 2.0
+         self.downsamples = nn.Sequential(*downsamples)
+ 
+         # middle blocks
+         self.middle = nn.Sequential(
+-            ResidualBlock(out_dim, out_dim, dropout),
++            ResidualBlock(out_dim, out_dim, dropout, temporal_kernel=temporal_kernel),
+             AttentionBlock(out_dim),
+-            ResidualBlock(out_dim, out_dim, dropout),
++            ResidualBlock(out_dim, out_dim, dropout, temporal_kernel=temporal_kernel),
+         )
+ 
+         # # output blocks
+         self.head = nn.Sequential(
+             RMS_norm(out_dim, images=False),
+             nn.SiLU(),
+-            CausalConv3d(out_dim, z_dim, 3, padding=1),
++            conv3x3(out_dim, z_dim, temporal_kernel),
+         )
+ 
+     def forward(self, x, feat_cache=None, feat_idx=[0]):
+@@ -506,6 +549,8 @@ class Decoder3d(nn.Module):
+         attn_scales=[],
+         temperal_upsample=[False, True, True],
+         dropout=0.0,
++        out_channels=12,
++        temporal_kernel=3,
+     ):
+         super().__init__()
+         self.dim = dim
+@@ -518,13 +563,13 @@ class Decoder3d(nn.Module):
+         # dimensions
+         dims = [dim * u for u in [dim_mult[-1]] + dim_mult[::-1]]
+         # init block
+-        self.conv1 = CausalConv3d(z_dim, dims[0], 3, padding=1)
++        self.conv1 = conv3x3(z_dim, dims[0], temporal_kernel)
+ 
+         # middle blocks
+         self.middle = nn.Sequential(
+-            ResidualBlock(dims[0], dims[0], dropout),
++            ResidualBlock(dims[0], dims[0], dropout, temporal_kernel=temporal_kernel),
+             AttentionBlock(dims[0]),
+-            ResidualBlock(dims[0], dims[0], dropout),
++            ResidualBlock(dims[0], dims[0], dropout, temporal_kernel=temporal_kernel),
+         )
+ 
+         # upsample blocks
+@@ -540,6 +585,7 @@ class Decoder3d(nn.Module):
+                     mult=num_res_blocks + 1,
+                     temperal_upsample=t_up_flag,
+                     up_flag=i != len(dim_mult) - 1,
++                    temporal_kernel=temporal_kernel,
+                 ))
+         self.upsamples = nn.Sequential(*upsamples)
+ 
+@@ -547,7 +593,7 @@ class Decoder3d(nn.Module):
+         self.head = nn.Sequential(
+             RMS_norm(out_dim, images=False),
+             nn.SiLU(),
+-            CausalConv3d(out_dim, 12, 3, padding=1),
++            conv3x3(out_dim, out_channels, temporal_kernel),
+         )
+ 
+     def forward(self, x, feat_cache=None, feat_idx=[0], first_chunk=False):
+@@ -580,7 +626,7 @@ class Decoder3d(nn.Module):
+             if feat_cache is not None:
+                 x = layer(x, feat_cache, feat_idx, first_chunk)
+             else:
+-                x = layer(x)
++                x = layer(x, first_chunk=first_chunk)
+ 
+         ## head
+         for layer in self.head:
+@@ -624,6 +670,9 @@ class WanVAE(nn.Module):
+         attn_scales=[],
+         temperal_downsample=[True, True, False],
+         dropout=0.0,
++        image_channels=3,
++        patch_size=2,
++        temporal_kernel=3,
+     ):
+         super().__init__()
+         self.dim = dim
+@@ -633,6 +682,7 @@ class WanVAE(nn.Module):
+         self.attn_scales = attn_scales
+         self.temperal_downsample = temperal_downsample
+         self.temperal_upsample = temperal_downsample[::-1]
++        self.patch_size = patch_size
+ 
+         # modules
+         self.encoder = Encoder3d(
+@@ -643,6 +693,8 @@ class WanVAE(nn.Module):
+             attn_scales,
+             self.temperal_downsample,
+             dropout,
++            in_channels=image_channels * patch_size * patch_size,
++            temporal_kernel=temporal_kernel,
+         )
+         self.conv1 = CausalConv3d(z_dim * 2, z_dim * 2, 1)
+         self.conv2 = CausalConv3d(z_dim, z_dim, 1)
+@@ -654,12 +706,18 @@ class WanVAE(nn.Module):
+             attn_scales,
+             self.temperal_upsample,
+             dropout,
++            out_channels=image_channels * patch_size * patch_size,
++            temporal_kernel=temporal_kernel,
+         )
+ 
+     def encode(self, x):
++        if x.ndim == 4:
++            # single image: no temporal cache, which would keep every conv input alive for the whole pass
++            x = patchify(x.unsqueeze(2), patch_size=self.patch_size)
++            return self.conv1(self.encoder(x)).chunk(2, dim=1)[0].squeeze(2)
+         conv_idx = [0]
+         feat_map = [None] * count_conv3d(self.encoder)
+-        x = patchify(x, patch_size=2)
++        x = patchify(x, patch_size=self.patch_size)
+         t = x.shape[2]
+         iter_ = 1 + (t - 1) // 4
+         for i in range(iter_):
+@@ -681,6 +739,9 @@ class WanVAE(nn.Module):
+         return mu
+ 
+     def decode(self, z):
++        if z.ndim == 4:
++            out = self.decoder(self.conv2(z.unsqueeze(2)), first_chunk=True)
++            return unpatchify(out, patch_size=self.patch_size).squeeze(2)
+         conv_idx = [0]
+         feat_map = [None] * count_conv3d(self.decoder)
+         iter_ = z.shape[2]
+@@ -701,7 +762,7 @@ class WanVAE(nn.Module):
+                     feat_idx=conv_idx,
+                 )
+                 out = torch.cat([out, out_], 2)
+-        out = unpatchify(out, patch_size=2)
++        out = unpatchify(out, patch_size=self.patch_size)
+         return out
+ 
+     def reparameterize(self, mu, log_var):
+diff --git a/comfy/lora.py b/comfy/lora.py
+index 427cf98..c86983e 100644
+--- a/comfy/lora.py
++++ b/comfy/lora.py
+@@ -320,11 +320,16 @@ def model_lora_keys_unet(model, key_map={}):
+         for k in sdk:
+             if k.startswith("diffusion_model.") and k.endswith(".weight"): #QwenImage lora format
+                 key_lora = k[len("diffusion_model."):-len(".weight")]
+-                # Direct mapping for transformer_blocks format (QwenImage LoRA format)
+-                key_map["{}".format(key_lora)] = k
+-                # Support transformer prefix format
+-                key_map["transformer.{}".format(key_lora)] = k
+-                key_map["lycoris_{}".format(key_lora.replace(".", "_"))] = k #SimpleTuner lycoris format
++                targets = [(key_lora, k)]
++                if key_lora.endswith(".img_mlp.gate_up"):  # Qwen Image 2.1 fuses gate_layer/proj at load; LoRAs address the halves
++                    half = sd[k].shape[0] // 2
++                    targets = [(key_lora.replace(".gate_up", ".gate_layer"), (k, (0, 0, half))), (key_lora.replace(".gate_up", ".proj"), (k, (0, half, half)))]
++                for key_lora, to in targets:
++                    # Direct mapping for transformer_blocks format (QwenImage LoRA format)
++                    key_map["{}".format(key_lora)] = to
++                    # Support transformer prefix format
++                    key_map["transformer.{}".format(key_lora)] = to
++                    key_map["lycoris_{}".format(key_lora.replace(".", "_"))] = to #SimpleTuner lycoris format
+ 
+     if isinstance(model, comfy.model_base.Krea2):
+         diffusers_keys = comfy.utils.krea2_to_diffusers(model.model_config.unet_config, output_prefix="diffusion_model.")
+diff --git a/comfy/model_base.py b/comfy/model_base.py
+index ba59d27..317db40 100644
+--- a/comfy/model_base.py
++++ b/comfy/model_base.py
+@@ -62,6 +62,7 @@ import comfy.ldm.omnigen.omnigen2
+ import comfy.ldm.seedvr.model
+ import comfy.ldm.boogu.model
+ import comfy.ldm.qwen_image.model
++import comfy.ldm.qwen_image21.model
+ import comfy.ldm.mage_flow.model
+ import comfy.ldm.joyimage.model
+ import comfy.ldm.ideogram4.model
+@@ -2493,7 +2494,8 @@ class QwenImage(BaseModel):
+         out = {}
+         ref_latents = kwargs.get("reference_latents", None)
+         if ref_latents is not None:
+-            out['ref_latents'] = list([1, 16, sum(map(lambda a: math.prod(a.size()), ref_latents)) // 16])
++            c = self.latent_format.latent_channels
++            out['ref_latents'] = list([1, c, sum(map(lambda a: math.prod(a.size()), ref_latents)) // c])
+         return out
+ 
+ class MageFlow(QwenImage):
+@@ -2504,11 +2506,27 @@ class MageFlow(QwenImage):
+         # Mage runs in bf16 and rounds its timestep frequency table to the timestep dtype, keep that on fp32 devices.
+         return timestep.to(torch.bfloat16)
+ 
+-    def extra_conds_shapes(self, **kwargs):
+-        out = {}
+-        ref_latents = kwargs.get("reference_latents", None)
+-        if ref_latents is not None:
+-            out['ref_latents'] = list([1, 128, sum(map(lambda a: math.prod(a.size()), ref_latents)) // 128])
++class QwenImage21(QwenImage):
++    def __init__(self, model_config, model_type=ModelType.FLUX, device=None):
++        super().__init__(model_config, model_type, device=device, unet_model=comfy.ldm.qwen_image21.model.QwenImage21Transformer2DModel)
++
++    @property
++    def current_patcher(self):
++        return self._current_patcher
++
++    @current_patcher.setter
++    def current_patcher(self, patcher):
++        # set by pre_run / cleanup: the prefix K/V cache lives for one sampling run, off when hooks can repatch weights mid-run
++        self._current_patcher = patcher
++        diffusion_model = getattr(self, "diffusion_model", None)
++        if diffusion_model is not None:
++            diffusion_model.reset_prefix_cache(patcher is not None and len(patcher.hook_patches) == 0)
++
++    def extra_conds(self, **kwargs):
++        out = super().extra_conds(**kwargs)
++        image_slots = kwargs.get("image_slots", None)
++        if image_slots is not None:
++            out['image_slots'] = comfy.conds.CONDConstant(image_slots)
+         return out
+ 
+ class JoyImage(BaseModel):
+diff --git a/comfy/model_detection.py b/comfy/model_detection.py
+index 3bfc20a..6711ac5 100644
+--- a/comfy/model_detection.py
++++ b/comfy/model_detection.py
+@@ -948,6 +948,27 @@ def detect_unet_config(state_dict, key_prefix, metadata=None):
+         dit_config["num_layers"] = count_blocks(state_dict_keys, '{}transformer_blocks.'.format(key_prefix) + '{}.')
+         return dit_config
+ 
++    qwen_image21_keys = ['txt_in.text_norm.weight', 'modulation.1.weight', 'transformer_blocks.0.attn.norm_q.weight', 'img_in.weight', 'proj_out.weight']
++    if all('{}{}'.format(key_prefix, k) in state_dict_keys for k in qwen_image21_keys) and any('{}transformer_blocks.0.img_mlp.{}.weight'.format(key_prefix, k) in state_dict_keys for k in ('gate_up', 'proj')):  # Qwen Image 2.1
++        dit_config = {}
++        dit_config["image_model"] = "qwen_image21"
++        head_dim = state_dict['{}transformer_blocks.0.attn.norm_q.weight'.format(key_prefix)].shape[0]
++        inner_dim = state_dict['{}img_in.weight'.format(key_prefix)].shape[0]
++        dit_config["in_channels"] = state_dict['{}img_in.weight'.format(key_prefix)].shape[1]
++        dit_config["out_channels"] = state_dict['{}proj_out.weight'.format(key_prefix)].shape[0]
++        dit_config["num_layers"] = count_blocks(state_dict_keys, '{}transformer_blocks.'.format(key_prefix) + '{}.')
++        dit_config["attention_head_dim"] = head_dim
++        dit_config["num_attention_heads"] = inner_dim // head_dim
++        dit_config["context_in_dim"] = state_dict['{}txt_in.text_norm.weight'.format(key_prefix)].shape[0]
++        # gate and up projections fuse into one GEMM when their rows can be concatenated: plain weights or per-row scales; a comfy-saved file is already fused
++        gate_up = state_dict.get('{}transformer_blocks.0.img_mlp.gate_up.weight'.format(key_prefix), None)
++        if gate_up is not None:
++            dit_config["mlp_ratio"] = gate_up.shape[0] // 2 // inner_dim
++        else:
++            dit_config["mlp_ratio"] = state_dict['{}transformer_blocks.0.img_mlp.proj.weight'.format(key_prefix)].shape[0] // inner_dim
++        dit_config["fused_mlp"] = gate_up is not None
++        return dit_config
++
+     if '{}txt_norm.weight'.format(key_prefix) in state_dict_keys:  # Qwen Image
+         dit_config = {}
+         dit_config["image_model"] = "qwen_image"
+diff --git a/comfy/sd.py b/comfy/sd.py
+index a73607c..b6a5302 100644
+--- a/comfy/sd.py
++++ b/comfy/sd.py
+@@ -62,6 +62,7 @@ import comfy.text_encoders.hidream
+ import comfy.text_encoders.ace
+ import comfy.text_encoders.omnigen2
+ import comfy.text_encoders.qwen_image
++import comfy.text_encoders.qwen_image21
+ import comfy.text_encoders.hunyuan_image
+ import comfy.text_encoders.z_image
+ import comfy.text_encoders.krea2
+@@ -379,6 +380,8 @@ class CLIP:
+                     o = self.cond_stage_model.encode_token_weights(tokens)
+                     cond, pooled = o[:2]
+                     pooled_dict = {"pooled_output": pooled}
++                    if len(o) > 2:
++                        pooled_dict.update(o[2])
+                     # add clip_start_percent and clip_end_percent in pooled
+                     pooled_dict["clip_start_percent"] = t_range[0]
+                     pooled_dict["clip_end_percent"] = t_range[1]
+@@ -814,7 +817,20 @@ class VAE:
+                 self.memory_used_encode = lambda shape, dtype: (50 * (round((shape[2] + 7) / 8) * 8) * shape[3] * shape[4]) * model_management.dtype_size(dtype)
+                 self.working_dtypes = [torch.bfloat16, torch.float32]
+             elif "decoder.middle.0.residual.0.gamma" in sd:
+-                if "decoder.upsamples.0.upsamples.0.residual.2.weight" in sd:  # Wan 2.2 VAE
++                wan22_layout = "decoder.upsamples.0.upsamples.0.residual.2.weight" in sd
++                head = sd.get("decoder.head.2.weight", None)
++                if wan22_layout and head is not None and head.ndim == 5 and head.shape[2] == 1:  # Qwen Image 2.1 VAE: Wan 2.2 layout, temporal kernel 1, no patchify, RGBA
++                    self.upscale_ratio = 16
++                    self.downscale_ratio = 16
++                    self.latent_channels = 64
++                    self.output_channels = sd["decoder.head.2.weight"].shape[0]
++                    self.pad_channel_value = 1.0  # opaque alpha for RGB input
++                    ddconfig = {"dim": sd["encoder.conv1.weight"].shape[0], "dec_dim": sd["decoder.head.0.gamma"].shape[0], "z_dim": self.latent_channels, "dim_mult": [1, 2, 4, 8, 8], "num_res_blocks": 2, "attn_scales": [], "temperal_downsample": [False, True, True, True], "dropout": 0.0, "image_channels": self.output_channels, "patch_size": 1, "temporal_kernel": 1}
++                    self.first_stage_model = comfy.ldm.wan.vae2_2.WanVAE(**ddconfig)
++                    self.working_dtypes = [torch.bfloat16, torch.float16, torch.float32]
++                    self.memory_used_encode = lambda shape, dtype: 600 * shape[2] * shape[3] * model_management.dtype_size(dtype)
++                    self.memory_used_decode = lambda shape, dtype: 900 * shape[2] * shape[3] * (16 * 16) * model_management.dtype_size(dtype)
++                elif wan22_layout:  # Wan 2.2 VAE
+                     self.upscale_ratio = (lambda a: max(0, a * 4 - 3), 16, 16)
+                     self.upscale_index_formula = (4, 16, 16)
+                     self.downscale_ratio = (lambda a: max(0, math.floor((a + 3) / 4)), 16, 16)
+@@ -1138,9 +1154,9 @@ class VAE:
+ 
+         decode_fn = lambda a: self.first_stage_model.decode(a.to(self.vae_dtype).to(self.device)).to(dtype=self.vae_output_dtype())
+         output = self.process_output(
+-            (comfy.utils.tiled_scale(samples, decode_fn, tile_x // 2, tile_y * 2, overlap, upscale_amount = self.upscale_ratio, output_device=self.output_device, pbar = pbar) +
+-            comfy.utils.tiled_scale(samples, decode_fn, tile_x * 2, tile_y // 2, overlap, upscale_amount = self.upscale_ratio, output_device=self.output_device, pbar = pbar) +
+-             comfy.utils.tiled_scale(samples, decode_fn, tile_x, tile_y, overlap, upscale_amount = self.upscale_ratio, output_device=self.output_device, pbar = pbar))
++            (comfy.utils.tiled_scale(samples, decode_fn, tile_x // 2, tile_y * 2, overlap, upscale_amount = self.upscale_ratio, out_channels=self.output_channels, output_device=self.output_device, pbar = pbar) +
++            comfy.utils.tiled_scale(samples, decode_fn, tile_x * 2, tile_y // 2, overlap, upscale_amount = self.upscale_ratio, out_channels=self.output_channels, output_device=self.output_device, pbar = pbar) +
++             comfy.utils.tiled_scale(samples, decode_fn, tile_x, tile_y, overlap, upscale_amount = self.upscale_ratio, out_channels=self.output_channels, output_device=self.output_device, pbar = pbar))
+             / 3.0)
+         return output
+ 
+@@ -1912,6 +1928,10 @@ def load_text_encoder_state_dicts(state_dicts=[], embedding_directory=None, clip
+                 clip_data[0] = comfy.utils.state_dict_prefix_replace(clip_data[0], {"model.language_model.": "model.", "model.visual.": "visual.", "lm_head.": "model.lm_head."})
+                 clip_target.clip = comfy.text_encoders.joyimage.te(**llama_detect(clip_data))
+                 clip_target.tokenizer = comfy.text_encoders.joyimage.JoyImageTokenizer
++            elif clip_type == CLIPType.QWEN_IMAGE and te_model == TEModel.QWEN3VL_8B:  # Qwen-Image 2.1: full Qwen3-VL-8B, last hidden state, image slots spliced by the DiT.
++                clip_data[0] = comfy.utils.state_dict_prefix_replace(clip_data[0], {"model.language_model.": "model.", "model.visual.": "visual.", "lm_head.": "model.lm_head."})
++                clip_target.clip = comfy.text_encoders.qwen_image21.te(**llama_detect(clip_data))
++                clip_target.tokenizer = comfy.text_encoders.qwen_image21.QwenImage21Tokenizer
+             elif clip_type in (CLIPType.FLUX, CLIPType.FLUX2):  # Flux2 Klein reuses the Qwen3-VL LM (3-layer tap -> 12288); visual unused.
+                 klein_model_type = "qwen3_8b" if te_model == TEModel.QWEN3VL_8B else "qwen3_4b"
+                 clip_target.clip = comfy.text_encoders.flux.klein_te(**llama_detect(clip_data), model_type=klein_model_type)
+diff --git a/comfy/supported_models.py b/comfy/supported_models.py
+index d2b4e6a..d287512 100644
+--- a/comfy/supported_models.py
++++ b/comfy/supported_models.py
+@@ -23,6 +23,7 @@ import comfy.text_encoders.wan
+ import comfy.text_encoders.ace
+ import comfy.text_encoders.omnigen2
+ import comfy.text_encoders.qwen_image
++import comfy.text_encoders.qwen_image21
+ import comfy.text_encoders.hunyuan_image
+ import comfy.text_encoders.kandinsky5
+ import comfy.text_encoders.z_image
+@@ -2011,6 +2012,35 @@ class QwenImage(supported_models_base.BASE):
+         hunyuan_detect = comfy.text_encoders.hunyuan_video.llama_detect(state_dict, "{}qwen25_7b.transformer.".format(pref))
+         return supported_models_base.ClipTarget(comfy.text_encoders.qwen_image.QwenImageTokenizer, comfy.text_encoders.qwen_image.te(**hunyuan_detect))
+ 
++class QwenImage21(supported_models_base.BASE):
++    unet_config = {
++        "image_model": "qwen_image21",
++    }
++
++    # scheduler mu at 1024x1024 (base 0.5 @ 256 tokens, max 0.9 @ 8192)
++    sampling_settings = {
++        "multiplier": 1.0,
++        "shift": 0.69,
++    }
++
++    memory_usage_factor = 6.0
++
++    unet_extra_config = {}
++    latent_format = latent_formats.QwenImage21
++
++    supported_inference_dtypes = [torch.bfloat16, torch.float32]
++
++    vae_key_prefix = ["vae."]
++    text_encoder_key_prefix = ["text_encoders."]
++
++    def get_model(self, state_dict, prefix="", device=None):
++        return model_base.QwenImage21(self, device=device)
++
++    def clip_target(self, state_dict={}):
++        pref = self.text_encoder_key_prefix[0]
++        hunyuan_detect = comfy.text_encoders.hunyuan_video.llama_detect(state_dict, "{}qwen3vl_8b.transformer.".format(pref))
++        return supported_models_base.ClipTarget(comfy.text_encoders.qwen_image21.QwenImage21Tokenizer, comfy.text_encoders.qwen_image21.te(**hunyuan_detect))
++
+ class JoyImage(supported_models_base.BASE):
+     unet_config = {
+         "image_model": "joyimage",
+@@ -2547,6 +2577,7 @@ models = [
+     Boogu,
+     MageFlow,
+     QwenImage,
++    QwenImage21,
+     JoyImage,
+     Ideogram4,
+     Krea2,
+diff --git a/comfy_extras/nodes_model_patch.py b/comfy_extras/nodes_model_patch.py
+index d811129..1fda51d 100644
+--- a/comfy_extras/nodes_model_patch.py
++++ b/comfy_extras/nodes_model_patch.py
+@@ -226,6 +226,28 @@ def z_image_convert(sd):
+ 
+     return out_sd
+ 
++def dit_patch_operations(sd):
++    # 量化文件保持量化层 + bf16 计算，非量化文件按常规 bf16/fp32 选择。
++    # 量化这条路必须走通：bf16 版控制网要 7GB，和 6.9GB 的 unet 一起会把 16GB 显存压满，
++    # 采样慢到推不动；int8 版 3.5GB，显存刚好放得下。
++    quant = comfy.utils.detect_layer_quantization(sd, "")
++    if quant is not None:
++        return torch.bfloat16, comfy.ops.mixed_precision_ops(quant, torch.bfloat16)
++    load_device = comfy.model_management.get_torch_device()
++    dtype = comfy.model_management.unet_dtype(model_params=-1, supported_dtypes=[torch.bfloat16, torch.float32], weight_dtype=comfy.utils.weight_dtype(sd))
++    manual_cast_dtype = comfy.model_management.unet_manual_cast(dtype, load_device, supported_dtypes=[torch.bfloat16, torch.float32])
++    return dtype, comfy.ops.pick_operations(dtype, manual_cast_dtype, load_device=load_device)
++
++
++def in_sigma_range(transformer_options, sigma_range):
++    # 没有 sigmas 时一律当作"在范围内"，不要因为少一个键就把控制网静默关掉
++    sigmas = transformer_options.get("sigmas")
++    if sigmas is None:
++        return True
++    sigma = float(sigmas.flatten()[0])
++    return sigma_range[1] <= sigma <= sigma_range[0]
++
++
+ class ModelPatchLoader:
+     @classmethod
+     def INPUT_TYPES(s):
+@@ -266,6 +288,28 @@ class ModelPatchLoader:
+                     if torch.count_nonzero(ref_weight) == 0:
+                         config['broken'] = True
+             model = comfy.ldm.lumina.controlnet.ZImage_Control(device=comfy.model_management.unet_offload_device(), dtype=dtype, operations=comfy.ops.manual_cast, **config)
++        elif 'control_img_in.weight' in sd and 'control_blocks.0.img_mlp.out.weight' in sd:  # Qwen Image 2.1 Fun ControlNet
++            # 必须写成 from ... import ...：在这个函数里写 import comfy.xxx 会让 comfy 变成局部名，
++            # 上面那些 comfy.utils / comfy.ops 会当场炸成 UnboundLocalError。
++            from comfy.ldm.qwen_image21.model import QwenImage21FunControl
++            dtype, operations = dit_patch_operations(sd)
++            inner_dim = sd["control_img_in.weight"].shape[0]
++            gate_up = sd.get("control_blocks.0.img_mlp.gate_up.weight", None)
++            hidden_dim = gate_up.shape[0] // 2 if gate_up is not None else sd["control_blocks.0.img_mlp.proj.weight"].shape[0]
++            num_blocks = 0
++            while "control_blocks.{}.after_proj.weight".format(num_blocks) in sd:
++                num_blocks += 1
++            model = QwenImage21FunControl(
++                num_blocks=num_blocks,
++                control_in_dim=129,
++                inner_dim=inner_dim,
++                attention_head_dim=sd["control_blocks.0.attn.norm_q.weight"].shape[0],
++                mlp_ratio=hidden_dim // inner_dim,
++                fused_mlp=gate_up is not None,
++                operations=operations,
++                device=comfy.model_management.unet_offload_device(),
++                dtype=dtype,
++            )
+         elif 'controlnet_patch_embedding.weight' in sd:  # Uni3C controlnet for Wan
+             attn_key_replace = {".self_attn.to_q.": ".self_attn.q.",
+                                 ".self_attn.to_k.": ".self_attn.k.",
+@@ -549,6 +593,141 @@ class ZImageControlPatch:
+     def models(self):
+         return [self.model_patch]
+ 
++class _MaybePauseMalloc:
++    # 本地的 comfy.model_prefetch 还没有 pause_malloc_graph 这个内存钩子。
++    # 它是纯粹的显存优化，缺了不影响正确性，所以有就进、没有就退化成空操作，
++    # 不要让控制网因为一个可选钩子整个跑不起来。
++    def __enter__(self):
++        fn = getattr(comfy.model_prefetch, "pause_malloc_graph", None)
++        self._ctx = fn() if fn is not None else None
++        if self._ctx is not None:
++            self._ctx.__enter__()
++        return self
++
++    def __exit__(self, *exc):
++        if self._ctx is not None:
++            return self._ctx.__exit__(*exc)
++        return False
++
++
++class QwenImage21FunControlPatch:
++    def __init__(self, model_patch, vae, image, strength, inpaint_image=None, mask=None, sigma_range=(float("inf"), 0.0)):
++        self.model_patch = model_patch
++        self.vae = vae
++        self.image = image
++        self.inpaint_image = inpaint_image
++        self.mask = mask
++        self.strength = strength
++        self.sigma_range = sigma_range
++        self.active = False
++        self.injection_layers = None
++        self.control = None
++        self.stream = None
++        self.pristine = None
++
++    def prepare(self, h, w):
++        # 每个目标 token 129 通道：控制 latent | 保留掩膜 | 被遮图的 latent，没给的部分填零
++        if self.control is not None and self.control.shape[-2:] == (h, w):
++            return
++        width, height = w * self.vae.spacial_compression_encode(), h * self.vae.spacial_compression_encode()
++        latent_format = comfy.latent_formats.QwenImage21()
++        loaded_models = comfy.model_management.loaded_models(only_currently_used=True)
++        try:
++            control = torch.zeros(1, latent_format.latent_channels, h, w)
++            if self.image is not None:
++                image = comfy.utils.common_upscale(self.image[:1].movedim(-1, 1), width, height, "bicubic", "disabled")
++                control = latent_format.process_in(self.vae.encode(image.movedim(1, -1))).float().cpu()
++            regen = torch.ones(1, 1, height, width)
++            if self.mask is not None:
++                mask = self.mask.reshape(-1, 1, *self.mask.shape[-2:])[:1].float().cpu()
++                regen = (comfy.utils.common_upscale(mask, width, height, "bilinear", "disabled") >= 0.5).float()
++            inpaint = torch.zeros_like(control)
++            if self.inpaint_image is not None:
++                # 重绘像素取中灰，也就是 VAE [-1,1] 输入的零点
++                image = comfy.utils.common_upscale(self.inpaint_image[:1].movedim(-1, 1), width, height, "bicubic", "disabled").float().cpu()
++                inpaint = latent_format.process_in(self.vae.encode((image * (1 - regen) + 0.5 * regen).movedim(1, -1))).float().cpu()
++            keep = 1 - torch.nn.functional.interpolate(regen, size=(h, w), mode="nearest")
++        finally:
++            comfy.model_management.load_models_gpu(loaded_models)
++        self.control = torch.cat([control, keep, inpaint], dim=1)
++
++    def diffusion_model_wrapper(self, executor, x, timestep, context, ref_latents, image_slots, transformer_options, **kwargs):
++        self.active = in_sigma_range(transformer_options, self.sigma_range)
++        if self.active:
++            with _MaybePauseMalloc():
++                self.prepare(*x.shape[-2:])
++        else:
++            # 范围之外把 block patch 摘掉，让模型能用自己的 prefix cache
++            dit = transformer_options.get("patches_replace", {}).get("dit", {})
++            dit = {k: p.previous if isinstance(p, QwenImage21FunControlBlockPatch) and p.control_patch is self else p for k, p in dit.items()}
++            dit = {k: p for k, p in dit.items() if p is not None}
++            transformer_options = {**transformer_options, "patches_replace": {**transformer_options["patches_replace"], "dit": dit}}
++        try:
++            return executor(x, timestep, context, ref_latents, image_slots, transformer_options, **kwargs)
++        finally:
++            self.stream = None
++            self.pristine = None
++
++    def before_block(self, block_index, args):
++        if self.active and block_index == self.injection_layers[0]:
++            # 基础 block 会就地改输入，先存一份原样
++            self.pristine = args["img"].clone()
++
++    def after_block(self, block_index, args, out):
++        if not self.active:
++            return out
++        model = self.model_patch.model
++        index = self.injection_layers.index(block_index)
++        if index == 0:
++            self.control = self.control.to(out["img"].device, out["img"].dtype)
++            self.stream = model.init_stream(self.pristine, self.control.flatten(2).transpose(1, 2), args["prefix_len"])
++            self.pristine = None
++        self.stream, skip = model.step(index, self.stream, args["mod"], args["pe"], args["attn_fn"], args["prefix_len"], args["transformer_options"])
++        out["img"].add_(skip, alpha=self.strength)
++        return out
++
++    def to(self, device_or_dtype):
++        if isinstance(device_or_dtype, torch.device):
++            if self.control is not None:
++                self.control = self.control.to(device_or_dtype)
++            self.stream = None
++        return self
++
++    def cleanup(self):
++        self.control = None
++        self.stream = None
++        self.pristine = None
++        self.active = False
++
++    def models(self):
++        return [self.model_patch]
++
++    def register(self, model):
++        # 控制 block 与基础 block 按 (num_base / num_control) 的步长配对
++        num_base = len(model.get_model_object("diffusion_model").transformer_blocks)
++        self.injection_layers = list(range(0, num_base, num_base // len(self.model_patch.model.control_blocks)))
++        model.add_wrapper(comfy.patcher_extension.WrappersMP.DIFFUSION_MODEL, self.diffusion_model_wrapper)
++        blocks_replace = model.model_options.get("transformer_options", {}).get("patches_replace", {}).get("dit", {})
++        for block_index in self.injection_layers:
++            previous = blocks_replace.get(("single_block", block_index))
++            model.set_model_patch_replace(QwenImage21FunControlBlockPatch(self, block_index, previous), "dit", "single_block", block_index)
++
++
++class QwenImage21FunControlBlockPatch:
++    def __init__(self, control_patch, block_index, previous):
++        self.control_patch = control_patch
++        self.block_index = block_index
++        self.previous = previous
++
++    def __call__(self, args, extra_args):
++        # 控制流的状态放在基础 block 的分配作用域之外
++        with _MaybePauseMalloc():
++            self.control_patch.before_block(self.block_index, args)
++        out = extra_args["original_block"](args) if self.previous is None else self.previous(args, extra_args)
++        with _MaybePauseMalloc():
++            return self.control_patch.after_block(self.block_index, args, out)
++
++
+ class QwenImageDiffsynthControlnet:
+     @classmethod
+     def INPUT_TYPES(s):
+@@ -571,6 +750,11 @@ class QwenImageDiffsynthControlnet:
+             image = image[:, :, :, :3]
+         if inpaint_image is not None:
+             inpaint_image = inpaint_image[:, :, :, :3]
++        from comfy.ldm.qwen_image21.model import QwenImage21FunControl
++        if isinstance(model_patch.model, QwenImage21FunControl):
++            # Qwen-Image 2.1 的 Fun ControlNet 走的是另一套：按 block 注入跳连，不是双 block patch
++            QwenImage21FunControlPatch(model_patch, vae, image, strength, inpaint_image=inpaint_image, mask=mask).register(model_patched)
++            return (model_patched,)
+         if mask is not None:
+             if mask.ndim == 3:
+                 mask = mask.unsqueeze(1)
+diff --git a/comfy_extras/nodes_qwen.py b/comfy_extras/nodes_qwen.py
+index 4960774..9703494 100644
+--- a/comfy_extras/nodes_qwen.py
++++ b/comfy_extras/nodes_qwen.py
+@@ -106,6 +106,108 @@ class TextEncodeQwenImageEditPlus(io.ComfyNode):
+         return io.NodeOutput(conditioning)
+ 
+ 
++class TextEncodeQwenImage21(io.ComfyNode):
++    @classmethod
++    def define_schema(cls):
++        return io.Schema(
++            node_id="TextEncodeQwenImage21",
++            display_name="Text Encode Qwen Image 2.1",
++            category="model/conditioning/qwen image",
++            inputs=[
++                io.Clip.Input("clip"),
++                io.String.Input("prompt", multiline=True, dynamic_prompts=True),
++                io.String.Input("negative_prompt", multiline=True, dynamic_prompts=True),
++                io.Vae.Input("vae", optional=True),
++                io.Int.Input("resolution", default=1024, min=0, max=4096, step=32,
++                             tooltip="Reference images are resized to about resolution x resolution pixels, at multiples of 32, preserving aspect ratio. 0 keeps each reference at its own size, rounded to a multiple of 32. "),
++                io.Autogrow.Input(
++                    "images",
++                    template=io.Autogrow.TemplateNames(
++                        io.Image.Input("image"),
++                        names=[f"image_{i}" for i in range(1, 17)],
++                        min=0,
++                    ),
++                    tooltip="Reference images, seen by the text encoder and spliced into the sequence as VAE latents.",
++                ),
++            ],
++            outputs=[
++                io.Conditioning.Output(display_name="positive"),
++                io.Conditioning.Output(display_name="negative"),
++                io.Latent.Output(display_name="latent",
++                                 tooltip="Empty latent on the first reference image's size, to match with sampling as any other size shifts the edit."),
++            ],
++        )
++
++    @classmethod
++    def execute(cls, clip, prompt, negative_prompt, vae=None, resolution=1024, images: io.Autogrow.Type = None) -> io.NodeOutput:
++        ref_latents = []
++        images_vl = []
++        images = images or {}
++        latent_w = latent_h = resolution or 1024
++        for name in sorted(images, key=lambda n: int(n.rsplit("_", 1)[-1])):
++            image = images[name]
++            if image is None:
++                continue
++            # same resize for the text encoder and the VAE, so every vision slot covers 2x2 latents; one image per input
++            samples = image[:1].movedim(-1, 1)
++            if resolution > 0:
++                ratio = samples.shape[3] / samples.shape[2]
++                width = round(math.sqrt(resolution * resolution * ratio) / 32) * 32
++                height = round(math.sqrt(resolution * resolution / ratio) / 32) * 32
++            else:
++                width, height = round(samples.shape[3] / 32) * 32, round(samples.shape[2] / 32) * 32
++            width, height = max(32, width), max(32, height)
++            if (width, height) == (samples.shape[3], samples.shape[2]):
++                s = image[:1]
++            else:
++                s = comfy.utils.common_upscale(samples, width, height, "lanczos", "disabled").movedim(1, -1)
++            if not images_vl:
++                latent_w, latent_h = width, height
++            rgb = s[:, :, :, :3]
++            if s.shape[-1] > 3:
++                rgb = rgb * s[:, :, :, 3:] + (1.0 - s[:, :, :, 3:])  # the vision tower sees alpha over white, the vae keeps all four
++            images_vl.append(rgb)
++            if vae is not None:
++                ref_latents.append(vae.encode(s))
++
++        keep_vision = len(ref_latents) == 0
++        positive = clip.encode_from_tokens_scheduled(clip.tokenize(prompt, images=images_vl, keep_vision=keep_vision, prevent_empty_text=True))
++        negative = clip.encode_from_tokens_scheduled(clip.tokenize(negative_prompt, images=images_vl, keep_vision=keep_vision, prevent_empty_text=True))
++        if len(ref_latents) > 0:
++            positive = node_helpers.conditioning_set_values(positive, {"reference_latents": ref_latents}, append=True)
++            negative = node_helpers.conditioning_set_values(negative, {"reference_latents": ref_latents}, append=True)
++        latent = torch.zeros([1, 64, latent_h // 16, latent_w // 16], device=comfy.model_management.intermediate_device())
++        return io.NodeOutput(positive, negative, {"samples": latent})
++
++
++class QwenImage21Cache(io.ComfyNode):
++    @classmethod
++    def define_schema(cls):
++        return io.Schema(
++            node_id="QwenImage21Cache",
++            display_name="Qwen Image 2.1 Cache",
++            category="model/conditioning/qwen image",
++            description=(
++                "Allows setting the KV cache device and quantization, by default the model uses the auto -option. Quantization potentially speeds up edit workflows when memory starved "
++            ),
++            inputs=[
++                io.Model.Input("model"),
++                io.Combo.Input("device", options=["auto", "gpu", "cpu", "off"], default="auto",
++                               tooltip="auto uses spare VRAM, then RAM. cpu (RAM) is prefetched behind compute and costs little speed. off recomputes the prefix every step, which is slower but is the one way to rule the cache out."),
++                io.Combo.Input("dtype", options=["default", "int8", "int4"], default="default",
++                               tooltip="Storage precision. default is lossless. int8 halves the cache at about bf16 accuracy, int4 quarters it but roughly doubles the per-step error."),
++            ],
++            outputs=[io.Model.Output()],
++            is_experimental=True,
++        )
++
++    @classmethod
++    def execute(cls, model, device, dtype) -> io.NodeOutput:
++        m = model.clone()
++        m.model_options["transformer_options"]["qwen_image21_cache"] = {"device": device, "dtype": dtype}
++        return io.NodeOutput(m)
++
++
+ class EmptyQwenImageLayeredLatentImage(io.ComfyNode):
+     @classmethod
+     def define_schema(cls):
+@@ -136,6 +238,8 @@ class QwenExtension(ComfyExtension):
+         return [
+             TextEncodeQwenImageEdit,
+             TextEncodeQwenImageEditPlus,
++            TextEncodeQwenImage21,
++            QwenImage21Cache,
+             EmptyQwenImageLayeredLatentImage,
+         ]
+ 
+diff --git a/server.py b/server.py
+index c9ffcaa..aef06e6 100644
+--- a/server.py
++++ b/server.py
+@@ -1069,10 +1069,24 @@ class PromptServer():
+             queue_info['queue_pending'] = _remove_sensitive_from_queue(current_queue[1])
+             return web.json_response(queue_info)
+ 
++        @routes.get("/user.css")
++        async def get_user_css(request):
++            user_root = folder_paths.get_public_user_directory("default") or folder_paths.get_user_directory()
++            path = os.path.join(user_root, "user.css")
++            if os.path.exists(path):
++                return web.FileResponse(path, headers={"Content-Type": "text/css"})
++            return web.Response(status=404)
++
+         @routes.post("/prompt")
+         async def post_prompt(request):
+             logging.info("got prompt")
+-            json_data =  await request.json()
++            try:
++                json_data = await request.json()
++            except json.JSONDecodeError:
++                return web.json_response(
++                    {"error": "Request body must be valid JSON"},
++                    status=400
++                )
+             json_data = self.trigger_on_prompt(json_data)
+ 
+             if "number" in json_data:
+@@ -1145,7 +1159,13 @@ class PromptServer():
+ 
+         @routes.post("/queue")
+         async def post_queue(request):
+-            json_data =  await request.json()
++            try:
++                json_data = await request.json()
++            except json.JSONDecodeError:
++                return web.json_response(
++                    {"error": "Request body must be valid JSON"},
++                    status=400
++                )
+             if "clear" in json_data:
+                 if json_data["clear"]:
+                     self.prompt_queue.wipe_queue()
+@@ -1191,7 +1211,13 @@ class PromptServer():
+ 
+         @routes.post("/free")
+         async def post_free(request):
+-            json_data = await request.json()
++            try:
++                json_data = await request.json()
++            except json.JSONDecodeError:
++                return web.json_response(
++                    {"error": "Request body must be valid JSON"},
++                    status=400
++                )
+             unload_models = json_data.get("unload_models", False)
+             free_memory = json_data.get("free_memory", False)
+             if unload_models:
+@@ -1202,7 +1228,13 @@ class PromptServer():
+ 
+         @routes.post("/history")
+         async def post_history(request):
+-            json_data =  await request.json()
++            try:
++                json_data = await request.json()
++            except json.JSONDecodeError:
++                return web.json_response(
++                    {"error": "Request body must be valid JSON"},
++                    status=400
++                )
+             if "clear" in json_data:
+                 if json_data["clear"]:
+                     self.prompt_queue.wipe_history()

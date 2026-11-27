@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\06 质量检查清单与抽检报告模板.docx",
+  "sourceSha256": "a8d8623c130dbdc4bde8b37731dc063799ac9e3bcf783363db7a6768e405a445",
+  "dpi": 110,
+  "pageCount": 2,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview6\\f7\\page-0001.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 58783
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview6\\f7\\page-0002.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 46824
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

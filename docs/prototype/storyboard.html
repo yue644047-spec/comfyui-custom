@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>鲸界导演台 · 分镜</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0A0C11;
+    color: #E6E9EF;
+    font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", -apple-system, system-ui, sans-serif;
+  }
+  .mono {
+    font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frame-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .frame-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  iconify-icon { display: inline-flex; align-items: center; }
+
+  /* 故事板画布 */
+  .sb-canvas {
+    background-color: #0A0C11;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    cursor: grab;
+  }
+  .sb-canvas.sb-panning { cursor: grabbing; }
+  .sb-card { cursor: move; }
+  .sb-card:hover { border-color: rgba(255,255,255,0.28) !important; }
+  .sb-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+  .sb-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+</style>
+</head>
+<body class="h-full w-full overflow-hidden">
+<div class="flex h-full w-full overflow-hidden">
+<!-- 左侧固定导航 176px -->
+<aside class="flex h-full w-[176px] shrink-0 flex-col border-r border-white/[0.08] bg-[#0A0C11]">
+<!-- 品牌区 -->
+<a class="flex items-center gap-[8px] px-[12px] py-[16px]" href="overview.html">
+<div class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[6px] bg-[#E2A33C] text-[#0A0C11]">
+<iconify-icon class="text-[20px]" icon="lucide:clapperboard" stroke-width="1.75"></iconify-icon>
+</div>
+<div class="min-w-0">
+<div class="truncate text-[13px] font-semibold tracking-wide text-[#E6E9EF]">鲸界导演台</div>
+<div class="truncate text-[11px] text-[#8B93A3]">STUDIO / 本地生产线</div>
+</div>
+</a>
+<!-- 导航项 -->
+<nav class="flex flex-1 flex-col gap-[4px] px-[8px] pt-[4px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="项目" href="overview.html">
+<iconify-icon class="text-[16px]" icon="lucide:folder-kanban" stroke-width="1.75"></iconify-icon>
+<span>项目</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="剧本" href="script.html">
+<iconify-icon class="text-[16px]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span>剧本</span>
+</a>
+<a class="nav-item relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]" data-nav="分镜" href="storyboard.html">
+<span class="absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span>分镜</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="镜头台" href="shot.html">
+<iconify-icon class="text-[16px]" icon="lucide:video" stroke-width="1.75"></iconify-icon>
+<span>镜头台</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="资产" href="assets.html">
+<iconify-icon class="text-[16px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>资产</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="三维" href="three-d.html">
+<iconify-icon class="text-[16px]" icon="lucide:boxes" stroke-width="1.75"></iconify-icon>
+<span>三维</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="作业" href="jobs.html">
+<iconify-icon class="text-[16px]" icon="lucide:list-checks" stroke-width="1.75"></iconify-icon>
+<span>作业</span>
+<span class="mono ml-auto rounded-[6px] bg-[#171B24] px-[4px] text-[11px] leading-[16px] text-[#E2A33C]">2</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="成片" href="deliver.html">
+<iconify-icon class="text-[16px]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>成片</span>
+</a>
+</nav>
+<!-- 底部设置 -->
+<div class="border-t border-white/[0.08] px-[8px] py-[8px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="设置" href="settings.html">
+<iconify-icon class="text-[16px]" icon="lucide:settings" stroke-width="1.75"></iconify-icon>
+<span>设置</span>
+</a>
+</div>
+</aside>
+<!-- 右侧主区 -->
+<div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+<!-- 顶部条 64px -->
+<header class="flex h-[64px] shrink-0 items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px]">
+<div class="flex items-baseline gap-[8px]">
+<h1 class="text-[20px] font-semibold text-[#E6E9EF]">分镜</h1>
+<span class="text-[12px] text-[#8B93A3]">新凤，从山野来 · <span class="mono">18</span> 个镜头 · <span class="mono">01:30</span></span>
+</div>
+<div class="ml-auto flex items-center gap-[12px]">
+<!-- 视图切换分段控件 -->
+<div class="flex items-center rounded-[6px] border border-white/[0.08] bg-[#12151C] p-[4px]">
+<button class="view-seg rounded-[6px] bg-[#171B24] px-[12px] py-[4px] text-[12px] text-[#E6E9EF]" data-view="canvas" type="button">故事板画布</button>
+<button class="view-seg rounded-[6px] px-[12px] py-[4px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="card" type="button">分镜卡片</button>
+</div>
+<button class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:scissors" stroke-width="1.75"></iconify-icon>
+<span>一键拆变化帧</span>
+</button>
+<button class="flex items-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:sparkles" stroke-width="1.75"></iconify-icon>
+<span>一键生成关键帧</span>
+</button>
+</div>
+</header>
+<!-- 主体三栏 -->
+<div class="flex min-h-0 flex-1 overflow-hidden">
+<!-- 左栏 镜头清单 240px -->
+<div class="flex h-full w-[240px] shrink-0 flex-col border-r border-white/[0.08] bg-[#12151C]">
+<div class="shrink-0 p-[12px]">
+<div class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] focus-within:border-[#E2A33C]/50">
+<iconify-icon class="shrink-0 text-[14px] text-[#8B93A3]" icon="lucide:search" stroke-width="1.75"></iconify-icon>
+<input class="w-full bg-transparent text-[12px] text-[#E6E9EF] placeholder-[#8B93A3] outline-none" id="shot-search" placeholder="搜索镜头" type="text"/>
+</div>
+</div>
+<!-- 镜头清单 按分幕分组 可滚动 -->
+<div class="frame-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-[8px]">
+<!-- 分幕：序章 · 山醒 -->
+<div class="act-group" data-act="序章 · 山醒">
+<div class="act-head group flex items-center gap-[6px] rounded-[6px] px-[8px] py-[8px]">
+<button class="act-toggle flex min-w-0 flex-1 items-center gap-[6px] text-left" type="button">
+<iconify-icon class="act-chevron shrink-0 text-[15px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<span class="min-w-0 flex-1 truncate text-[15px] text-[#E6E9EF]">序章 · 山醒</span>
+<span class="mono shrink-0 text-[12px] text-[#8B93A3]"><span class="act-count">4</span> 镜</span>
+</button>
+<button class="act-del hidden h-[24px] w-[24px] shrink-0 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-act="序章 · 山醒" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="act-shots flex flex-col gap-[4px]">
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[8px] py-[8px] text-left" data-name="晨雾茶园" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">01</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Misty tea plantation at dawn" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">01 · 晨雾茶园</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="1" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="云海山脊" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">02</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Layered mountain ridges above a sea of clouds" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">02 · 云海山脊</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="2" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="露珠入掌" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">03</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Macro view of dew resting on the tip of a tea leaf" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">03 · 露珠入掌</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="3" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="茶山苏醒" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">04</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="First light waking up the tea mountain" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">04 · 茶山苏醒</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#E2A33C] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="4" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+</div>
+</div>
+<!-- 分幕：第一幕 · 叶的远行 -->
+<div class="act-group" data-act="第一幕 · 叶的远行">
+<div class="act-head group flex items-center gap-[6px] rounded-[6px] px-[8px] py-[8px]">
+<button class="act-toggle flex min-w-0 flex-1 items-center gap-[6px] text-left" type="button">
+<iconify-icon class="act-chevron shrink-0 text-[15px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<span class="min-w-0 flex-1 truncate text-[15px] text-[#E6E9EF]">第一幕 · 叶的远行</span>
+<span class="mono shrink-0 text-[12px] text-[#8B93A3]"><span class="act-count">9</span> 镜</span>
+</button>
+<button class="act-del hidden h-[24px] w-[24px] shrink-0 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-act="第一幕 · 叶的远行" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="act-shots flex flex-col gap-[4px]">
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="指尖掐尖" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">05</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fingers picking a young tea leaf" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">05 · 指尖掐尖</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="5" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="一芽一叶" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">06</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="One bud and one leaf held between fingers" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">06 · 一芽一叶</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="6" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="竹篓渐满" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">07</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Bamboo basket filling with tea leaves" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">07 · 竹篓渐满</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="7" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="山路蜿蜒" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">08</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A winding mountain road through the tea hills" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">08 · 山路蜿蜒</div>
+<div class="mono text-[11px] text-[#8B93A3]">6.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="8" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="叶片远行" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">09</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A single tea leaf carried away on the wind" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">09 · 叶片远行</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="9" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="山间回望" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">10</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Looking back over layered tea mountains" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">10 · 山间回望</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="10" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="摊晾竹席" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">11</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves withering on bamboo mats" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">11 · 摊晾竹席</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="11" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="杀青铁锅" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">12</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves tossed in a hot iron wok" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">12 · 杀青铁锅</div>
+<div class="mono text-[11px] text-[#8B93A3]">6.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="12" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="揉捻成条" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">13</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves rolled into slender strips by hand" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">13 · 揉捻成条</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="13" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+</div>
+</div>
+<!-- 分幕：第二幕 · 一盏新茶 -->
+<div class="act-group" data-act="第二幕 · 一盏新茶">
+<div class="act-head group flex items-center gap-[6px] rounded-[6px] px-[8px] py-[8px]">
+<button class="act-toggle flex min-w-0 flex-1 items-center gap-[6px] text-left" type="button">
+<iconify-icon class="act-chevron shrink-0 text-[15px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<span class="min-w-0 flex-1 truncate text-[15px] text-[#E6E9EF]">第二幕 · 一盏新茶</span>
+<span class="mono shrink-0 text-[12px] text-[#8B93A3]"><span class="act-count">5</span> 镜</span>
+</button>
+<button class="act-del hidden h-[24px] w-[24px] shrink-0 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-act="第二幕 · 一盏新茶" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="act-shots flex flex-col gap-[4px]">
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="热水落杯" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">14</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Hot water pouring into a glass cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">14 · 热水落杯</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="14" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="叶片舒展" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">15</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves unfurling in the water" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">15 · 叶片舒展</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="15" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="一盏新茶" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">16</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A freshly brewed cup of green tea" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">16 · 一盏新茶</div>
+<div class="mono text-[11px] text-[#8B93A3]">5.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="16" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="茶香升起" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">17</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Steam rising from the tea cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">17 · 茶香升起</div>
+<div class="mono text-[11px] text-[#8B93A3]">4.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="17" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+<button class="shot-item group relative flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left transition-colors hover:bg-[#171B24]" data-name="山野余韵" type="button">
+<span class="mono w-[20px] shrink-0 text-[11px] text-[#8B93A3]">18</span>
+<div class="relative h-[27px] w-[48px] shrink-0 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fading mountain scenery aftertaste at dusk" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">18 · 山野余韵</div>
+<div class="mono text-[11px] text-[#8B93A3]">6.0s</div>
+</div>
+<span class="h-[8px] w-[8px] shrink-0 rounded-full bg-[#3A4150] transition-transform group-hover:translate-x-[-22px]"></span>
+<button class="shot-del absolute right-[8px] top-1/2 hidden h-[24px] w-[24px] -translate-y-1/2 items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="18" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</button>
+</div>
+</div>
+</div>
+<!-- 列表底部固定一行 -->
+<div class="flex shrink-0 items-center justify-between border-t border-white/[0.08] px-[12px] py-[12px]">
+<span class="text-[12px] text-[#8B93A3]">已完成</span>
+<span class="mono text-[12px] text-[#E6E9EF]"><span id="done-count">12</span> <span class="text-[#8B93A3]">/</span> <span class="text-[#E2A33C]" id="shot-total">18</span></span>
+</div>
+</div>
+<!-- 中栏 故事板画布 -->
+<div class="frame-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+<div class="flex flex-col gap-[16px] p-[24px]">
+<!-- 分幕分段控件 -->
+<div class="flex flex-wrap items-center gap-[12px]" id="act-seg-row">
+<div class="flex flex-wrap items-center rounded-[6px] border border-white/[0.08] bg-[#12151C] p-[4px]">
+<button class="act-seg rounded-[6px] bg-[#171B24] px-[12px] py-[4px] text-[12px] text-[#E6E9EF]" data-act="序章 · 山醒" type="button">序章 · 山醒</button>
+<button class="act-seg rounded-[6px] px-[12px] py-[4px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="第一幕 · 叶的远行" type="button">第一幕 · 叶的远行</button>
+<button class="act-seg rounded-[6px] px-[12px] py-[4px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="第二幕 · 一盏新茶" type="button">第二幕 · 一盏新茶</button>
+</div>
+<span class="text-[12px] text-[#8B93A3]">本幕 <span class="mono text-[#E6E9EF]" id="act-shot-count">4</span> 镜</span>
+</div>
+<!-- 故事板画布视图（默认） -->
+<div class="flex min-h-0 flex-col gap-[12px]" id="canvas-view">
+<div class="relative h-[560px] overflow-hidden rounded-[10px] border-y border-white/[0.08] bg-[#0A0C11] sb-canvas" id="sb-canvas">
+<div class="absolute left-0 top-0" id="sb-world" style="transform-origin:0 0">
+<div class="absolute" data-group="0" data-label="序章 · 山醒" data-phase="" style="left:48px; top:24px; width:900px; height:300px;">
+<div class="absolute" style="left:0; top:0;">
+<div class="text-[15px] text-[#E6E9EF]">序章 · 山醒</div>
+<div class="mt-[6px] h-px w-[40px] bg-[#E2A33C]"></div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-[#E2A33C] bg-[#12151C]" data-shot-index="1" style="left:40px; top:56px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Misty tea plantation at dawn" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">01</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">晨雾茶园</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">天还没亮，雾先醒了</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="2" style="left:300px; top:78px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Layered mountain ridges above a sea of clouds" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">02</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">云海山脊</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">茶山在云里露出脊背</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="3" style="left:560px; top:56px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Macro view of dew resting on the tip of a tea leaf" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">03</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">露珠入掌</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">露水停在叶尖上</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="4" style="left:800px; top:80px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="First ray of sunlight falling on the waking tea mountain" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">04</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">茶山苏醒</div>
+<div class="truncate text-[11px] text-[#8B93A3]">近景 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">第一缕光落下来</div>
+</div>
+</div>
+</div>
+<div class="absolute" data-group="1" data-label="第一幕 · 叶的远行" data-phase="" style="left:48px; top:366px; width:1900px; height:300px;">
+<div class="absolute" style="left:0; top:0;">
+<div class="text-[15px] text-[#E6E9EF]">第一幕 · 叶的远行</div>
+<div class="mt-[6px] h-px w-[40px] bg-[#E2A33C]"></div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="5" style="left:40px; top:52px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fingers pinching a tender tea bud" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">05</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">指尖掐尖</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">指尖一掐，就是一年</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="6" style="left:250px; top:74px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="One bud and one leaf held between fingers" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">06</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">一芽一叶</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">一芽一叶，都是春色</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="7" style="left:460px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Bamboo basket filling with tea leaves" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">07</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">竹篓渐满</div>
+<div class="truncate text-[11px] text-[#8B93A3]">近景 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">一篓春色，压弯了竹篾</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="8" style="left:670px; top:72px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A winding mountain road through the tea hills" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">08</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">山路蜿蜒</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 6.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">山路弯弯，绕过几座山</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="9" style="left:880px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A single tea leaf carried away on the wind" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">09</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">叶片远行</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">一片叶子，也要走很远</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="10" style="left:1090px; top:74px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Looking back over layered tea mountains" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">10</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">山间回望</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">回头再看一眼这片山</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="11" style="left:1300px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves withering on bamboo mats" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">11</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">摊晾竹席</div>
+<div class="truncate text-[11px] text-[#8B93A3]">俯拍 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">摊开，让时间慢慢走过</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="12" style="left:1510px; top:72px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves tossed in a hot iron wok" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">12</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">杀青铁锅</div>
+<div class="truncate text-[11px] text-[#8B93A3]">中景 · 6.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">铁锅滚烫，青叶翻飞</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="13" style="left:1720px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves rolled into slender strips by hand" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">13</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">揉捻成条</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">揉成条，锁住山气</div>
+</div>
+</div>
+</div>
+<div class="absolute" data-group="2" data-label="第二幕 · 一盏新茶" data-phase="" style="left:48px; top:708px; width:1100px; height:300px;">
+<div class="absolute" style="left:0; top:0;">
+<div class="text-[15px] text-[#E6E9EF]">第二幕 · 一盏新茶</div>
+<div class="mt-[6px] h-px w-[40px] bg-[#E2A33C]"></div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="14" style="left:40px; top:52px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Hot water pouring into a glass cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">14</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">热水落杯</div>
+<div class="truncate text-[11px] text-[#8B93A3]">近景 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">热水落杯，叶醒了</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="15" style="left:250px; top:74px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves unfurling in the water" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">15</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">叶片舒展</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">叶片慢慢展开</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="16" style="left:460px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A freshly brewed cup of green tea" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">16</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">一盏新茶</div>
+<div class="truncate text-[11px] text-[#8B93A3]">中景 · 5.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">一盏新茶，是山野的回信</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="17" style="left:670px; top:72px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Steam rising from the tea cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">17</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">茶香升起</div>
+<div class="truncate text-[11px] text-[#8B93A3]">特写 · 4.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">茶香顺着热气升起</div>
+</div>
+</div>
+<div class="sb-card absolute rounded-[10px] border border-white/[0.08] bg-[#12151C]" data-shot-index="18" style="left:880px; top:50px; width:200px;">
+<div class="relative aspect-video w-full overflow-hidden rounded-t-[10px] bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fading mountain scenery aftertaste at dusk" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">18</span>
+</div>
+<div class="flex flex-col gap-[4px] p-[10px]">
+<div class="truncate text-[13px] text-[#E6E9EF]">山野余韵</div>
+<div class="truncate text-[11px] text-[#8B93A3]">远景 · 6.0s</div>
+<div class="truncate text-[11px] text-[#8B93A3]">山野留下一点余韵</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 右下角缩放控件 -->
+<div class="absolute bottom-[16px] right-[16px] z-20 flex w-[36px] flex-col items-center rounded-[6px] border border-white/[0.08] bg-[#171B24] py-[4px]">
+<button class="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#12151C] hover:text-[#E6E9EF]" id="zoom-in" type="button">
+<iconify-icon class="text-[15px]" icon="lucide:plus" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mono w-full py-[2px] text-center text-[11px] text-[#E6E9EF]" id="zoom-label">100%</span>
+<button class="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#12151C] hover:text-[#E6E9EF]" id="zoom-out" type="button">
+<iconify-icon class="text-[15px]" icon="lucide:minus" stroke-width="1.75"></iconify-icon>
+</button>
+<div class="my-[4px] h-px w-[20px] bg-white/[0.08]"></div>
+<button class="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#12151C] hover:text-[#E6E9EF]" id="zoom-fit" type="button">
+<iconify-icon class="text-[15px]" icon="lucide:maximize" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<!-- 左下角小地图 -->
+<div class="absolute bottom-[16px] left-[16px] z-20 h-[96px] w-[168px] overflow-hidden rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 backdrop-blur-sm" id="sb-map">
+<div class="absolute bg-[#2A3140]" style="left:8px; top:8px; width:26px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:42px; top:11px; width:26px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:76px; top:8px; width:26px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:110px; top:11px; width:26px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:8px; top:38px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:38px; top:41px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:68px; top:38px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:98px; top:41px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:128px; top:38px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:8px; top:68px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:38px; top:71px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:68px; top:68px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:98px; top:71px; width:24px; height:12px;"></div>
+<div class="absolute bg-[#2A3140]" style="left:128px; top:68px; width:24px; height:12px;"></div>
+<div class="pointer-events-none absolute border border-[#E2A33C]" id="sb-viewport" style="left:12px; top:14px; width:96px; height:64px;"></div>
+</div>
+<!-- 底部操作说明 -->
+<div class="pointer-events-none absolute bottom-[12px] left-1/2 z-10 -translate-x-1/2 text-[11px] text-[#8B93A3]" style="white-space:nowrap">拖动空白处平移 · 滚轮缩放 · 拖动卡片移动 · 双击空白处回到当前镜头</div>
+</div>
+</div>
+<!-- 分镜卡片视图 -->
+<div class="flex flex-col gap-[16px]" id="card-view">
+<!-- 当前幕卡片网格 -->
+<div class="grid grid-cols-3 gap-[12px]" id="act-canvas">
+<!-- 卡片 01 选中 -->
+<article class="group overflow-hidden rounded-[10px] border border-[#E2A33C] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Misty tea plantation at dawn with rows fading into fog" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">01</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="1" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">天还没亮，雾先醒了</p>
+</div>
+</article>
+<!-- 卡片 02 -->
+<article class="group overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Layered mountain ridges above a sea of clouds at sunrise" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">02</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="2" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">茶山在云里露出脊背</p>
+</div>
+</article>
+<!-- 卡片 03 -->
+<article class="group overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Macro view of dew resting on the tip of a tea leaf" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">03</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="3" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">露水停在叶尖上</p>
+</div>
+</article>
+<!-- 卡片 04 -->
+<article class="group overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="First ray of sunlight falling on the waking tea mountain" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">04</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="4" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">近景 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">第一缕光落下来</p>
+</div>
+</article>
+<!-- 卡片 05 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fingers pinching a tender tea bud" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">05</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="5" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">指尖一掐，就是一年</p>
+</div>
+</article>
+<!-- 卡片 06 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="One bud and one leaf held between fingers" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">06</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="6" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">一芽一叶，都是春色</p>
+</div>
+</article>
+<!-- 卡片 07 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Bamboo basket slowly filling with fresh tea leaves" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">07</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="7" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">近景 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">一篓春色，压弯了竹篾</p>
+</div>
+</article>
+<!-- 卡片 08 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A winding mountain road through the tea hills" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">08</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="8" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 6.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">山路弯弯，绕过几座山</p>
+</div>
+</article>
+<!-- 卡片 09 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A single tea leaf carried away on the wind" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">09</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="9" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">一片叶子，也要走很远</p>
+</div>
+</article>
+<!-- 卡片 10 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Looking back over layered tea mountains" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">10</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="10" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">回头再看一眼这片山</p>
+</div>
+</article>
+<!-- 卡片 11 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves spread out to wither on woven bamboo mats" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">11</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="11" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">俯拍 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">摊开，让时间慢慢走过</p>
+</div>
+</article>
+<!-- 卡片 12 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves tossed in a hot iron wok" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">12</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="12" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">中景 · 6.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">铁锅滚烫，青叶翻飞</p>
+</div>
+</article>
+<!-- 卡片 13 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves rolled into slender strips by hand" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">13</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="13" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">揉成条，锁住山气</p>
+</div>
+</article>
+<!-- 卡片 14 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Hot water pouring into a glass cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">14</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="14" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">近景 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">热水落杯，叶醒了</p>
+</div>
+</article>
+<!-- 卡片 15 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Tea leaves unfurling in the water" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">15</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="15" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">叶片慢慢展开</p>
+</div>
+</article>
+<!-- 卡片 16 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="A freshly brewed cup of green tea" class="absolute inset-0 h-full w-full object-cover" src="cover-1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">16</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="16" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">中景 · 5.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">一盏新茶，是山野的回信</p>
+</div>
+</article>
+<!-- 卡片 17 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Steam rising from the tea cup" class="absolute inset-0 h-full w-full object-cover" src="cover-2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">17</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="17" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">特写 · 4.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">茶香顺着热气升起</p>
+</div>
+</article>
+<!-- 卡片 18 -->
+<article class="group hidden overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1A2018] via-[#131A16] to-[#0B0F0D]">
+<img alt="Fading mountain scenery at dusk" class="absolute inset-0 h-full w-full object-cover" src="cover-3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0C11]/80 via-[#0A0C11]/10 to-[#0A0C11]/30"></div>
+<span class="mono absolute left-[8px] top-[8px] rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 px-[4px] text-[11px] text-[#E6E9EF] backdrop-blur-sm">18</span>
+<button class="card-del absolute right-[8px] top-[8px] hidden h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/70 text-[#8B93A3] backdrop-blur-sm transition-colors hover:text-[#D9615A] group-hover:flex" data-index="18" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[4px] p-[12px]">
+<div class="mono text-[12px] text-[#8B93A3]">远景 · 6.0s</div>
+<p class="truncate text-[13px] text-[#E6E9EF]">山野留下一点余韵</p>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+<!-- 右栏 当前镜头检查器 300px -->
+<div class="frame-scroll flex h-full w-[300px] shrink-0 flex-col overflow-y-auto overflow-x-hidden border-l border-white/[0.08] bg-[#12151C]">
+<div class="flex items-center justify-between border-b border-white/[0.08] px-[16px] py-[12px]">
+<h2 class="truncate text-[15px] font-medium text-[#E6E9EF]">01 · 晨雾茶园</h2>
+<button class="rounded-[6px] p-[4px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#D9615A]" id="inspector-delete" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="flex flex-col gap-[16px] p-[16px]">
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-shot-size">景别</label>
+<select class="rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] outline-none focus:border-[#E2A33C]/50" id="sb-shot-size">
+<option selected="">远景</option>
+<option>全景</option>
+<option>中景</option>
+<option>近景</option>
+<option>特写</option>
+</select>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-move">运镜</label>
+<select class="rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] outline-none focus:border-[#E2A33C]/50" id="sb-move">
+<option selected="">缓推</option>
+<option>固定</option>
+<option>横移</option>
+<option>跟随</option>
+<option>环绕</option>
+</select>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-duration">时长</label>
+<div class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] focus-within:border-[#E2A33C]/50">
+<input class="mono w-full bg-transparent text-[13px] text-[#E6E9EF] outline-none" id="sb-duration" type="text" value="4.0"/>
+<span class="text-[12px] text-[#8B93A3]">s</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-res">输出分辨率</label>
+<select class="rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] outline-none focus:border-[#E2A33C]/50" id="sb-res">
+<option selected="">1024×576</option>
+<option>1280×720</option>
+<option>1920×1080</option>
+</select>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-steps">步数</label>
+<input class="mono rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] outline-none focus:border-[#E2A33C]/50" id="sb-steps" type="text" value="20"/>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="text-[12px] text-[#8B93A3]" for="sb-seed">随机种子</label>
+<input class="mono rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] outline-none focus:border-[#E2A33C]/50" id="sb-seed" type="text" value="-1"/>
+</div>
+</div>
+<div class="border-t border-white/[0.08]"></div>
+<div class="flex flex-col gap-[16px] p-[16px]">
+<div class="text-[13px] font-medium text-[#E6E9EF]">视觉解释</div>
+<div class="flex items-start gap-[8px]">
+<div class="min-w-0 flex-1">
+<div class="text-[13px] text-[#E6E9EF]">自然呼吸感</div>
+<div class="text-[12px] text-[#8B93A3]">晨雾在茶垄间缓慢流动，叶片轻微摆动</div>
+</div>
+<span class="mt-[4px] h-[8px] w-[8px] shrink-0 rounded-full bg-[#E2A33C]"></span>
+</div>
+<div class="flex items-start gap-[8px]">
+<div class="min-w-0 flex-1">
+<div class="text-[13px] text-[#E6E9EF]">一片叶子的远行</div>
+<div class="text-[12px] text-[#8B93A3]">特写一片叶脱离枝头，落入竹篓</div>
+</div>
+<span class="mt-[4px] h-[8px] w-[8px] shrink-0 rounded-full bg-[#57A773]"></span>
+</div>
+<div class="flex items-start gap-[8px]">
+<div class="min-w-0 flex-1">
+<div class="text-[13px] text-[#E6E9EF]">时间沉淀</div>
+<div class="text-[12px] text-[#8B93A3]">光线由冷青转向暖金，色调过渡</div>
+</div>
+<span class="mt-[4px] h-[8px] w-[8px] shrink-0 rounded-full bg-[#E2A33C]"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部时间线 152px -->
+<footer class="flex h-[152px] shrink-0 flex-col gap-[8px] border-t border-white/[0.08] bg-[#12151C] px-[24px] py-[12px]">
+<!-- 刻度行 -->
+<div class="mono flex shrink-0 justify-between text-[11px] text-[#8B93A3]">
+<span>0s</span><span>15s</span><span>30s</span><span>45s</span><span>60s</span><span>75s</span><span>90s</span>
+</div>
+<div class="relative min-h-0 flex-1">
+<!-- 播放头 -->
+<div class="absolute bottom-0 left-[30%] top-0 z-10 w-px bg-[#E2A33C]"></div>
+<!-- 分幕标记行 -->
+<div class="flex h-[18px] w-full">
+<div class="relative flex items-center overflow-hidden" data-act-label="序章 · 山醒" style="flex-grow:18">
+<span class="truncate text-[11px] text-[#8B93A3]">序章 · 山醒</span>
+<span class="absolute right-0 top-0 h-full w-px bg-white/[0.2]"></span>
+</div>
+<div class="relative flex items-center overflow-hidden" data-act-label="第一幕 · 叶的远行" style="flex-grow:43">
+<span class="truncate text-[11px] text-[#8B93A3]">第一幕 · 叶的远行</span>
+<span class="absolute right-0 top-0 h-full w-px bg-white/[0.2]"></span>
+</div>
+<div class="relative flex items-center overflow-hidden" data-act-label="第二幕 · 一盏新茶" style="flex-grow:29">
+<span class="truncate text-[11px] text-[#8B93A3]">第二幕 · 一盏新茶</span>
+</div>
+</div>
+<div class="relative mt-[4px] flex h-[40px] w-full overflow-hidden rounded-[6px]">
+<!-- 分幕竖线 -->
+<div class="pointer-events-none absolute left-[18%] top-0 z-10 h-full w-px bg-white/[0.2]"></div>
+<div class="pointer-events-none absolute left-[61%] top-0 z-10 h-full w-px bg-white/[0.2]"></div>
+<!-- 镜头轨：序章 4 镜 -->
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="1" style="flex-grow:4">01</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="2" style="flex-grow:5">02</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="3" style="flex-grow:4">03</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="4" style="flex-grow:5">04</div>
+<!-- 第一幕 9 镜 -->
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="5" style="flex-grow:4">05</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="6" style="flex-grow:5">06</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="7" style="flex-grow:4">07</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="8" style="flex-grow:6">08</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="9" style="flex-grow:5">09</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="10" style="flex-grow:4">10</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-[#E2A33C] px-[4px] py-[4px] text-[11px] text-[#E6E9EF]" data-shot="11" style="flex-grow:5">11</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="12" style="flex-grow:6">12</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="13" style="flex-grow:5">13</div>
+<!-- 第二幕 5 镜 -->
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="14" style="flex-grow:4">14</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="15" style="flex-grow:5">15</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="16" style="flex-grow:5">16</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="17" style="flex-grow:4">17</div>
+<div class="mono flex min-w-0 flex-1 items-start border border-white/[0.08] px-[4px] py-[4px] text-[11px] text-[#8B93A3]" data-shot="18" style="flex-grow:6">18</div>
+</div>
+<!-- 字幕轨 -->
+<div class="mt-[4px] flex h-[24px] w-full overflow-hidden">
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:13"><span class="truncate">天还没亮，雾先醒了</span></div>
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:12"><span class="truncate">指尖一掐，就是一年</span></div>
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:14"><span class="truncate">一篓春色，压弯了竹篾</span></div>
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:12"><span class="truncate">一片叶子，也要走很远</span></div>
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:13"><span class="truncate">摊开，让时间慢慢走过</span></div>
+<div class="flex min-w-0 flex-1 items-center border border-white/[0.08] px-[8px] text-[11px] text-[#8B93A3]" style="flex-grow:15"><span class="truncate">一盏新茶，是山野的回信</span></div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<!-- 删除确认弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0C11]/70" id="delete-shot-modal">
+<div class="w-[380px] rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="flex items-center justify-between border-b border-white/[0.08] px-[16px] py-[12px]">
+<h2 class="text-[15px] font-medium text-[#E6E9EF]">删除镜头</h2>
+<button class="rounded-[6px] p-[4px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" id="ds-close" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:x" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="p-[16px]">
+<p class="text-[12px] leading-[18px] text-[#8B93A3]" id="ds-desc">确定要删除该镜头吗？此操作不可撤销。</p>
+</div>
+<div class="flex justify-end gap-[8px] border-t border-white/[0.08] px-[16px] py-[12px]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" id="ds-cancel" type="button">取消</button>
+<button class="rounded-[6px] bg-[#D9615A] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="ds-confirm" type="button">删除</button>
+</div>
+</div>
+</div>
+<script>
+  /* 侧边导航切换选中态 */
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener('click', function (event) {
+      event.preventDefault();
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        navItems[j].classList.add('text-[#8B93A3]');
+        var oldBar = navItems[j].querySelector('.nav-bar');
+        if (oldBar) { oldBar.parentNode.removeChild(oldBar); }
+        var oldIcon = navItems[j].querySelector('iconify-icon');
+        if (oldIcon) { oldIcon.classList.remove('text-[#E2A33C]'); }
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      var bar = document.createElement('span');
+      bar.className = 'nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]';
+      this.insertBefore(bar, this.firstChild);
+      var icon = this.querySelector('iconify-icon');
+      if (icon) { icon.classList.add('text-[#E2A33C]'); }
+    });
+  }
+
+  /* 视图切换分段控件 */
+  var viewSegs = document.querySelectorAll('.view-seg');
+  var canvasView = document.getElementById('canvas-view');
+  var cardView = document.getElementById('card-view');
+  var actSegRow = document.getElementById('act-seg-row');
+  var viewMode = 'canvas';
+  var centerOnShot = function () {};
+
+  /* 默认只显示故事板画布视图，分幕分段控件随卡片网格一起隐藏 */
+  if (canvasView) { canvasView.classList.remove('hidden'); }
+  if (cardView) { cardView.classList.add('hidden'); }
+  if (actSegRow) { actSegRow.classList.add('hidden'); }
+
+  for (var s = 0; s < viewSegs.length; s++) {
+    viewSegs[s].addEventListener('click', function () {
+      for (var t = 0; t < viewSegs.length; t++) {
+        viewSegs[t].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        viewSegs[t].classList.add('text-[#8B93A3]');
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      viewMode = this.getAttribute('data-view') === 'card' ? 'card' : 'canvas';
+      if (canvasView) {
+        if (viewMode === 'canvas') { canvasView.classList.remove('hidden'); } else { canvasView.classList.add('hidden'); }
+      }
+      if (cardView) {
+        if (viewMode === 'card') { cardView.classList.remove('hidden'); } else { cardView.classList.add('hidden'); }
+      }
+      if (actSegRow) {
+        if (viewMode === 'card') { actSegRow.classList.remove('hidden'); } else { actSegRow.classList.add('hidden'); }
+      }
+      if (viewMode === 'canvas' && typeof centerOnShot === 'function') {
+        centerOnShot(1, true);
+      }
+    });
+  }
+
+  /* 分幕相机位映射：按分幕顺序保存，独立于镜头总数 */
+  var ACT_CAMERA = [20, 35, 35, 50, 40, 40];
+
+  function actGroups() {
+    return document.querySelectorAll('.act-group');
+  }
+
+  /* 镜头清单搜索：无命中时隐藏整个分幕，并按可见镜头更新计数 */
+  var shotSearch = document.getElementById('shot-search');
+  shotSearch.addEventListener('input', function () {
+    var keyword = shotSearch.value.trim().toLowerCase();
+    var groups = actGroups();
+    for (var g = 0; g < groups.length; g++) {
+      var items = groups[g].querySelectorAll('.shot-item');
+      var visible = 0;
+      for (var n = 0; n < items.length; n++) {
+        var name = (items[n].getAttribute('data-name') || '').toLowerCase();
+        if (keyword === '' || name.indexOf(keyword) !== -1) {
+          items[n].classList.remove('hidden');
+          visible += 1;
+        } else {
+          items[n].classList.add('hidden');
+        }
+      }
+      groups[g].querySelector('.act-count').textContent = String(visible);
+      var body = groups[g].querySelector('.act-shots');
+      if (body) {
+        if (visible === 0) { body.classList.add('hidden'); } else { body.classList.remove('hidden'); }
+      }
+      var head = groups[g].querySelector('.act-head');
+      if (head) {
+        if (visible === 0) { head.classList.add('hidden'); } else { head.classList.remove('hidden'); }
+      }
+    }
+  });
+
+  /* 镜头清单选中态 */
+  var shotItems = document.querySelectorAll('.shot-item');
+  for (var p = 0; p < shotItems.length; p++) {
+    shotItems[p].addEventListener('click', function () {
+      for (var q = 0; q < shotItems.length; q++) {
+        shotItems[q].classList.remove('bg-[#171B24]');
+      }
+      this.classList.add('bg-[#171B24]');
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+      pendingIndex = null;
+      pendingAct = null;
+    });
+  }
+
+  /* 删除二次确认（镜头 / 分幕共用同一弹窗） */
+  var deleteModal = document.getElementById('delete-shot-modal');
+  var dsDesc = document.getElementById('ds-desc');
+  var pendingIndex = null;
+  var pendingAct = null;
+
+  function currentShotIndex() {
+    var active = document.querySelector('.shot-item.bg-\\[\\#171B24\\]');
+    if (active) {
+      var all = document.querySelectorAll('.shot-item');
+      for (var a = 0; a < all.length; a++) {
+        if (all[a] === active) { return a + 1; }
+      }
+    }
+    return 1;
+  }
+
+  function shotLabel(index) {
+    var item = document.querySelectorAll('.shot-item')[index - 1];
+    var name = item ? (item.getAttribute('data-name') || '') : '';
+    var num = index < 10 ? '0' + index : String(index);
+    return num + ' · ' + name;
+  }
+
+  function openDeleteModal(index) {
+    pendingIndex = index;
+    pendingAct = null;
+    dsDesc.textContent = '将删除 ' + shotLabel(index) + ' 的画面、台词与生成记录，此操作不可撤销。';
+    deleteModal.classList.remove('hidden');
+    deleteModal.classList.add('flex');
+  }
+
+  function openDeleteActModal(actName) {
+    pendingIndex = null;
+    pendingAct = actName;
+    dsDesc.textContent = '将删除「' + actName + '」整幕及其全部镜头，此操作不可撤销。';
+    deleteModal.classList.remove('hidden');
+    deleteModal.classList.add('flex');
+  }
+
+  function closeDeleteModal() {
+    deleteModal.classList.add('hidden');
+    deleteModal.classList.remove('flex');
+    pendingIndex = null;
+    pendingAct = null;
+  }
+
+  /* 左栏/中栏删除入口 */
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) { return; }
+    var actBtn = target.closest('.act-del');
+    if (actBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      openDeleteActModal(actBtn.getAttribute('data-act') || '');
+      return;
+    }
+    var listBtn = target.closest('.shot-del');
+    if (listBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      var listIndex = parseInt(listBtn.getAttribute('data-index'), 10);
+      openDeleteModal(isNaN(listIndex) ? 1 : listIndex);
+      return;
+    }
+    var cardBtn = target.closest('.card-del');
+    if (cardBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      var cardIndex = parseInt(cardBtn.getAttribute('data-index'), 10);
+      openDeleteModal(isNaN(cardIndex) ? 1 : cardIndex);
+    }
+  });
+
+  /* 右栏检查器删除入口 */
+  document.getElementById('inspector-delete').addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    openDeleteModal(currentShotIndex());
+  });
+
+  document.getElementById('ds-close').addEventListener('click', closeDeleteModal);
+  document.getElementById('ds-cancel').addEventListener('click', closeDeleteModal);
+  deleteModal.addEventListener('click', function (event) {
+    if (event.target === deleteModal) { closeDeleteModal(); }
+  });
+
+  /* 分幕折叠 */
+  var actToggles = document.querySelectorAll('.act-toggle');
+  for (var g = 0; g < actToggles.length; g++) {
+    actToggles[g].addEventListener('click', function () {
+      var body = this.parentNode.querySelector('.act-shots');
+      var chevron = this.querySelector('.act-chevron');
+      if (!body) { return; }
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        if (chevron) { chevron.setAttribute('icon', 'lucide:chevron-down'); }
+      } else {
+        body.classList.add('hidden');
+        if (chevron) { chevron.setAttribute('icon', 'lucide:chevron-right'); }
+      }
+    });
+  }
+
+  /* 中栏：只展示当前幕的镜头卡片，并按可见镜头顺序重排镜号 */
+  function applyActCards() {
+    var groups = actGroups();
+    var offset = 0;
+    var visibleNo = 0;
+    for (var a = 0; a < groups.length; a++) {
+      var group = groups[a];
+      var seg = document.querySelector('.act-seg[data-act="' + group.getAttribute('data-act') + '"]');
+      var on = seg ? seg.classList.contains('bg-[#171B24]') : false;
+      var actShots = group.querySelectorAll('.shot-item');
+      var cards = document.querySelectorAll('#act-canvas > article');
+      for (var c = 0; c < cards.length; c++) {
+        var cardIdx = parseInt(cards[c].querySelector('.card-del').getAttribute('data-index'), 10) - 1;
+        if (cardIdx < offset || cardIdx >= offset + actShots.length) { continue; }
+        if (on) {
+          cards[c].classList.remove('hidden');
+          visibleNo += 1;
+          var badge = cards[c].querySelector('.relative > .mono.absolute');
+          if (badge) { badge.textContent = visibleNo < 10 ? '0' + visibleNo : String(visibleNo); }
+        } else {
+          cards[c].classList.add('hidden');
+        }
+      }
+      if (on) {
+        document.getElementById('act-shot-count').textContent = String(actShots.length);
+      }
+      offset += actShots.length;
+    }
+  }
+
+  var actSegs = document.querySelectorAll('.act-seg');
+  for (var v = 0; v < actSegs.length; v++) {
+    actSegs[v].addEventListener('click', function () {
+      for (var w = 0; w < actSegs.length; w++) {
+        actSegs[w].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        actSegs[w].classList.add('text-[#8B93A3]');
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      applyActCards();
+    });
+  }
+
+  /* 时间线与分幕标记重建 */
+  function rebuildTimeline() {
+    var groups = actGroups();
+    var markerRow = document.querySelector('.flex.h-\\[18px\\]');
+    var track = document.querySelector('.relative.mt-\\[4px\\].flex');
+    if (!markerRow || !track) { return; }
+    while (markerRow.firstChild) { markerRow.removeChild(markerRow.firstChild); }
+    while (track.firstChild) { track.removeChild(track.firstChild); }
+    var camera = ACT_CAMERA.slice(0, groups.length);
+    var totalCamera = 0;
+    for (var t = 0; t < camera.length; t++) { totalCamera += camera[t]; }
+    var markers = [];
+    var offset = 0;
+    for (var a = 0; a < groups.length; a++) {
+      var seg = document.createElement('div');
+      seg.className = 'relative flex items-center overflow-hidden';
+      seg.setAttribute('data-act-label', groups[a].getAttribute('data-act'));
+      seg.style.flexGrow = String(camera[a]);
+      var label = document.createElement('span');
+      label.className = 'truncate text-[11px] text-[#8B93A3]';
+      label.textContent = groups[a].getAttribute('data-act');
+      seg.appendChild(label);
+      if (a < groups.length - 1) {
+        var marker = document.createElement('span');
+        marker.className = 'absolute right-0 top-0 h-full w-px bg-white/[0.2]';
+        seg.appendChild(marker);
+      }
+      markerRow.appendChild(seg);
+
+      var blocks = groups[a].querySelectorAll('.shot-item');
+      for (var b = 0; b < blocks.length; b++) {
+        var num = offset + b + 1;
+        var item = document.createElement('div');
+        item.className = 'mono flex min-w-0 flex-1 items-start border px-[4px] py-[4px] text-[11px]';
+        var dot = blocks[b].querySelector('.rounded-full');
+        var done = dot ? dot.classList.contains('bg-[#57A773]') : false;
+        if (done) {
+          item.classList.add('border-[#E2A33C]', 'text-[#E6E9EF]');
+        } else {
+          item.classList.add('border-white/[0.08]', 'text-[#8B93A3]');
+        }
+        item.setAttribute('data-shot', String(num));
+        item.style.flexGrow = String(parseFloat(blocks[b].querySelector('.mono').textContent) || 1);
+        item.textContent = num < 10 ? '0' + num : String(num);
+        track.appendChild(item);
+      }
+      offset += blocks.length;
+      markers.push(camera[a]);
+    }
+    for (var m = 1; m < markers.length; m++) {
+      var line = document.createElement('div');
+      line.className = 'pointer-events-none absolute top-0 z-10 h-full w-px bg-white/[0.2]';
+      line.style.left = (markers[m - 1] / totalCamera * 100) + '%';
+      track.appendChild(line);
+    }
+  }
+
+  /* 同步左栏、中栏与底部计数的镜号与状态 */
+  function refreshShotNumbers() {
+    var items = document.querySelectorAll('.shot-item');
+    for (var d = 0; d < items.length; d++) {
+      var num = d + 1 < 10 ? '0' + (d + 1) : String(d + 1);
+      var delBtn = items[d].querySelector('.shot-del');
+      if (delBtn) { delBtn.setAttribute('data-index', String(d + 1)); }
+      var numSpan = items[d].querySelector('span.mono');
+      if (numSpan) { numSpan.textContent = num; }
+      var nameDiv = items[d].querySelector('.min-w-0 .truncate');
+      var shotName = items[d].getAttribute('data-name') || '';
+      if (nameDiv) { nameDiv.textContent = num + ' · ' + shotName; }
+    }
+    var groups = actGroups();
+    var total = 0;
+    var done = 0;
+    for (var g = 0; g < groups.length; g++) {
+      var actShots = groups[g].querySelectorAll('.shot-item');
+      total += actShots.length;
+      groups[g].querySelector('.act-count').textContent = String(actShots.length);
+      for (var h = 0; h < actShots.length; h++) {
+        var dot = actShots[h].querySelector('.rounded-full');
+        if (dot && dot.classList.contains('bg-[#57A773]')) { done += 1; }
+      }
+    }
+    document.getElementById('shot-total').textContent = String(total);
+    document.getElementById('done-count').textContent = String(Math.min(12, total));
+    applyActCards();
+  }
+
+  /* 分幕删除：整幕及其全部镜头卡片一并移除 */
+  function removeAct(actName) {
+    var groups = actGroups();
+    var names = [];
+    for (var a = 0; a < groups.length; a++) { names.push(groups[a].getAttribute('data-act')); }
+    var idx = names.indexOf(actName);
+    if (idx === -1) { return; }
+    var offset = 0;
+    for (var b = 0; b < idx; b++) { offset += groups[b].querySelectorAll('.shot-item').length; }
+    var count = groups[idx].querySelectorAll('.shot-item').length;
+    var cards = document.querySelectorAll('#act-canvas > article');
+    for (var c = cards.length - 1; c >= 0; c--) {
+      var cardIdx = parseInt(cards[c].querySelector('.card-del').getAttribute('data-index'), 10) - 1;
+      if (cardIdx >= offset && cardIdx < offset + count) {
+        if (cards[c].parentNode) { cards[c].parentNode.removeChild(cards[c]); }
+      }
+    }
+    var group = groups[idx];
+    if (group && group.parentNode) { group.parentNode.removeChild(group); }
+    var seg = document.querySelector('.act-seg[data-act="' + actName + '"]');
+    if (seg && seg.parentNode) { seg.parentNode.removeChild(seg); }
+    if (document.querySelector('.act-seg') && !document.querySelector('.act-seg.bg-\\[\\#171B24\\]')) {
+      var firstSeg = document.querySelector('.act-seg');
+      firstSeg.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      firstSeg.classList.remove('text-[#8B93A3]');
+    }
+    rebuildTimeline();
+    refreshShotNumbers();
+  }
+
+  /* 删除确认执行 */
+  document.getElementById('ds-confirm').addEventListener('click', function () {
+    if (pendingAct !== null) {
+      var actName = pendingAct;
+      closeDeleteModal();
+      removeAct(actName);
+      return;
+    }
+    if (pendingIndex !== null) {
+      var items = document.querySelectorAll('.shot-item');
+      var item = items[pendingIndex - 1];
+      if (item && item.parentNode) { item.parentNode.removeChild(item); }
+      var cards = document.querySelectorAll('#act-canvas > article');
+      var card = cards[pendingIndex - 1];
+      if (card && card.parentNode) { card.parentNode.removeChild(card); }
+      var subs = document.querySelectorAll('.mt-\\[4px\\].flex.h-\\[24px\\] > div');
+      var sub = subs[Math.floor((pendingIndex - 1) / 13)];
+      if (sub && sub.parentNode) { sub.parentNode.removeChild(sub); }
+    }
+    closeDeleteModal();
+    rebuildTimeline();
+    refreshShotNumbers();
+  });
+
+  /* 初始化：当前幕卡片、时间线分幕标记与计数 */
+  rebuildTimeline();
+  refreshShotNumbers();
+
+  /* ===== 故事板画布：平移 / 缩放 / 拖动卡片 ===== */
+  var sbCanvas = document.getElementById('sb-canvas');
+  var sbWorld = document.getElementById('sb-world');
+  var sbMap = document.getElementById('sb-map');
+  var sbViewport = document.getElementById('sb-viewport');
+  var zoomLabel = document.getElementById('zoom-label');
+  var sbPhases = [];
+  var sbCards = [];
+
+  if (sbCanvas && sbWorld) {
+    (function initStoryboard() {
+      sbPhases = Array.prototype.slice.call(document.querySelectorAll('[data-phase]'));
+      sbCards = Array.prototype.slice.call(document.querySelectorAll('.sb-card'));
+      sbCards.sort(function (a, b) {
+        return parseInt(a.getAttribute('data-shot-index'), 10) - parseInt(b.getAttribute('data-shot-index'), 10);
+      });
+      for (var i = 0; i < sbCards.length; i++) {
+        sbCards[i].style.left = (parseFloat(sbCards[i].style.left) || 0) + 'px';
+        sbCards[i].style.top = (parseFloat(sbCards[i].style.top) || 0) + 'px';
+      }
+
+      /* 画布内容包围盒（分幕框架） */
+      var content = { minX: 0, minY: 0, maxX: 1, maxY: 1 };
+      (function measure() {
+        var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (var p = 0; p < sbPhases.length; p++) {
+          var el = sbPhases[p];
+          var x = parseFloat(el.style.left) || 0;
+          var y = parseFloat(el.style.top) || 0;
+          var w = parseFloat(el.style.width) || 0;
+          var h = parseFloat(el.style.height) || 0;
+          if (x < minX) { minX = x; }
+          if (y < minY) { minY = y; }
+          if (x + w > maxX) { maxX = x + w; }
+          if (y + h > maxY) { maxY = y + h; }
+        }
+        if (isFinite(minX) && maxX > minX && maxY > minY) {
+          content.minX = minX; content.minY = minY; content.maxX = maxX; content.maxY = maxY;
+        }
+      })();
+      var contentW = Math.max(1, content.maxX - content.minX);
+      var contentH = Math.max(1, content.maxY - content.minY);
+
+      var view = { x: 0, y: 0, scale: 1 };
+      var MIN_SCALE = 0.4, MAX_SCALE = 2.0;
+
+      function clampScale(v) {
+        if (v < MIN_SCALE) { return MIN_SCALE; }
+        if (v > MAX_SCALE) { return MAX_SCALE; }
+        return v;
+      }
+
+      function render() {
+        sbWorld.style.transform = 'translate(' + view.x + 'px, ' + view.y + 'px) scale(' + view.scale + ')';
+        if (zoomLabel) { zoomLabel.textContent = Math.round(view.scale * 100) + '%'; }
+        updateViewportBox();
+      }
+
+      function updateViewportBox() {
+        if (!sbMap || !sbViewport) { return; }
+        var pad = 12;
+        var mw = sbMap.clientWidth - pad * 2;
+        var mh = sbMap.clientHeight - pad * 2;
+        if (mw <= 0 || mh <= 0) { return; }
+        var s = Math.min(mw / contentW, mh / contentH);
+        var ox = pad + (mw - contentW * s) / 2;
+        var oy = pad + (mh - contentH * s) / 2;
+        var wx0 = (-view.x) / view.scale;
+        var wy0 = (-view.y) / view.scale;
+        var wx1 = wx0 + sbCanvas.clientWidth / view.scale;
+        var wy1 = wy0 + sbCanvas.clientHeight / view.scale;
+        var bx0 = ox + (wx0 - content.minX) * s;
+        var by0 = oy + (wy0 - content.minY) * s;
+        var bw = (wx1 - wx0) * s;
+        var bh = (wy1 - wy0) * s;
+        sbViewport.style.left = bx0 + 'px';
+        sbViewport.style.top = by0 + 'px';
+        sbViewport.style.width = Math.max(18, bw) + 'px';
+        sbViewport.style.height = Math.max(18, bh) + 'px';
+      }
+
+      function zoomAt(cx, cy, factor) {
+        var next = clampScale(view.scale * factor);
+        if (next === view.scale) { return; }
+        var scale = next / view.scale;
+        view.x = cx - (cx - view.x) * scale;
+        view.y = cy - (cy - view.y) * scale;
+        view.scale = next;
+        render();
+      }
+
+      function zoomCenter(factor) {
+        zoomAt(sbCanvas.clientWidth / 2, sbCanvas.clientHeight / 2, factor);
+      }
+
+      function fitAll() {
+        var pad = 40;
+        var bottomReserve = 120;
+        var sw = Math.max(1, sbCanvas.clientWidth - pad * 2);
+        var sh = Math.max(1, sbCanvas.clientHeight - pad - bottomReserve);
+        var s = clampScale(Math.min(sw / contentW, sh / contentH));
+        view.scale = s;
+        view.x = (sbCanvas.clientWidth - contentW * s) / 2 - content.minX * s;
+        view.y = pad - content.minY * s;
+        render();
+      }
+
+      function translateWorld(x, y) {
+        var layer = sbWorld.style.transform || '';
+        var m = /translate\(([-0-9.]+)px,\s*([-0-9.]+)px\)/.exec(layer);
+        if (m) { return { x: parseFloat(m[1]) + x, y: parseFloat(m[2]) + y }; }
+        return { x: x, y: y };
+      }
+
+      function animateTo(x, y, scale) {
+        sbWorld.style.transition = 'transform 260ms ease';
+        view.x = x; view.y = y; view.scale = scale;
+        render();
+        window.setTimeout(function () {
+          sbWorld.style.transition = '';
+          updateViewportBox();
+        }, 280);
+      }
+
+      function centerOnShotImpl(index, animate) {
+        var card = null;
+        for (var c = 0; c < sbCards.length; c++) {
+          if (parseInt(sbCards[c].getAttribute('data-shot-index'), 10) === index) { card = sbCards[c]; break; }
+        }
+        if (!card) { return; }
+        var group = card.parentNode;
+        var gx = parseFloat(group.style.left) || 0;
+        var gy = parseFloat(group.style.top) || 0;
+        var x = parseFloat(card.style.left) || 0;
+        var y = parseFloat(card.style.top) || 0;
+        var cx = gx + x + card.offsetWidth / 2;
+        var cy = gy + y + card.offsetHeight / 2;
+        var targetX = sbCanvas.clientWidth / 2 - cx * view.scale;
+        var targetY = sbCanvas.clientHeight / 2 - cy * view.scale;
+        if (animate) { animateTo(targetX, targetY, view.scale); } else { view.x = targetX; view.y = targetY; render(); }
+      }
+      centerOnShot = function (index) { centerOnShotImpl(index, true); };
+
+      /* 空白处拖动：平移画布 */
+      sbCanvas.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) { return; }
+        if (e.target.closest && e.target.closest('.sb-card')) { return; }
+        if (e.target.closest && e.target.closest('#sb-map')) { return; }
+        if (e.target.closest && e.target.closest('button')) { return; }
+        e.preventDefault();
+        var startX = e.clientX, startY = e.clientY;
+        var base = translateWorld(0, 0);
+        sbCanvas.classList.add('sb-panning');
+        function onMove(ev) {
+          view.x = base.x + (ev.clientX - startX);
+          view.y = base.y + (ev.clientY - startY);
+          render();
+        }
+        function onUp() {
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+          sbCanvas.classList.remove('sb-panning');
+        }
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+
+      /* 滚轮以鼠标位置为中心缩放 */
+      sbCanvas.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var rect = sbCanvas.getBoundingClientRect();
+        var factor = e.deltaY > 0 ? 0.9 : 1.1;
+        zoomAt(e.clientX - rect.left, e.clientY - rect.top, factor);
+      }, { passive: false });
+
+      /* 双击空白处：当前镜头居中 */
+      sbCanvas.addEventListener('dblclick', function (e) {
+        if (e.target.closest && e.target.closest('.sb-card')) { return; }
+        centerOnShotImpl(currentShotIndex(), true);
+      });
+
+      /* 拖动卡片 */
+      for (var d = 0; d < sbCards.length; d++) {
+        (function (card) {
+          card.addEventListener('mousedown', function (e) {
+            if (e.button !== 0) { return; }
+            e.preventDefault();
+            e.stopPropagation();
+            var startX = e.clientX, startY = e.clientY;
+            var baseX = parseFloat(card.style.left) || 0;
+            var baseY = parseFloat(card.style.top) || 0;
+            card.style.zIndex = '5';
+            function onMove(ev) {
+              card.style.left = (baseX + (ev.clientX - startX) / view.scale) + 'px';
+              card.style.top = (baseY + (ev.clientY - startY) / view.scale) + 'px';
+            }
+            function onUp() {
+              document.removeEventListener('mousemove', onMove);
+              document.removeEventListener('mouseup', onUp);
+              card.style.zIndex = '';
+            }
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+          });
+        })(sbCards[d]);
+      }
+
+      /* 缩放控件 */
+      var zoomIn = document.getElementById('zoom-in');
+      var zoomOut = document.getElementById('zoom-out');
+      var zoomFit = document.getElementById('zoom-fit');
+      if (zoomIn) { zoomIn.addEventListener('click', function () { zoomCenter(1.2); }); }
+      if (zoomOut) { zoomOut.addEventListener('click', function () { zoomCenter(1 / 1.2); }); }
+      if (zoomFit) { zoomFit.addEventListener('click', fitAll); }
+
+      window.addEventListener('resize', function () {
+        if (viewMode === 'canvas') { render(); }
+      });
+
+      render();
+      fitAll();
+    })();
+  }
+</script>
+</body>
+</html>

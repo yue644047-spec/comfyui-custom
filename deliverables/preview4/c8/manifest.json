@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\07 镜头台账.docx",
+  "sourceSha256": "5f1b6b74311e13853f23791e6d8bdc89f500e2de47346a960427171ee6eae125",
+  "dpi": 110,
+  "pageCount": 2,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview4\\c8\\page-0001.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 60778
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview4\\c8\\page-0002.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 40878
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>项目选择</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<script src="/static/vendor/tailwind.js"></script>
+<script src="/static/vendor/iconify-icon.min.js"></script>
+<script src="/static/vendor/lucide-icons.js"></script>
+<style>
+.card { transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.card:hover { border-color: rgba(34,211,238,.5); transform: translateY(-2px); }
+.card:hover .arrow { opacity: 1; transform: translateX(2px); }
+.arrow { opacity: .4; transition: opacity .15s ease, transform .15s ease; }
+.bar { transition: height .3s ease; }
+</style>
+<link rel="stylesheet" href="/static/ui.css"/>
+</head>
+<body data-page="home" class="min-h-screen bg-[#090b12] text-slate-100 antialiased">
+<a href="#main" class="sr-only">跳到主要内容</a>
+<div id="uiProgress"></div>
+<div class="min-h-screen bg-[radial-gradient(circle_at_75%_0%,#202c48_0%,transparent_28%),linear-gradient(135deg,#0b0e17,#090b12_55%,#101321)]">
+
+  <header class="home-head border-b border-white/10 bg-[#0b0e17]/80 px-8 py-4 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-[1540px] items-center justify-between">
+      <a class="flex items-center gap-3" href="/home.html" aria-label="AI 视频导演台 · 返回项目列表">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400 text-[#08101c] shadow-[0_0_30px_rgba(34,211,238,.25)]"><iconify-icon icon="lucide:clapperboard" width="23"></iconify-icon></span>
+      </a>
+      <nav class="home-nav flex items-center gap-2 text-sm text-slate-400">
+        <a class="rounded-lg bg-white/[.08] px-4 py-2 text-white" href="/home.html">项目</a>
+        <a class="rounded-lg px-4 py-2 hover:bg-white/5" href="/index.html">导演工作台</a>
+        <a class="rounded-lg px-4 py-2 hover:bg-white/5" href="/builder.html">流程搭建台</a>
+        <span class="ml-3 flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs">
+          <span id="comfyDot" class="h-2 w-2 rounded-full bg-slate-500"></span><span id="comfyStatus">检测 ComfyUI…</span>
+        </span>
+        <button id="btnNew" class="ml-1 flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#08101c] transition hover:bg-cyan-300"><iconify-icon icon="lucide:plus" width="18"></iconify-icon>新建导演项目</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="home-main mx-auto max-w-[1540px] px-8 pb-14 pt-12">
+    <div class="home-titlerow mb-10 flex items-end justify-between">
+      <div>
+        <p class="mb-3 flex items-center gap-2 text-sm text-cyan-300"><span class="h-px w-8 bg-cyan-300"></span><span id="todayLine">创作空间</span></p>
+        <h1 class="text-4xl font-semibold tracking-tight">把想法直接切成影片。</h1>
+        <p class="mt-3 max-w-xl text-base leading-7 text-slate-400">从一句简报到分镜、音轨与成片，让 AI 成为你的策划、摄影与后期团队。</p>
+      </div>
+      <button id="btnNewTop" class="flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-[#08101c] transition hover:bg-cyan-300"><iconify-icon icon="lucide:plus" width="20"></iconify-icon>新建导演项目</button>
+    </div>
+
+    <section class="home-hero mb-12 grid grid-cols-[1.42fr_.58fr] gap-6">
+      <button id="featured" class="group relative min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-[#151b2c] p-8 text-left shadow-2xl shadow-black/20"></button>
+      <div class="rounded-2xl border border-white/10 bg-[#101522] p-7">
+        <div class="flex items-center justify-between"><h2 class="font-semibold">创作进度总览</h2><iconify-icon class="text-cyan-300" icon="lucide:layout-grid" width="22"></iconify-icon></div>
+        <div id="bars" class="mt-7 flex h-28 items-end gap-3 border-b border-white/10 pb-2"></div>
+        <div id="barLabels" class="mt-3 flex gap-3 text-center text-[11px] text-slate-500"></div>
+        <div id="tiles" class="mt-7 grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="mb-5 flex items-center justify-between">
+        <div><h2 class="text-xl font-semibold">你的项目</h2><p class="mt-1 text-sm text-slate-500">继续上一次思路，或从灵感开始。</p></div>
+        <span id="projCount" class="text-sm text-slate-500"></span>
+      </div>
+      <div id="projects" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+
+    <p class="mt-10 text-[11px] text-slate-600">本地运行 · 项目数据存于 web\projects · 默认项目沿用 web\state.json</p>
+  </main>
+
+</div>
+
+<div id="newProject" role="dialog" aria-modal="true" aria-labelledby="newProjectTitle" style="display:none" class="fixed inset-0 z-20 place-items-center bg-black/70 p-6 backdrop-blur-sm">
+  <div class="w-full max-w-lg rounded-2xl border border-white/10 bg-[#141a2a] p-7 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <h2 id="newProjectTitle" class="text-xl font-semibold">新建导演项目</h2>
+      <button id="btnCloseNew" aria-label="关闭" class="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:x-circle" width="22"></iconify-icon></button>
+    </div>
+    <label class="mt-6 block text-sm text-slate-300">项目名称
+      <input id="newName" name="newName" type="text" maxlength="40" autocomplete="off" aria-describedby="newNameHint newNameErr"
+             class="mt-2 w-full rounded-xl border border-white/10 bg-[#0c101b] px-4 py-3 text-slate-100 outline-none focus:border-cyan-400" placeholder="未命名的秋日故事"/>
+    </label>
+    <p id="newNameHint" class="mt-2 text-xs text-slate-500">最多 40 字；留空会按「新项目 + 时间」自动命名。</p>
+    <p id="newNameErr" role="alert" class="ui-field-error" style="display:none"></p>
+    <button id="btnCreate" class="mt-6 flex w-full justify-center rounded-xl bg-cyan-400 py-3 font-semibold text-[#08101c] transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60">创建并进入导演台</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden max-w-[min(92vw,640px)] -translate-x-1/2 break-words rounded-xl border border-cyan-400/30 bg-[#101822] px-4 py-3 text-sm leading-6 text-cyan-100 shadow-2xl"></div>
+
+<script src="/static/ui.js"></script>
+<script>
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function toast(msg, type, dur) {
+  var t = $("toast");
+  var isErr = type === "err";
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  // 报错留久一点、点一下能关；成功提示保持轻快
+  t.classList.toggle("border-red-400/40", isErr);
+  t.classList.toggle("border-cyan-400/30", !isErr);
+  t.classList.toggle("pointer-events-auto", isErr);
+  t.classList.toggle("cursor-pointer", isErr);
+  t.setAttribute("role", isErr ? "alert" : "status");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.add("hidden"); }, dur || (isErr ? 6000 : 2600));
+}
+$("toast").addEventListener("click", function () { $("toast").classList.add("hidden"); });
+
+/* 表单报错统一走「红框 + 输入框下方一行说明」，不弹窗、不清空已填内容 */
+function setFieldError(inputId, errId, msg) {
+  var el = $(inputId), err = $(errId);
+  if (!el || !err) return;
+  if (msg) {
+    el.setAttribute("aria-invalid", "true");
+    err.textContent = msg;
+    err.style.display = "flex";
+  } else {
+    el.removeAttribute("aria-invalid");
+    err.textContent = "";
+    err.style.display = "none";
+  }
+}
+
+/* 空状态/加载失败都给出「是什么问题 + 下一步做什么」，别只留一行灰字 */
+function emptyBlock(title, desc, actHtml) {
+  return '<div class="col-span-full ui-empty">'
+    + '<iconify-icon icon="lucide:folder-open" width="30"></iconify-icon>'
+    + '<p class="ui-empty-t">' + esc(title) + '</p>'
+    + '<p class="ui-empty-d">' + esc(desc) + '</p>'
+    + (actHtml || '') + '</div>';
+}
+async function api(path, body) {
+  return await uiFetch(path, body);
+}
+function fmtTime(t) {
+  if (!t) return "—";
+  var d = new Date(t * 1000);
+  function p(x) { return (x < 10 ? "0" : "") + x; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function pct(p) {
+  var s = p.scenes || 0, d = p.done || 0;
+  return s ? Math.round(d * 100 / s) : 0;
+}
+
+var currentId = "default";
+var PROJ_NAMES = [];
+var COVERS = [
+  "from-[#132e35] via-[#395143] to-[#d89355]",
+  "from-[#1c1931] via-[#544d89] to-[#f0ad85]",
+  "from-[#0f2a33] via-[#1f4e57] to-[#59a3b8]",
+  "from-[#2a1b2e] via-[#5a3a63] to-[#c98aa6]",
+  "from-[#232b16] via-[#4c5a2c] to-[#b8c46b]",
+  "from-[#301b1b] via-[#6b3a35] to-[#d99b74]",
+];
+var BARS = ["bg-slate-700", "bg-slate-600", "bg-cyan-800", "bg-cyan-600", "bg-cyan-400", "bg-violet-500", "bg-slate-600"];
+
+function renderFeatured(p) {
+  var f = $("featured");
+  if (!p) {
+    f.disabled = true;
+    f.innerHTML = '<div class="relative flex h-full flex-col justify-between">'
+      + '<span class="w-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-400">还没有项目</span>'
+      + '<div><h2 class="mt-2 text-3xl font-semibold">从第一个故事开始</h2>'
+      + '<p class="mt-3 max-w-lg text-sm leading-6 text-slate-400">点击「新建导演项目」，写下片名即可进入分镜台。</p></div></div>';
+    return;
+  }
+  f.disabled = false;
+  var d = pct(p);
+  f.innerHTML =
+    '<div class="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(circle_at_80%_20%,rgba(34,211,238,.25),transparent_38%),linear-gradient(130deg,transparent,rgba(111,59,255,.18))]"></div>'
+    + '<div class="relative flex h-full flex-col justify-between">'
+    + '<div class="flex justify-between">'
+    + '<span class="rounded-full border px-3 py-1 text-xs font-medium ' + (d >= 100 ? 'border-emerald-300/30 bg-emerald-300/10 text-emerald-200' : 'border-amber-300/30 bg-amber-300/10 text-amber-200') + '">' + (d >= 100 ? '已生成' : '正在制作') + '</span>'
+    + '<span class="text-xs text-slate-500">最后编辑于 ' + esc(fmtTime(p.updated)) + '</span>'
+    + '</div>'
+    + '<div>'
+    + '<p class="text-sm text-cyan-300">项目 · ' + (p.scenes || 0) + ' 个镜头</p>'
+    + '<h2 class="mt-2 text-3xl font-semibold">' + esc(p.name) + '</h2>'
+    + '<p class="mt-3 max-w-lg text-sm leading-6 text-slate-400">' + d + '% 已生成，继续上一次的思路，把剩下的镜头拍完。</p>'
+    + '<div class="mt-6 flex items-center gap-3 text-sm text-slate-300">'
+    + '<span class="flex items-center gap-1"><iconify-icon icon="lucide:film" width="15"></iconify-icon> ' + (p.scenes || 0) + ' 个镜头</span>'
+    + '<span class="h-1 w-1 rounded-full bg-slate-600"></span><span>' + d + '% 已生成</span>'
+    + '</div></div>'
+    + '<div class="mt-7 flex items-center gap-2 font-medium text-cyan-300">进入工作台 <iconify-icon class="transition group-hover:translate-x-1" icon="lucide:chevron-right" width="18"></iconify-icon></div>'
+    + '</div>';
+}
+
+function renderPanel(list) {
+  var totalS = 0, totalD = 0;
+  list.forEach(function (p) { totalS += p.scenes || 0; totalD += (p.done || 0); });
+  var bars = $("bars"), labels = $("barLabels");
+  if (!list.length) {
+    bars.innerHTML = '<p class="w-full pb-2 text-center text-xs text-slate-600">暂无项目</p>';
+    labels.innerHTML = "";
+  } else {
+    var shown = list.slice(0, 7);
+    bars.innerHTML = shown.map(function (p, i) {
+      var d = pct(p);
+      return '<i class="bar w-full rounded-t ' + BARS[i % BARS.length] + '" style="height:' + Math.max(6, d) + '%"></i>';
+    }).join("");
+    labels.innerHTML = shown.map(function (p) {
+      return '<span class="min-w-0 flex-1 truncate" title="' + esc(p.name) + '">' + esc(p.name) + '</span>';
+    }).join("");
+  }
+  $("tiles").innerHTML =
+    '<div class="rounded-xl bg-white/5 p-3"><b class="text-xl">' + totalS + '</b><span class="block text-xs text-slate-500">镜头总数</span></div>'
+    + '<div class="rounded-xl bg-white/5 p-3"><b class="text-xl text-cyan-300">' + totalD + '</b><span class="block text-xs text-slate-500">已生成</span></div>';
+}
+
+async function loadProjects() {
+  var box = $("projects");
+  /* 首屏还没拿到数据时先给两个骨架卡片，避免空白页跳变 */
+  box.innerHTML = '<div class="ui-skel h-[250px] rounded-2xl"></div><div class="ui-skel h-[250px] rounded-2xl"></div>';
+  try {
+    var r = await api("/api/projects");
+    if (!r.ok) {
+      box.innerHTML = emptyBlock("项目列表没能加载出来", "服务端返回：" + (r.error || "未知错误") + "。确认导演台进程还在，再点下面的按钮重试。",
+        '<button class="ui-empty-act rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5" onclick="loadProjects()">重新加载</button>');
+      return;
+    }
+    var list = r.projects || [];
+    currentId = r.current;
+    PROJ_NAMES = list.map(function (p) { return p.name; });
+    $("projCount").textContent = list.length + " 个项目";
+    var cur = list.filter(function (p) { return p.id === r.current; })[0] || list[0] || null;
+    renderFeatured(cur);
+    renderPanel(list);
+    var h = "";
+    list.forEach(function (p, i) {
+      var isCur = p.id === r.current, d = pct(p);
+      h += '<div data-id="' + esc(p.id) + '" class="card group cursor-pointer overflow-hidden rounded-2xl border bg-[#101522] ' + (isCur ? 'border-cyan-400/50' : 'border-white/10') + '">'
+        + '<div class="relative h-32 overflow-hidden bg-gradient-to-br ' + COVERS[i % COVERS.length] + '">'
+        + '<iconify-icon class="absolute bottom-2 left-4 text-white/25" icon="lucide:clapperboard" width="64"></iconify-icon>'
+        + '<span class="absolute right-4 top-4 rounded-md bg-black/35 px-2 py-1 text-xs">' + (p.scenes || 0) + ' 镜</span>'
+        + (isCur ? '<span class="absolute left-4 top-4 rounded-full bg-cyan-400/90 px-2.5 py-1 text-[11px] font-bold text-[#08101c]">当前</span>' : '')
+        + '</div>'
+        + '<div class="p-5">'
+        + '<div class="flex justify-between text-xs text-slate-500"><span>项目</span><span class="flex items-center gap-1"><iconify-icon icon="lucide:clock-3" width="12"></iconify-icon>' + esc(fmtTime(p.updated)) + '</span></div>'
+        + '<h3 class="mt-2 truncate font-semibold">' + esc(p.name) + '</h3>'
+        + '<div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/[.08]"><div class="h-full rounded-full bg-cyan-400" style="width:' + d + '%"></div></div>'
+        + '<p class="mt-2 flex items-center justify-between text-xs text-slate-500"><span>' + d + '% · ' + (p.scenes || 0) + ' 个镜头</span>'
+        + '<span class="flex items-center gap-2"><span class="arrow flex items-center gap-1 text-cyan-300">打开<iconify-icon icon="lucide:chevron-right" width="14"></iconify-icon></span>'
+        + (p.id === "default" ? '' : '<button data-del="' + esc(p.id) + '" aria-label="删除项目 ' + esc(p.name) + '" title="删除项目" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-red-500/15 hover:text-red-300"><iconify-icon icon="lucide:trash-2" width="15"></iconify-icon></button>')
+        + '</span></p>'
+        + '</div></div>';
+    });
+    h += '<button id="btnNewCard" class="flex min-h-[250px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-white/[.02] text-slate-500 transition hover:border-cyan-400/50 hover:bg-cyan-400/5 hover:text-cyan-300">'
+      + '<span class="mb-4 grid h-12 w-12 place-items-center rounded-full bg-white/5"><iconify-icon icon="lucide:plus" width="26"></iconify-icon></span>'
+      + '<b class="text-sm">启动一个新故事</b><span class="mt-2 text-xs">写入片名即可开始分镜</span></button>';
+    box.innerHTML = h;
+  } catch (e) {
+    box.innerHTML = emptyBlock("连不上导演台服务", "浏览器没拿到响应（" + (e.message || "network error") + "）。确认「启动全部」里的服务还开着，然后重试。",
+      '<button class="ui-empty-act rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5" onclick="loadProjects()">重新加载</button>');
+  }
+}
+
+async function openProject(id) {
+  var r = await api("/api/project/select", { id: id });
+  if (!r.ok) { toast("打开失败：" + (r.error || ""), "err"); return; }
+  location.href = "/index.html";
+}
+
+async function deleteProject(id) {
+  if (!confirm("确定删除该项目？分镜与备份文件会一并删除，无法恢复。")) return;
+  var r = await api("/api/project/delete", { id: id });
+  if (!r.ok) { toast("删除失败：" + (r.error || ""), "err"); return; }
+  toast("项目已删除");
+  loadProjects();
+}
+
+var creating = false;
+function showNew() {
+  setFieldError("newName", "newNameErr", "");
+  $("newName").value = "";
+  updateDupHint();
+  $("newProject").style.display = "grid";
+  setTimeout(function () { $("newName").focus(); }, 30);
+}
+function hideNew() { $("newProject").style.display = "none"; }
+
+/* 重名不拦，只是提前说清楚「会再建一个」——原来点了才知道有两个一样的名字 */
+function updateDupHint() {
+  var v = $("newName").value.trim(), hint = $("newNameHint");
+  if (v && PROJ_NAMES.indexOf(v) >= 0) {
+    hint.textContent = "已经有同名项目「" + v + "」，这次会再建一个独立项目。";
+    hint.className = "mt-2 text-xs text-amber-300/90";
+  } else {
+    hint.textContent = "最多 40 字；留空会按「新项目 + 时间」自动命名。";
+    hint.className = "mt-2 text-xs text-slate-500";
+  }
+}
+
+async function createProject() {
+  if (creating) return;                 /* 回车连按 / 双击，别发出两个创建请求 */
+  var btn = $("btnCreate"), el = $("newName");
+  var name = el.value.trim() || "新项目";
+  creating = true;
+  setFieldError("newName", "newNameErr", "");
+  try {
+    var r = await uiBusy(btn, function () { return api("/api/project/new", { name: name }); }, "创建中…");
+    if (r.ok) { location.href = "/index.html"; return; }
+    setFieldError("newName", "newNameErr", "创建失败：" + (r.error || "服务端没有给出原因"));
+  } catch (e) {
+    setFieldError("newName", "newNameErr", "连不上导演台服务，项目没建成（" + (e.message || "network error") + "）");
+  } finally {
+    creating = false;
+  }
+}
+
+$("btnNew").addEventListener("click", showNew);
+$("btnNewTop").addEventListener("click", showNew);
+$("btnCloseNew").addEventListener("click", hideNew);
+$("btnCreate").addEventListener("click", createProject);
+$("newName").addEventListener("input", function () { setFieldError("newName", "newNameErr", ""); updateDupHint(); });
+$("newName").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") createProject();
+  if (e.key === "Escape") hideNew();
+});
+$("newProject").addEventListener("click", function (e) { if (e.target === this) hideNew(); });
+$("featured").addEventListener("click", function () { if (currentId) openProject(currentId); });
+$("projects").addEventListener("click", function (e) {
+  var del = e.target.closest("[data-del]");
+  if (del) { deleteProject(del.getAttribute("data-del")); return; }
+  var card = e.target.closest("[data-id]");
+  if (card) openProject(card.getAttribute("data-id"));
+  else if (e.target.closest("#btnNewCard")) showNew();
+});
+
+async function checkComfy() {
+  var dot = $("comfyDot");
+  var st = $("comfyStatus");
+  try {
+    var r = await api("/api/status");
+    if (r.ok) {
+      dot.className = "h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]";
+      st.textContent = "ComfyUI 在线 · 运行 " + r.running + " / 排队 " + r.pending;
+    } else {
+      dot.className = "h-2 w-2 rounded-full bg-red-400";
+      st.textContent = "ComfyUI 未连接";
+    }
+  } catch (e) {
+    dot.className = "h-2 w-2 rounded-full bg-red-400";
+    st.textContent = "ComfyUI 未连接";
+  }
+}
+
+var now = new Date();
+$("todayLine").textContent = now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 · 创作空间";
+checkComfy();
+setInterval(checkComfy, 15000);
+loadProjects();
+</script>
+</body>
+</html>

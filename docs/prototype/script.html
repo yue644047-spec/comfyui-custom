@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>鲸界导演台 · 剧本</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0A0C11;
+    color: #E6E9EF;
+    font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", -apple-system, system-ui, sans-serif;
+  }
+  .mono {
+    font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frame-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .frame-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  iconify-icon { display: inline-flex; align-items: center; }
+  textarea { resize: none; }
+</style>
+</head>
+<body class="h-full w-full overflow-hidden">
+<div class="flex h-full w-full overflow-hidden">
+<!-- 左侧固定导航 176px -->
+<aside class="flex h-full w-[176px] shrink-0 flex-col border-r border-white/[0.08] bg-[#0A0C11]">
+<!-- 品牌区 -->
+<a class="flex items-center gap-[8px] px-[12px] py-[16px]" href="overview.html">
+<div class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[6px] bg-[#E2A33C] text-[#0A0C11]">
+<iconify-icon class="text-[20px]" icon="lucide:clapperboard" stroke-width="1.75"></iconify-icon>
+</div>
+<div class="min-w-0">
+<div class="truncate text-[13px] font-semibold tracking-wide text-[#E6E9EF]">鲸界导演台</div>
+<div class="truncate text-[11px] text-[#8B93A3]">STUDIO / 本地生产线</div>
+</div>
+</a>
+<!-- 导航项 -->
+<nav class="flex flex-1 flex-col gap-[4px] px-[8px] pt-[4px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="项目" href="overview.html">
+<iconify-icon class="text-[16px]" icon="lucide:folder-kanban" stroke-width="1.75"></iconify-icon>
+<span>项目</span>
+</a>
+<a class="nav-item relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]" data-nav="剧本" href="script.html">
+<span class="absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span>剧本</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="分镜" href="storyboard.html">
+<iconify-icon class="text-[16px]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span>分镜</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="镜头台" href="shot.html">
+<iconify-icon class="text-[16px]" icon="lucide:video" stroke-width="1.75"></iconify-icon>
+<span>镜头台</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="资产" href="assets.html">
+<iconify-icon class="text-[16px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>资产</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="三维" href="three-d.html">
+<iconify-icon class="text-[16px]" icon="lucide:boxes" stroke-width="1.75"></iconify-icon>
+<span>三维</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="作业" href="jobs.html">
+<iconify-icon class="text-[16px]" icon="lucide:list-checks" stroke-width="1.75"></iconify-icon>
+<span>作业</span>
+<span class="mono ml-auto rounded-[6px] bg-[#171B24] px-[4px] text-[11px] leading-[16px] text-[#E2A33C]">2</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="成片" href="deliver.html">
+<iconify-icon class="text-[16px]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>成片</span>
+</a>
+</nav>
+<!-- 底部设置 -->
+<div class="border-t border-white/[0.08] px-[8px] py-[8px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" data-nav="设置" href="settings.html">
+<iconify-icon class="text-[16px]" icon="lucide:settings" stroke-width="1.75"></iconify-icon>
+<span>设置</span>
+</a>
+</div>
+</aside>
+<!-- 右侧主区 -->
+<div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+<!-- 顶部条 64px -->
+<header class="flex h-[64px] shrink-0 items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px]">
+<div class="flex items-baseline gap-[8px]">
+<h1 class="text-[20px] font-semibold text-[#E6E9EF]">剧本</h1>
+<span class="text-[12px] text-[#8B93A3]">新凤，从山野来 · 预计 <span class="mono">01:30</span></span>
+</div>
+<button class="ml-auto flex items-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="parse-btn" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:wand-sparkles" stroke-width="1.75"></iconify-icon>
+<span>解析分镜</span>
+</button>
+</header>
+<!-- 三栏工作区 -->
+<main class="flex min-h-0 flex-1 overflow-hidden">
+<!-- 左栏 320px -->
+<section class="frame-scroll flex w-[320px] shrink-0 flex-col gap-[16px] overflow-y-auto border-r border-white/[0.08] bg-[#12151C] p-[16px]">
+<div class="flex flex-col gap-[8px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">创作简报</h2>
+<textarea class="min-h-[96px] rounded-[6px] border border-white/[0.08] bg-[#0A0C11] px-[12px] py-[8px] text-[13px] leading-[20px] text-[#E6E9EF] placeholder-[#8B93A3] outline-none focus:border-[#E2A33C]/50" id="brief-input" placeholder="描述故事、情绪与观众……">一片叶子从山野到茶杯的远行，安静、有呼吸感。</textarea>
+</div>
+<div class="flex flex-col gap-[8px]">
+<div class="flex items-center gap-[8px]">
+<button class="flex flex-1 items-center justify-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="ai-write-btn" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:pen-line" stroke-width="1.75"></iconify-icon>
+<span>AI 写剧本</span>
+</button>
+<button class="flex flex-1 items-center justify-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" id="upload-btn" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:upload" stroke-width="1.75"></iconify-icon>
+<span>上传文档</span>
+</button>
+</div>
+<p class="text-[11px] text-[#8B93A3]">支持 .md .xls .xlsx .doc .docx</p>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<div class="flex flex-col gap-[12px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">Agent 流水线</h2>
+<div class="flex flex-col gap-[4px]">
+<div class="flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px]">
+<iconify-icon class="text-[16px] text-[#8B93A3]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">拆剧本</span>
+<span class="ml-auto text-[11px] text-[#57A773]">已完成</span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#57A773]"></span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px]">
+<iconify-icon class="text-[16px] text-[#8B93A3]" icon="lucide:layers" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">分幕</span>
+<span class="ml-auto text-[11px] text-[#57A773]">已完成</span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#57A773]"></span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px]">
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">分镜</span>
+<span class="ml-auto text-[11px] text-[#E2A33C]">进行中</span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#E2A33C]"></span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px]">
+<iconify-icon class="text-[16px] text-[#8B93A3]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#8B93A3]">资产</span>
+<span class="ml-auto text-[11px] text-[#8B93A3]">未开始</span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#8B93A3]"></span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<div class="flex flex-col gap-[8px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">变化帧细度</h2>
+<div class="flex flex-col gap-[4px]" id="fineness-group">
+<button class="fineness-option flex flex-col items-start gap-[2px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-left transition-colors hover:border-white/20" data-value="fine" type="button">
+<span class="text-[13px] text-[#E6E9EF]">细</span>
+<span class="text-[11px] text-[#8B93A3]">每个画面变化一帧</span>
+</button>
+<button class="fineness-option flex flex-col items-start gap-[2px] rounded-[6px] border border-[#E2A33C]/50 bg-[#171B24] px-[12px] py-[8px] text-left transition-colors" data-value="medium" type="button">
+<span class="text-[13px] text-[#E2A33C]">中</span>
+<span class="text-[11px] text-[#8B93A3]">取几个关键状态</span>
+</button>
+<button class="fineness-option flex flex-col items-start gap-[2px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-left transition-colors hover:border-white/20" data-value="coarse" type="button">
+<span class="text-[13px] text-[#E6E9EF]">精</span>
+<span class="text-[11px] text-[#8B93A3]">只取两三个状态</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 中栏 自适应 剧本正文编辑器 -->
+<section class="flex min-w-0 flex-1 flex-col overflow-hidden">
+<div class="flex shrink-0 items-center gap-[4px] border-b border-white/[0.08] px-[24px] py-[12px]">
+<button class="flex items-center gap-[4px] rounded-[6px] border border-white/[0.08] px-[8px] py-[4px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" id="fontsize-btn" type="button">
+<span class="mono">13</span>
+<iconify-icon class="text-[12px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="flex h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.08] text-[#E6E9EF] transition-colors hover:border-white/20" data-format="bold" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:bold" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="flex h-[28px] w-[28px] items-center justify-center rounded-[6px] border border-white/[0.08] text-[#E6E9EF] transition-colors hover:border-white/20" data-format="italic" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:italic" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="ml-auto flex items-center gap-[6px] rounded-[6px] border border-white/[0.08] px-[12px] py-[4px] text-[12px] text-[#E2A33C] transition-colors hover:border-[#E2A33C]/50" id="ai-continue-btn" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:sparkles" stroke-width="1.75"></iconify-icon>
+<span>AI 续写</span>
+</button>
+</div>
+<div class="frame-scroll min-h-0 flex-1 overflow-y-auto px-[24px] py-[24px]">
+<div class="mx-auto flex max-w-[640px] flex-col gap-[24px]">
+<div class="flex flex-col gap-[12px]">
+<h3 class="text-[15px] font-medium text-[#E6E9EF]">序章 · 山醒</h3>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">天还没亮，雾先醒了。</p>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">茶山在云里露出脊背。</p>
+</div>
+<div class="flex flex-col gap-[12px]">
+<h3 class="text-[15px] font-medium text-[#E6E9EF]">第一幕 · 叶的远行</h3>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">指尖掐下最嫩的一芽一叶。</p>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">竹篓渐渐满起来，露水顺着叶脉往下走。</p>
+</div>
+<div class="flex flex-col gap-[12px]">
+<h3 class="text-[15px] font-medium text-[#E6E9EF]">第二幕 · 一盏新茶</h3>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">摊晾、杀青、揉捻。</p>
+<p class="text-[13px] leading-[24px] text-[#E6E9EF]">热水落进杯底，叶子慢慢舒展开来。</p>
+</div>
+</div>
+</div>
+<div class="flex shrink-0 items-center border-t border-white/[0.08] px-[24px] py-[12px]">
+<span class="text-[12px] text-[#8B93A3]">字数 <span class="mono">386</span> · 预计时长 <span class="mono">01:30</span></span>
+</div>
+</section>
+<!-- 右栏 300px 解析结果 -->
+<section class="flex w-[300px] shrink-0 flex-col overflow-hidden border-l border-white/[0.08] bg-[#12151C]">
+<div class="frame-scroll flex min-h-0 flex-1 flex-col gap-[24px] overflow-y-auto p-[16px]">
+<div class="flex flex-col gap-[12px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">分幕概览</h2>
+<div class="flex flex-col gap-[8px]">
+<div class="group flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">序章 · 山醒</span>
+<button class="ml-auto flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="序章 · 山醒" data-del-title="删除分幕" data-del-desc="将删除 序章 · 山醒 及其下 4 个镜头的归属关系，镜头本身保留，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mono w-[36px] text-right text-[13px] text-[#8B93A3]">4 镜</span>
+</div>
+<div class="group flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">第一幕 · 叶的远行</span>
+<button class="ml-auto flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="第一幕 · 叶的远行" data-del-title="删除分幕" data-del-desc="将删除 第一幕 · 叶的远行 及其下 9 个镜头的归属关系，镜头本身保留，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mono w-[36px] text-right text-[13px] text-[#8B93A3]">9 镜</span>
+</div>
+<div class="group flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">第二幕 · 一盏新茶</span>
+<button class="ml-auto flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="第二幕 · 一盏新茶" data-del-title="删除分幕" data-del-desc="将删除 第二幕 · 一盏新茶 及其下 5 个镜头的归属关系，镜头本身保留，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mono w-[36px] text-right text-[13px] text-[#8B93A3]">5 镜</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<div class="flex flex-col gap-[12px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">抽象词</h2>
+<div class="flex flex-col gap-[12px]">
+<div class="group flex items-start gap-[8px]">
+<div class="flex min-w-0 flex-1 flex-col gap-[2px]">
+<span class="text-[13px] text-[#E6E9EF]">自然呼吸感</span>
+<span class="text-[12px] leading-[18px] text-[#8B93A3]">晨雾在茶垄间缓慢流动，叶片轻微摆动</span>
+</div>
+<button class="mt-[2px] flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="自然呼吸感" data-del-title="删除抽象词" data-del-desc="将删除『自然呼吸感』及其可见证据，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#E2A33C]"></span>
+</div>
+<div class="group flex items-start gap-[8px]">
+<div class="flex min-w-0 flex-1 flex-col gap-[2px]">
+<span class="text-[13px] text-[#E6E9EF]">一片叶子的远行</span>
+<span class="text-[12px] leading-[18px] text-[#8B93A3]">特写叶片脱离枝头落入竹篓</span>
+</div>
+<button class="mt-[2px] flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="一片叶子的远行" data-del-title="删除抽象词" data-del-desc="将删除『一片叶子的远行』及其可见证据，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#57A773]"></span>
+</div>
+<div class="group flex items-start gap-[8px]">
+<div class="flex min-w-0 flex-1 flex-col gap-[2px]">
+<span class="text-[13px] text-[#E6E9EF]">时间沉淀</span>
+<span class="text-[12px] leading-[18px] text-[#8B93A3]">光线由冷青转向暖金</span>
+</div>
+<button class="mt-[2px] flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] opacity-0 transition-opacity hover:text-[#D9615A] group-hover:opacity-100" data-del="时间沉淀" data-del-title="删除抽象词" data-del-desc="将删除『时间沉淀』及其可见证据，此操作不可撤销。" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#E2A33C]"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="shrink-0 border-t border-white/[0.08] p-[16px]">
+<button class="flex w-full items-center justify-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="parse-btn-bottom" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:wand-sparkles" stroke-width="1.75"></iconify-icon>
+<span>解析分镜</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+  /* 侧边导航切换选中态（工作台内部状态） */
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener('click', function (event) {
+      event.preventDefault();
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        navItems[j].classList.add('text-[#8B93A3]');
+        var oldBar = navItems[j].querySelector('.nav-bar');
+        if (oldBar) { oldBar.parentNode.removeChild(oldBar); }
+        var oldIcon = navItems[j].querySelector('iconify-icon');
+        if (oldIcon) { oldIcon.classList.remove('text-[#E2A33C]'); }
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      var bar = document.createElement('span');
+      bar.className = 'nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]';
+      this.insertBefore(bar, this.firstChild);
+      var icon = this.querySelector('iconify-icon');
+      if (icon) { icon.classList.add('text-[#E2A33C]'); }
+    });
+  }
+
+  /* 变化帧细度 三选一 */
+  var finenessOptions = document.querySelectorAll('.fineness-option');
+  for (var f = 0; f < finenessOptions.length; f++) {
+    finenessOptions[f].addEventListener('click', function () {
+      for (var k = 0; k < finenessOptions.length; k++) {
+        finenessOptions[k].classList.remove('border-[#E2A33C]/50', 'bg-[#171B24]');
+        finenessOptions[k].classList.add('border-white/[0.08]');
+        var label = finenessOptions[k].querySelector('span');
+        if (label) { label.classList.remove('text-[#E2A33C]'); label.classList.add('text-[#E6E9EF]'); }
+      }
+      this.classList.remove('border-white/[0.08]');
+      this.classList.add('border-[#E2A33C]/50', 'bg-[#171B24]');
+      var own = this.querySelector('span');
+      if (own) { own.classList.remove('text-[#E6E9EF]'); own.classList.add('text-[#E2A33C]'); }
+    });
+  }
+</script>
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0C11]/70" id="delete-modal">
+<div class="w-[380px] rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="flex items-center justify-between border-b border-white/[0.08] px-[16px] py-[12px]">
+<h2 class="text-[15px] font-medium text-[#E6E9EF]" id="del-title">删除确认</h2>
+<button class="rounded-[6px] p-[4px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" id="del-close" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:x" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="p-[16px]">
+<p class="text-[12px] leading-[18px] text-[#8B93A3]" id="del-desc">确定要删除吗？此操作不可撤销。</p>
+</div>
+<div class="flex justify-end gap-[8px] border-t border-white/[0.08] px-[16px] py-[12px]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" id="del-cancel" type="button">取消</button>
+<button class="rounded-[6px] bg-[#D9615A] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="del-confirm" type="button">删除</button>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('delete-modal');
+  var titleEl = document.getElementById('del-title');
+  var descEl = document.getElementById('del-desc');
+  var pending = null;
+  function openModal(t, d, row) {
+    titleEl.textContent = t;
+    descEl.textContent = d;
+    pending = row;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    pending = null;
+  }
+  [].forEach.call(document.querySelectorAll('[data-del]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.group') || btn.parentNode;
+      openModal(btn.getAttribute('data-del-title') || '删除确认', btn.getAttribute('data-del-desc') || '此操作不可撤销。', row);
+    });
+  });
+  document.getElementById('del-cancel').addEventListener('click', closeModal);
+  document.getElementById('del-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
+  document.getElementById('del-confirm').addEventListener('click', function () {
+    if (pending && pending.parentNode) { pending.parentNode.removeChild(pending); }
+    closeModal();
+  });
+})();
+</script>
+</body>
+</html>

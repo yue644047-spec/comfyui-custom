@@ -1,0 +1,121 @@
+{
+  "name": "DEMO 橘猫雨夜",
+  "scenes": [
+    {
+      "id": "scene1",
+      "prompt": "雨夜街头，一只橘猫蹲在路灯下，湿漉漉的柏油路反光，电影感",
+      "seconds": 4,
+      "shot": "中景",
+      "camera": "固定镜头",
+      "aspect": "16:9",
+      "resolution": "480p",
+      "mode": "极速",
+      "steps": 8,
+      "negative_prompt": "",
+      "states": [
+        {
+          "prompt": "雨夜街头，一只橘猫蹲在路灯下，湿漉漉的柏油路反光",
+          "shot": "中景",
+          "camera": "固定镜头",
+          "seconds": 4,
+          "keyframe": "frames/kf_scene1_134548_274_00001_.png",
+          "clip": null,
+          "keyframe_batches": [
+            {
+              "n": 0,
+              "ts": "134934",
+              "files": [
+                "frames/kf_scene1_134548_274_00001_.png"
+              ],
+              "kind": "",
+              "seed": 1282435135
+            }
+          ],
+          "keyframe_versions": [
+            "frames/kf_scene1_134548_274_00001_.png"
+          ],
+          "candidates": [
+            "frames/kf_scene1_134548_274_00001_.png"
+          ]
+        },
+        {
+          "prompt": "橘猫起身向前走了两步，雨水从毛上抖落",
+          "shot": "中景",
+          "camera": "固定镜头",
+          "seconds": 4,
+          "keyframe": null,
+          "clip": null,
+          "keyframe_batches": [
+            {
+              "n": 0,
+              "ts": "140037",
+              "files": [
+                "frames/kf_scene1_134936_247_00001_.png"
+              ],
+              "kind": "",
+              "seed": 1702377755
+            }
+          ],
+          "keyframe_versions": [
+            "frames/kf_scene1_134936_247_00001_.png"
+          ],
+          "candidates": [
+            "frames/kf_scene1_134936_247_00001_.png"
+          ]
+        }
+      ],
+      "refs": [
+        "edemo01"
+      ],
+      "ref_images": [
+        {
+          "id": "edemo01",
+          "file": "frames/asset_edemo01_134329_712_00001_.png",
+          "kind": "character",
+          "name": "橘猫",
+          "description": "一只橘色虎斑短毛猫，绿色眼睛，体型偏瘦"
+        }
+      ],
+      "angle": "平视",
+      "framing": "",
+      "setting": "",
+      "move_reason": "",
+      "subject": "",
+      "environment": "",
+      "lighting": "",
+      "seed": null,
+      "model": "MiniMax H3",
+      "second_pass": false,
+      "width": 848,
+      "height": 480,
+      "ding_candidates": [
+        "frames/kf_scene1_134548_274_00001_.png"
+      ],
+      "keyframe_ref": "frames/kf_scene1_134548_274_00001_.png",
+      "ding_frame": "frames/kf_scene1_134548_274_00001_.png",
+      "first_frame": "frames/kf_scene1_134548_274_00001_.png"
+    }
+  ],
+  "assets": [
+    {
+      "id": "edemo01",
+      "kind": "character",
+      "name": "橘猫",
+      "description": "一只橘色虎斑短毛猫，绿色眼睛，体型偏瘦",
+      "file": "frames/asset_edemo01_134329_712_00001_.png",
+      "views": {},
+      "candidates": [
+        "frames/asset_edemo01_134329_712_00001_.png",
+        "frames/asset_edemo01_134329_712_00002_.png"
+      ],
+      "tags": [],
+      "in_library": false,
+      "prompt_en": "female, adult, slender build, oval face, short and fluffy orange tabby fur, green eyes, soft and warm orange color, white underbelly, brown nose and paws, round ears, expressive eyes, fluffy tail, realistic style, high detail, 4k resolution, photorealistic, studio lighting, soft shadows, natural lighting, detailed fur texture, vibrant colors, lifelike eyes, cat anatomy accuracy, realistic shading, cinematic lighting, detailed facial expressions, soft and fluffy fur, realistic cat features, high quality, ultra detailed, 8k resolution, character design reference, single person alone, full body front view, head to toe, neutral standing pose, plain seamless grey backdrop, soft even studio lighting, sharp focus, photorealistic, detailed face hair and clothing",
+      "from_library": false
+    }
+  ],
+  "acts": [],
+  "script": "",
+  "brief": "",
+  "global_negative_prompt": ""
+}

@@ -1,0 +1,113 @@
+diff --git a/api_server/utils/file_operations.py b/api_server/utils/file_operations.py
+deleted file mode 100644
+index 32d6e04..0000000
+--- a/api_server/utils/file_operations.py
++++ /dev/null
+@@ -1,42 +0,0 @@
+-import os
+-from typing import List, Union, TypedDict, Literal
+-from typing_extensions import TypeGuard
+-class FileInfo(TypedDict):
+-    name: str
+-    path: str
+-    type: Literal["file"]
+-    size: int
+-
+-class DirectoryInfo(TypedDict):
+-    name: str
+-    path: str
+-    type: Literal["directory"]
+-
+-FileSystemItem = Union[FileInfo, DirectoryInfo]
+-
+-def is_file_info(item: FileSystemItem) -> TypeGuard[FileInfo]:
+-    return item["type"] == "file"
+-
+-class FileSystemOperations:
+-    @staticmethod
+-    def walk_directory(directory: str) -> List[FileSystemItem]:
+-        file_list: List[FileSystemItem] = []
+-        for root, dirs, files in os.walk(directory):
+-            for name in files:
+-                file_path = os.path.join(root, name)
+-                relative_path = os.path.relpath(file_path, directory)
+-                file_list.append({
+-                    "name": name,
+-                    "path": relative_path,
+-                    "type": "file",
+-                    "size": os.path.getsize(file_path)
+-                })
+-            for name in dirs:
+-                dir_path = os.path.join(root, name)
+-                relative_path = os.path.relpath(dir_path, directory)
+-                file_list.append({
+-                    "name": name,
+-                    "path": relative_path,
+-                    "type": "directory"
+-                })
+-        return file_list
+diff --git a/app/assets/api/routes.py b/app/assets/api/routes.py
+index 62fb970..4dbd466 100644
+--- a/app/assets/api/routes.py
++++ b/app/assets/api/routes.py
+@@ -99,12 +99,6 @@ def register_assets_routes(
+     app.add_routes(ROUTES)
+ 
+ 
+-def disable_assets_routes() -> None:
+-    """Disable asset routes at runtime (e.g. after DB init failure)."""
+-    global _ASSETS_ENABLED
+-    _ASSETS_ENABLED = False
+-
+-
+ def _build_error_response(
+     status: int, code: str, message: str, details: dict | None = None
+ ) -> web.Response:
+diff --git a/app/database/db.py b/app/database/db.py
+index 919206a..a5225bc 100644
+--- a/app/database/db.py
++++ b/app/database/db.py
+@@ -42,14 +42,6 @@ def dependencies_available():
+     return _DB_AVAILABLE
+ 
+ 
+-def can_create_session():
+-    """
+-    Temporary function to check if the database is available to create a session
+-    During initial release there may be environmental issues (or missing dependencies) that prevent the database from being created
+-    """
+-    return dependencies_available() and Session is not None
+-
+-
+ def get_alembic_config():
+     root_path = os.path.join(os.path.dirname(__file__), "../..")
+     config_path = os.path.abspath(os.path.join(root_path, "alembic.ini"))
+diff --git a/app/database/models.py b/app/database/models.py
+index b02856f..7eaa699 100644
+--- a/app/database/models.py
++++ b/app/database/models.py
+@@ -1,5 +1,3 @@
+-from typing import Any
+-from datetime import datetime
+ from sqlalchemy import MetaData
+ from sqlalchemy.orm import DeclarativeBase
+ 
+@@ -13,18 +11,3 @@ NAMING_CONVENTION = {
+ 
+ class Base(DeclarativeBase):
+     metadata = MetaData(naming_convention=NAMING_CONVENTION)
+-
+-def to_dict(obj: Any, include_none: bool = False) -> dict[str, Any]:
+-    fields = obj.__table__.columns.keys()
+-    out: dict[str, Any] = {}
+-    for field in fields:
+-        val = getattr(obj, field)
+-        if val is None and not include_none:
+-            continue
+-        if isinstance(val, datetime):
+-            out[field] = val.isoformat()
+-        else:
+-            out[field] = val
+-    return out
+-
+-# TODO: Define models here

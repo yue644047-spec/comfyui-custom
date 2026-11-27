@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>鲸界导演台 · 成片</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0A0C11;
+    color: #E6E9EF;
+    font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", -apple-system, system-ui, sans-serif;
+  }
+  .mono {
+    font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frame-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .frame-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  iconify-icon { display: inline-flex; align-items: center; }
+</style>
+</head>
+<body class="h-full w-full overflow-hidden">
+<div class="flex h-full w-full overflow-hidden">
+<!-- 左侧固定导航 176px -->
+<aside class="flex h-full w-[176px] shrink-0 flex-col border-r border-white/[0.08] bg-[#0A0C11]">
+<!-- 品牌区 -->
+<a class="flex items-center gap-[8px] px-[12px] py-[16px]" href="overview.html">
+<div class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[6px] bg-[#E2A33C] text-[#0A0C11]">
+<iconify-icon class="text-[20px]" icon="lucide:clapperboard" stroke-width="1.75"></iconify-icon>
+</div>
+<div class="min-w-0">
+<div class="truncate text-[13px] font-semibold tracking-wide text-[#E6E9EF]">鲸界导演台</div>
+<div class="truncate text-[11px] text-[#8B93A3]">STUDIO / 本地生产线</div>
+</div>
+</a>
+<!-- 导航项 -->
+<nav class="flex flex-1 flex-col gap-[4px] px-[8px] pt-[4px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="overview.html">
+<iconify-icon class="text-[16px]" icon="lucide:folder-kanban" stroke-width="1.75"></iconify-icon>
+<span>项目</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="script.html">
+<iconify-icon class="text-[16px]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span>剧本</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="storyboard.html">
+<iconify-icon class="text-[16px]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span>分镜</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="shot.html">
+<iconify-icon class="text-[16px]" icon="lucide:video" stroke-width="1.75"></iconify-icon>
+<span>镜头台</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="assets.html">
+<iconify-icon class="text-[16px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>资产</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="three-d.html">
+<iconify-icon class="text-[16px]" icon="lucide:boxes" stroke-width="1.75"></iconify-icon>
+<span>三维</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="jobs.html">
+<iconify-icon class="text-[16px]" icon="lucide:list-checks" stroke-width="1.75"></iconify-icon>
+<span>作业</span>
+<span class="mono ml-auto rounded-[6px] bg-[#171B24] px-[4px] text-[11px] leading-[16px] text-[#E2A33C]">2</span>
+</a>
+<a class="nav-item relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]" href="deliver.html">
+<span class="nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>成片</span>
+</a>
+</nav>
+<!-- 底部设置 -->
+<div class="border-t border-white/[0.08] px-[8px] py-[8px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="settings.html">
+<iconify-icon class="text-[16px]" icon="lucide:settings" stroke-width="1.75"></iconify-icon>
+<span>设置</span>
+</a>
+</div>
+</aside>
+<!-- 右侧主区 -->
+<div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+<!-- 顶部条 64px -->
+<header class="flex h-[64px] shrink-0 items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px]">
+<div class="flex items-baseline gap-[8px]">
+<h1 class="text-[20px] font-semibold text-[#E6E9EF]">成片</h1>
+<span class="text-[12px] text-[#8B93A3]">新凤，从山野来 · 18 镜 · 01:30</span>
+</div>
+<div class="ml-auto flex items-center gap-[8px]">
+<button class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" id="export-btn" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:download" stroke-width="1.75"></iconify-icon>
+<span>导出</span>
+</button>
+<button class="flex items-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="compose-btn" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>合成成片</span>
+</button>
+</div>
+</header>
+<!-- 主体两栏 -->
+<main class="flex min-h-0 flex-1 overflow-hidden">
+<!-- 左栏 -->
+<div class="frame-scroll flex min-w-0 flex-1 flex-col gap-[16px] overflow-y-auto overflow-x-hidden p-[24px]">
+<!-- 成片预览 16:9 -->
+<div class="relative aspect-video w-full overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#0A0C11]">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="flex h-[56px] w-[56px] items-center justify-center rounded-full border border-white/[0.12] text-[#8B93A3]">
+<iconify-icon class="text-[24px]" icon="lucide:play" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<span class="mono absolute bottom-[16px] right-[16px] text-[11px] text-[#8B93A3]">1920×1080 · 25fps</span>
+</div>
+<!-- 播放条 -->
+<div class="flex items-center gap-[16px] rounded-[10px] border border-white/[0.08] bg-[#12151C] px-[16px] py-[12px]">
+<button class="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[6px] bg-[#171B24] text-[#E6E9EF] transition-colors hover:text-[#E2A33C]" id="play-btn" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:play" stroke-width="1.75"></iconify-icon>
+</button>
+<span class="mono text-[12px] text-[#E6E9EF]">00:42 / 01:30</span>
+<div class="ml-auto flex items-center gap-[8px]">
+<button class="flex h-[32px] w-[32px] items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:volume-2" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="flex h-[32px] w-[32px] items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:maximize" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+</div>
+<!-- 时间线 -->
+<div class="rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[16px]">
+<!-- 刻度 -->
+<div class="flex items-center">
+<div class="w-[48px] shrink-0"></div>
+<div class="flex flex-1 items-center justify-between">
+<span class="mono text-[11px] text-[#8B93A3]">0s</span>
+<span class="mono text-[11px] text-[#8B93A3]">15s</span>
+<span class="mono text-[11px] text-[#8B93A3]">30s</span>
+<span class="mono text-[11px] text-[#8B93A3]">45s</span>
+<span class="mono text-[11px] text-[#8B93A3]">60s</span>
+<span class="mono text-[11px] text-[#8B93A3]">75s</span>
+<span class="mono text-[11px] text-[#8B93A3]">90s</span>
+</div>
+</div>
+<!-- 三轨 + 播放头 -->
+<div class="relative mt-[12px] flex flex-col gap-[8px]">
+<div class="absolute bottom-0 top-0 w-px bg-[#E2A33C]" style="left: calc(48px + (100% - 48px) * 0.4667);"></div>
+<!-- 镜头轨 -->
+<div class="flex items-center">
+<span class="mono w-[48px] shrink-0 text-[11px] text-[#8B93A3]">镜头</span>
+<div class="flex flex-1 items-center gap-[2px]">
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:7">01</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:6">02</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:9">03</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:5">04</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:8">05</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:7">06</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:6">07</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:9">08</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:7">09</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:6">10</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:8">11</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:7">12</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:6">13</div>
+<div class="mono flex h-[32px] min-w-0 basis-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/[0.08] bg-[#171B24] text-[11px] text-[#8B93A3]" style="flex-grow:9">14</div>
+</div>
+</div>
+<!-- 字幕轨 -->
+<div class="flex items-center">
+<span class="mono w-[48px] shrink-0 text-[11px] text-[#8B93A3]">字幕</span>
+<div class="relative h-[32px] flex-1">
+<span class="absolute top-1/2 max-w-[110px] -translate-y-1/2 truncate rounded-[4px] bg-[#1E232E] px-[8px] py-[4px] text-[11px] text-[#8B93A3]" style="left:2%">「天还没亮」</span>
+<span class="absolute top-1/2 max-w-[110px] -translate-y-1/2 truncate rounded-[4px] bg-[#1E232E] px-[8px] py-[4px] text-[11px] text-[#8B93A3]" style="left:22%">「先去看看茶园」</span>
+<span class="absolute top-1/2 max-w-[110px] -translate-y-1/2 truncate rounded-[4px] bg-[#1E232E] px-[8px] py-[4px] text-[11px] text-[#8B93A3]" style="left:44%">「雾散了些」</span>
+<span class="absolute top-1/2 max-w-[110px] -translate-y-1/2 truncate rounded-[4px] bg-[#1E232E] px-[8px] py-[4px] text-[11px] text-[#8B93A3]" style="left:66%">「采茶的人」</span>
+</div>
+</div>
+<!-- 音频轨 -->
+<div class="flex items-center">
+<span class="mono w-[48px] shrink-0 text-[11px] text-[#8B93A3]">音频</span>
+<div class="relative h-[32px] flex-1">
+<div class="absolute inset-x-0 top-1/2 h-[6px] -translate-y-1/2 rounded-full bg-[#E2A33C]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 右栏 320px -->
+<div class="flex w-[320px] shrink-0 flex-col border-l border-white/[0.08] bg-[#12151C]">
+<div class="frame-scroll flex min-h-0 flex-1 flex-col gap-[16px] overflow-y-auto overflow-x-hidden p-[16px]">
+<!-- 导出设置 -->
+<div class="flex flex-col gap-[16px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">导出设置</h2>
+<div class="flex flex-col gap-[16px]">
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">分辨率</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span class="mono">1920×1080</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">帧率</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span class="mono">25</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">码率</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span class="mono">12 Mbps</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">格式</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span>MP4（H.264）</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<!-- 字幕 -->
+<div class="flex flex-col gap-[16px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">字幕</h2>
+<div class="flex items-center justify-between">
+<span class="text-[13px] text-[#E6E9EF]">显示字幕</span>
+<button class="relative h-[20px] w-[36px] shrink-0 rounded-full bg-[#E2A33C] transition-colors" id="subtitle-toggle" type="button">
+<span class="absolute right-[2px] top-[2px] h-[16px] w-[16px] rounded-full bg-[#0A0C11] transition-all" id="subtitle-knob"></span>
+</button>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">字体</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span>思源黑体</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">位置</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span>底部居中</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<!-- 音频 -->
+<div class="flex flex-col gap-[16px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">音频</h2>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">背景音乐</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span class="flex items-center gap-[8px]">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:music" stroke-width="1.75"></iconify-icon>
+山野 Ambient
+</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col gap-[8px]">
+<div class="flex items-center justify-between">
+<span class="text-[12px] text-[#8B93A3]">音量</span>
+<span class="mono text-[12px] text-[#8B93A3]" id="volume-value">70</span>
+</div>
+<input class="w-full cursor-pointer" id="volume-range" max="100" min="0" style="accent-color:#E2A33C" type="range" value="70"/>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">淡入淡出</span>
+<div class="flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]">
+<span class="mono">1.0s</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-white/[0.08]"></div>
+<!-- 保存区 -->
+<div class="flex flex-col gap-[4px]">
+<h2 class="text-[13px] font-medium text-[#E6E9EF]">保存区</h2>
+<div id="save-list">
+<div class="save-row flex items-center gap-[12px] border-b border-white/[0.08] py-[12px]">
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">新凤_初剪_v2</div>
+<div class="mono text-[11px] text-[#8B93A3]">01:30 · 10-14 18:20</div>
+</div>
+<button class="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:download" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="save-del flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#D9615A]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="save-row flex items-center gap-[12px] border-b border-white/[0.08] py-[12px]">
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">新凤_初剪_v1</div>
+<div class="mono text-[11px] text-[#8B93A3]">01:28 · 10-13 22:05</div>
+</div>
+<button class="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:download" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="save-del flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#D9615A]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="save-row flex items-center gap-[12px] py-[12px]">
+<div class="min-w-0 flex-1">
+<div class="truncate text-[13px] text-[#E6E9EF]">星桥智能台灯_成片</div>
+<div class="mono text-[11px] text-[#8B93A3]">00:45 · 09-28 交付</div>
+</div>
+<button class="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:download" stroke-width="1.75"></iconify-icon>
+</button>
+<button class="save-del flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#D9615A]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- 删除成片确认弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0C11]/70" id="delete-save-modal">
+<div class="w-[380px] rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="flex items-center justify-between border-b border-white/[0.08] px-[16px] py-[12px]">
+<h2 class="text-[15px] font-medium text-[#E6E9EF]">删除成片</h2>
+<button class="rounded-[6px] p-[4px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" id="ds-close" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:x" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="p-[16px]">
+<p class="text-[12px] leading-[18px] text-[#8B93A3]">确定要删除这条成片记录吗？此操作不可撤销。</p>
+</div>
+<div class="flex justify-end gap-[8px] border-t border-white/[0.08] px-[16px] py-[12px]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" id="ds-cancel" type="button">取消</button>
+<button class="rounded-[6px] bg-[#D9615A] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="ds-confirm" type="button">删除</button>
+</div>
+</div>
+</div>
+<script>
+  /* 侧边导航切换选中态 */
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener('click', function (event) {
+      var href = this.getAttribute('href');
+      if (href && href !== '#') { return; }
+      event.preventDefault();
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        navItems[j].classList.add('text-[#8B93A3]');
+        var oldBar = navItems[j].querySelector('.nav-bar');
+        if (oldBar) { oldBar.parentNode.removeChild(oldBar); }
+        var oldIcon = navItems[j].querySelector('iconify-icon');
+        if (oldIcon) { oldIcon.classList.remove('text-[#E2A33C]'); }
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      var bar = document.createElement('span');
+      bar.className = 'nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]';
+      this.insertBefore(bar, this.firstChild);
+      var icon = this.querySelector('iconify-icon');
+      if (icon) { icon.classList.add('text-[#E2A33C]'); }
+    });
+  }
+
+  /* 播放按钮 */
+  var playBtn = document.getElementById('play-btn');
+  var isPlaying = false;
+  playBtn.addEventListener('click', function () {
+    isPlaying = !isPlaying;
+    var icon = playBtn.querySelector('iconify-icon');
+    if (icon) { icon.setAttribute('icon', isPlaying ? 'lucide:pause' : 'lucide:play'); }
+  });
+
+  /* 字幕开关 */
+  var subtitleToggle = document.getElementById('subtitle-toggle');
+  var subtitleKnob = document.getElementById('subtitle-knob');
+  var subtitleOn = true;
+  subtitleToggle.addEventListener('click', function () {
+    subtitleOn = !subtitleOn;
+    if (subtitleOn) {
+      subtitleToggle.classList.add('bg-[#E2A33C]');
+      subtitleToggle.classList.remove('bg-[#1E232E]');
+      subtitleKnob.classList.add('right-[2px]');
+      subtitleKnob.classList.remove('left-[2px]');
+    } else {
+      subtitleToggle.classList.remove('bg-[#E2A33C]');
+      subtitleToggle.classList.add('bg-[#1E232E]');
+      subtitleKnob.classList.remove('right-[2px]');
+      subtitleKnob.classList.add('left-[2px]');
+    }
+  });
+
+  /* 音量滑块 */
+  var volumeRange = document.getElementById('volume-range');
+  var volumeValue = document.getElementById('volume-value');
+  volumeRange.addEventListener('input', function () {
+    volumeValue.textContent = volumeRange.value;
+  });
+
+  /* 删除成片确认弹窗 */
+  var deleteSaveModal = document.getElementById('delete-save-modal');
+  var pendingRow = null;
+  function openDeleteModal(row) {
+    pendingRow = row;
+    deleteSaveModal.classList.remove('hidden');
+    deleteSaveModal.classList.add('flex');
+  }
+  function closeDeleteModal() {
+    deleteSaveModal.classList.add('hidden');
+    deleteSaveModal.classList.remove('flex');
+    pendingRow = null;
+  }
+  var saveDelBtns = document.querySelectorAll('.save-del');
+  for (var d = 0; d < saveDelBtns.length; d++) {
+    saveDelBtns[d].addEventListener('click', function () {
+      openDeleteModal(this.closest('.save-row'));
+    });
+  }
+  document.getElementById('ds-close').addEventListener('click', closeDeleteModal);
+  document.getElementById('ds-cancel').addEventListener('click', closeDeleteModal);
+  deleteSaveModal.addEventListener('click', function (event) {
+    if (event.target === deleteSaveModal) { closeDeleteModal(); }
+  });
+  document.getElementById('ds-confirm').addEventListener('click', function () {
+    if (pendingRow && pendingRow.parentNode) {
+      pendingRow.parentNode.removeChild(pendingRow);
+    }
+    closeDeleteModal();
+  });
+</script>
+</body>
+</html>

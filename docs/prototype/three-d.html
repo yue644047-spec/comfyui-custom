@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>鲸界导演台 · 三维</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0A0C11;
+    color: #E6E9EF;
+    font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", -apple-system, system-ui, sans-serif;
+  }
+  .mono {
+    font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frame-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .frame-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  iconify-icon { display: inline-flex; align-items: center; }
+</style>
+</head>
+<body class="h-full w-full overflow-hidden">
+<div class="flex h-full w-full overflow-hidden">
+<!-- 左侧固定导航 176px -->
+<aside class="flex h-full w-[176px] shrink-0 flex-col border-r border-white/[0.08] bg-[#0A0C11]">
+<!-- 品牌区 -->
+<a class="flex items-center gap-[8px] px-[12px] py-[16px]" href="overview.html">
+<div class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[6px] bg-[#E2A33C] text-[#0A0C11]">
+<iconify-icon class="text-[20px]" icon="lucide:clapperboard" stroke-width="1.75"></iconify-icon>
+</div>
+<div class="min-w-0">
+<div class="truncate text-[13px] font-semibold tracking-wide text-[#E6E9EF]">鲸界导演台</div>
+<div class="truncate text-[11px] text-[#8B93A3]">STUDIO / 本地生产线</div>
+</div>
+</a>
+<!-- 导航项 -->
+<nav class="flex flex-1 flex-col gap-[4px] px-[8px] pt-[4px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="overview.html">
+<iconify-icon class="text-[16px]" icon="lucide:folder-kanban" stroke-width="1.75"></iconify-icon>
+<span>项目</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="script.html">
+<iconify-icon class="text-[16px]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span>剧本</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="storyboard.html">
+<iconify-icon class="text-[16px]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span>分镜</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="shot.html">
+<iconify-icon class="text-[16px]" icon="lucide:video" stroke-width="1.75"></iconify-icon>
+<span>镜头台</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="assets.html">
+<iconify-icon class="text-[16px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>资产</span>
+</a>
+<a class="nav-item relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]" href="three-d.html">
+<span class="nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:boxes" stroke-width="1.75"></iconify-icon>
+<span>三维</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="jobs.html">
+<iconify-icon class="text-[16px]" icon="lucide:list-checks" stroke-width="1.75"></iconify-icon>
+<span>作业</span>
+<span class="mono ml-auto rounded-[6px] bg-[#171B24] px-[4px] text-[11px] leading-[16px] text-[#E2A33C]">2</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="deliver.html">
+<iconify-icon class="text-[16px]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>成片</span>
+</a>
+</nav>
+<!-- 底部设置 -->
+<div class="border-t border-white/[0.08] px-[8px] py-[8px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="settings.html">
+<iconify-icon class="text-[16px]" icon="lucide:settings" stroke-width="1.75"></iconify-icon>
+<span>设置</span>
+</a>
+</div>
+</aside>
+<!-- 右侧主区 -->
+<div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+<!-- 顶部条 64px -->
+<header class="flex h-[64px] shrink-0 items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px]">
+<div class="flex items-baseline gap-[8px]">
+<h1 class="text-[20px] font-semibold text-[#E6E9EF]">三维</h1>
+<span class="text-[12px] text-[#8B93A3]">与导演台项目同步 · 新凤，从山野来</span>
+</div>
+<div class="ml-auto flex items-center gap-[8px]">
+<button class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" id="split-btn" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:scissors" stroke-width="1.75"></iconify-icon>
+<span>拆件</span>
+</button>
+<button class="flex items-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="model-btn" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:box" stroke-width="1.75"></iconify-icon>
+<span>建模</span>
+</button>
+</div>
+</header>
+<!-- 主体三栏 -->
+<main class="flex min-h-0 flex-1 overflow-hidden">
+<!-- 左栏 280px 资产树 -->
+<section class="frame-scroll flex w-[280px] shrink-0 flex-col gap-[4px] overflow-y-auto border-r border-white/[0.08] bg-[#12151C] p-[12px]">
+<p class="px-[8px] pb-[8px] text-[12px] text-[#8B93A3]">与导演台项目同步</p>
+<!-- 角色 -->
+<button class="tree-group flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]" data-group="role" type="button">
+<iconify-icon class="tree-chevron text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:users" stroke-width="1.75"></iconify-icon>
+<span>角色</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">2</span>
+</button>
+<div class="flex flex-col gap-[2px] pb-[4px] pl-[20px]" data-group-body="role">
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:user-round" stroke-width="1.75"></iconify-icon>
+<span class="truncate">采茶人 · 阿岚</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">3</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:user-round" stroke-width="1.75"></iconify-icon>
+<span class="truncate">炒茶师傅 · 老周</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">2</span>
+</div>
+</div>
+<!-- 场景 -->
+<button class="tree-group flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]" data-group="scene" type="button">
+<iconify-icon class="tree-chevron text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:image" stroke-width="1.75"></iconify-icon>
+<span>场景</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">3</span>
+</button>
+<div class="flex flex-col gap-[2px] pb-[4px] pl-[20px]" data-group-body="scene">
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:image" stroke-width="1.75"></iconify-icon>
+<span class="truncate">晨雾茶垄</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">5</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:image" stroke-width="1.75"></iconify-icon>
+<span class="truncate">山间公路</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">4</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:image" stroke-width="1.75"></iconify-icon>
+<span class="truncate">杀青作坊</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">4</span>
+</div>
+</div>
+<!-- 设备 -->
+<button class="tree-group flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]" data-group="gear" type="button">
+<iconify-icon class="tree-chevron text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>设备</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">4</span>
+</button>
+<div class="flex flex-col gap-[2px] pb-[4px] pl-[20px]" data-group-body="gear">
+<div class="relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[8px] py-[6px] text-[13px] text-[#E6E9EF]">
+<span class="absolute left-0 top-1/2 h-[14px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[14px] text-[#E2A33C]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span class="truncate">竹篓</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">6</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span class="truncate">铁锅</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">5</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span class="truncate">竹席</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">3</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span class="truncate">采茶篮</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">4</span>
+</div>
+</div>
+<!-- 零件 -->
+<button class="tree-group flex w-full items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]" data-group="part" type="button">
+<iconify-icon class="tree-chevron text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span>零件</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">3</span>
+</button>
+<div class="flex flex-col gap-[2px] pb-[4px] pl-[20px]" data-group-body="part">
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="truncate">竹篓提手</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">2</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="truncate">篓底</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">2</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]">
+<iconify-icon class="text-[14px]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="truncate">篓身</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">2</span>
+</div>
+</div>
+</section>
+<!-- 中栏 自适应 预览 -->
+<section class="flex min-w-0 flex-1 flex-col overflow-hidden border-r border-white/[0.08]">
+<div class="flex h-[44px] shrink-0 items-center gap-[24px] border-b border-white/[0.08] px-[24px]">
+<button class="view-tab relative h-full text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="ref" type="button">
+<span>参考图</span>
+<span class="tab-underline absolute bottom-0 left-0 hidden h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+<button class="view-tab relative h-full text-[13px] text-[#E6E9EF]" data-view="six" type="button">
+<span>六视图</span>
+<span class="tab-underline absolute bottom-0 left-0 h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+<button class="view-tab relative h-full text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="effect" type="button">
+<span>效果图</span>
+<span class="tab-underline absolute bottom-0 left-0 hidden h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+<button class="view-tab relative h-full text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="files" type="button">
+<span>文件</span>
+<span class="tab-underline absolute bottom-0 left-0 hidden h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+<button class="view-tab relative h-full text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="parts" type="button">
+<span>零件</span>
+<span class="tab-underline absolute bottom-0 left-0 hidden h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+<button class="view-tab relative h-full text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-view="graph" type="button">
+<span>图谱</span>
+<span class="tab-underline absolute bottom-0 left-0 hidden h-[2px] w-full rounded-t bg-[#E2A33C]"></span>
+</button>
+</div>
+<div class="frame-scroll min-h-0 flex-1 overflow-y-auto p-[24px]">
+<!-- 参考图 -->
+<div class="hidden flex-col gap-[12px]" id="view-ref">
+<div class="flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">参考图</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">3 / 4</span>
+</div>
+<div class="flex flex-wrap items-start gap-[12px]">
+<div class="group relative h-[54px] w-[96px] shrink-0 overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]" data-removable="">
+<img alt="Handmade bamboo basket front reference" class="h-full w-full object-cover" src="cover-1.png"/>
+<button class="absolute right-[4px] top-[4px] hidden h-[22px] w-[22px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/80 text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="参考图 1" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group relative h-[54px] w-[96px] shrink-0 overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]" data-removable="">
+<img alt="Bamboo basket weave texture reference" class="h-full w-full object-cover" src="cover-2.png"/>
+<button class="absolute right-[4px] top-[4px] hidden h-[22px] w-[22px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/80 text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="参考图 2" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group relative h-[54px] w-[96px] shrink-0 overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]" data-removable="">
+<img alt="Basket carried at waist reference" class="h-full w-full object-cover" src="cover-3.png"/>
+<button class="absolute right-[4px] top-[4px] hidden h-[22px] w-[22px] items-center justify-center rounded-[6px] border border-white/[0.12] bg-[#0A0C11]/80 text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="参考图 3" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<button class="flex h-[54px] w-[96px] shrink-0 flex-col items-center justify-center gap-[4px] rounded-[6px] border border-dashed border-white/[0.16] text-[#8B93A3] transition-colors hover:border-[#E2A33C]/50 hover:text-[#E6E9EF]" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:plus" stroke-width="1.75"></iconify-icon>
+<span class="text-[11px]">上传</span>
+</button>
+</div>
+</div>
+<!-- 六视图 -->
+<div class="flex flex-col gap-[16px]" id="view-six">
+<p class="text-[12px] text-[#8B93A3]">同源几何 · 正交相机 · <span class="mono">4/6</span> 已完成</p>
+<div class="grid grid-cols-3 gap-[12px]">
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<svg class="h-full w-full" fill="none" viewbox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="0" x2="160" y1="60" y2="60"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="80" x2="80" y1="0" y2="120"></line>
+<path d="M42 34 H118 L106 92 H54 Z" fill="rgba(147,162,184,0.10)" stroke="#93A2B8" stroke-width="1.75"></path>
+<line stroke="#93A2B8" stroke-width="1.75" x1="42" x2="118" y1="34" y2="34"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="48" x2="112" y1="53" y2="53"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="52" x2="108" y1="72" y2="72"></line>
+<path d="M60 34 Q80 12 100 34" stroke="#93A2B8" stroke-width="1.75"></path>
+</svg>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#E6E9EF]">前视</span>
+<span class="mono ml-auto text-[11px] text-[#57A773]">完成</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<svg class="h-full w-full" fill="none" viewbox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="0" x2="160" y1="60" y2="60"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="80" x2="80" y1="0" y2="120"></line>
+<g transform="translate(160,0) scale(-1,1)">
+<path d="M42 34 H118 L106 92 H54 Z" fill="rgba(147,162,184,0.10)" stroke="#93A2B8" stroke-width="1.75"></path>
+<line stroke="#93A2B8" stroke-width="1.75" x1="42" x2="118" y1="34" y2="34"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="48" x2="112" y1="53" y2="53"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="52" x2="108" y1="72" y2="72"></line>
+<path d="M60 34 Q80 12 100 34" stroke="#93A2B8" stroke-width="1.75"></path>
+</g>
+</svg>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#E6E9EF]">后视</span>
+<span class="mono ml-auto text-[11px] text-[#57A773]">完成</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<svg class="h-full w-full" fill="none" viewbox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="0" x2="160" y1="60" y2="60"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="80" x2="80" y1="0" y2="120"></line>
+<path d="M62 34 H98 L92 92 H68 Z" fill="rgba(147,162,184,0.10)" stroke="#93A2B8" stroke-width="1.75"></path>
+<line stroke="#93A2B8" stroke-width="1.75" x1="62" x2="98" y1="34" y2="34"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="66" x2="94" y1="53" y2="53"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="68" x2="92" y1="72" y2="72"></line>
+</svg>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#E6E9EF]">左视</span>
+<span class="mono ml-auto text-[11px] text-[#57A773]">完成</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<svg class="h-full w-full" fill="none" viewbox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="0" x2="160" y1="60" y2="60"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-width="1" x1="80" x2="80" y1="0" y2="120"></line>
+<g transform="translate(160,0) scale(-1,1)">
+<path d="M62 34 H98 L92 92 H68 Z" fill="rgba(147,162,184,0.10)" stroke="#93A2B8" stroke-width="1.75"></path>
+<line stroke="#93A2B8" stroke-width="1.75" x1="62" x2="98" y1="34" y2="34"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="66" x2="94" y1="53" y2="53"></line>
+<line opacity="0.7" stroke="#93A2B8" stroke-width="1" x1="68" x2="92" y1="72" y2="72"></line>
+</g>
+</svg>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#E6E9EF]">右视</span>
+<span class="mono ml-auto text-[11px] text-[#57A773]">完成</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative flex aspect-[4/3] w-full items-center justify-center rounded-[6px] border border-dashed border-white/[0.16]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">生成</button>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">顶视</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">待生成</span>
+</div>
+</div>
+<div class="flex flex-col gap-[8px] rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[12px]">
+<div class="relative flex aspect-[4/3] w-full items-center justify-center rounded-[6px] border border-dashed border-white/[0.16]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">生成</button>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="text-[12px] text-[#8B93A3]">底视</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">待生成</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 效果图 -->
+<div class="hidden flex-col gap-[16px]" id="view-effect">
+<p class="text-[12px] text-[#8B93A3]">基准图来自真实几何，效果图只是画出来的</p>
+<div class="grid grid-cols-2 gap-[16px]">
+<div class="flex flex-col gap-[8px]">
+<span class="text-[13px] text-[#8B93A3]">结构基准图</span>
+<div class="aspect-video w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<img alt="Structure baseline render derived from real basket geometry" class="h-full w-full object-cover" src="cover-1.png"/>
+</div>
+<span class="text-[11px] text-[#8B93A3]">来自真实几何</span>
+</div>
+<div class="flex flex-col gap-[8px]">
+<span class="text-[13px] text-[#8B93A3]">AI 效果图</span>
+<div class="aspect-video w-full overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#1B2130]">
+<img alt="AI painted concept render of the bamboo basket" class="h-full w-full object-cover" src="cover-2.png"/>
+</div>
+<span class="text-[11px] text-[#8B93A3]">只是画出来的</span>
+</div>
+</div>
+</div>
+<!-- 文件 -->
+<div class="hidden flex-col gap-[8px]" id="view-files">
+<div class="flex items-center gap-[8px] pb-[4px]">
+<span class="text-[13px] text-[#E6E9EF]">项目文件</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">5</span>
+</div>
+<div class="group flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]" data-removable="">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:file-box" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓.blend</span>
+<span class="text-[12px] text-[#8B93A3]">Blender 工程</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">42.6 MB</span>
+<button class="hidden h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="竹篓.blend" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]" data-removable="">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:image" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓_basecolor.png</span>
+<span class="text-[12px] text-[#8B93A3]">底图</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">4.1 MB</span>
+<button class="hidden h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="竹篓_basecolor.png" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]" data-removable="">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:layers" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓_depth.exr</span>
+<span class="text-[12px] text-[#8B93A3]">深度图</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">18.2 MB</span>
+<button class="hidden h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="竹篓_depth.exr" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]" data-removable="">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:grid-2x2" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓_ortho_top.png</span>
+<span class="text-[12px] text-[#8B93A3]">六视图</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">2.3 MB</span>
+<button class="hidden h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="竹篓_ortho_top.png" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="group flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]" data-removable="">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:file-warning" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓.step</span>
+<span class="text-[12px] text-[#8B93A3]">STEP 拆件</span>
+<span class="mono ml-auto text-[12px] text-[#8B93A3]">缺失</span>
+<button class="hidden h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] text-[#8B93A3] transition-colors hover:text-[#D9615A] group-hover:flex" data-del="竹篓.step" type="button">
+<iconify-icon class="text-[13px]" icon="lucide:trash-2" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+</div>
+<!-- 零件 -->
+<div class="hidden flex-col gap-[12px]" id="view-parts">
+<div class="flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">零件</span>
+<span class="text-[12px] text-[#8B93A3]">待确认</span>
+<span class="mono text-[12px] text-[#E2A33C]">7</span>
+</div>
+<div class="flex flex-col gap-[8px]">
+<div class="flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">竹篓提手</span>
+<span class="text-[12px] text-[#8B93A3]">零件 · 竹材</span>
+<span class="ml-auto flex items-center gap-[4px] text-[12px] text-[#8B93A3]"><span class="h-[6px] w-[6px] rounded-full bg-[#E2A33C]"></span>待确认</span>
+<button class="shrink-0 rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">确认这一件</button>
+</div>
+<div class="flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">篓底</span>
+<span class="text-[12px] text-[#8B93A3]">零件 · 竹材</span>
+<span class="ml-auto flex items-center gap-[4px] text-[12px] text-[#8B93A3]"><span class="h-[6px] w-[6px] rounded-full bg-[#E2A33C]"></span>待确认</span>
+<button class="shrink-0 rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">确认这一件</button>
+</div>
+<div class="flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">篓身</span>
+<span class="text-[12px] text-[#8B93A3]">零件 · 竹材</span>
+<span class="ml-auto flex items-center gap-[4px] text-[12px] text-[#8B93A3]"><span class="h-[6px] w-[6px] rounded-full bg-[#E2A33C]"></span>待确认</span>
+<button class="shrink-0 rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">确认这一件</button>
+</div>
+<div class="flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">口沿加固圈</span>
+<span class="text-[12px] text-[#8B93A3]">零件 · 竹材</span>
+<span class="ml-auto flex items-center gap-[4px] text-[12px] text-[#8B93A3]"><span class="h-[6px] w-[6px] rounded-full bg-[#57A773]"></span>已确认</span>
+<button class="shrink-0 rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">确认这一件</button>
+</div>
+<div class="flex items-center gap-[12px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px]">
+<iconify-icon class="text-[15px] text-[#8B93A3]" icon="lucide:puzzle" stroke-width="1.75"></iconify-icon>
+<span class="text-[13px] text-[#E6E9EF]">背带扣</span>
+<span class="text-[12px] text-[#8B93A3]">零件 · 竹材</span>
+<span class="ml-auto flex items-center gap-[4px] text-[12px] text-[#8B93A3]"><span class="h-[6px] w-[6px] rounded-full bg-[#E2A33C]"></span>待确认</span>
+<button class="shrink-0 rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">确认这一件</button>
+</div>
+</div>
+</div>
+<!-- 图谱 -->
+<div class="hidden flex-col gap-[16px]" id="view-graph">
+<div class="flex items-center gap-[8px]">
+<span class="text-[13px] font-medium text-[#E6E9EF]">几何与零件图谱</span>
+<span class="mono text-[12px] text-[#8B93A3]">1 个主体 · 4 个零件</span>
+</div>
+<div class="overflow-hidden rounded-[10px] border border-white/[0.08] bg-[#12151C] p-[16px]">
+<svg class="h-[320px] w-full" fill="none" viewbox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(255,255,255,0.14)" stroke-width="1.75" x1="360" x2="150" y1="160" y2="70"></line>
+<line stroke="rgba(255,255,255,0.14)" stroke-width="1.75" x1="360" x2="150" y1="160" y2="160"></line>
+<line stroke="rgba(255,255,255,0.14)" stroke-width="1.75" x1="360" x2="150" y1="160" y2="250"></line>
+<line stroke="rgba(255,255,255,0.14)" stroke-width="1.75" x1="360" x2="570" y1="160" y2="110"></line>
+<line stroke="rgba(255,255,255,0.14)" stroke-width="1.75" x1="360" x2="570" y1="160" y2="230"></line>
+<rect fill="#171B24" height="44" rx="6" stroke="rgba(226,163,60,0.6)" stroke-width="1.75" width="132" x="294" y="138"></rect>
+<rect fill="#171B24" height="40" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1.75" width="120" x="90" y="50"></rect>
+<rect fill="#171B24" height="40" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1.75" width="120" x="90" y="140"></rect>
+<rect fill="#171B24" height="40" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1.75" width="120" x="90" y="230"></rect>
+<rect fill="#171B24" height="40" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1.75" width="120" x="510" y="90"></rect>
+<rect fill="#171B24" height="40" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1.75" width="120" x="510" y="210"></rect>
+<text fill="#E6E9EF" font-size="13" text-anchor="middle" x="360" y="164">竹篓</text>
+<text fill="#8B93A3" font-size="12" text-anchor="middle" x="150" y="74">竹篓提手</text>
+<text fill="#8B93A3" font-size="12" text-anchor="middle" x="150" y="164">篓身</text>
+<text fill="#8B93A3" font-size="12" text-anchor="middle" x="150" y="254">篓底</text>
+<text fill="#8B93A3" font-size="12" text-anchor="middle" x="570" y="114">口沿加固圈</text>
+<text fill="#8B93A3" font-size="12" text-anchor="middle" x="570" y="234">背带扣</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- 右栏 320px 操作与作业 -->
+<section class="frame-scroll flex w-[320px] shrink-0 flex-col gap-[24px] overflow-y-auto border-l border-white/[0.08] bg-[#12151C] p-[16px]">
+<!-- 操作按钮组 -->
+<div class="flex flex-col gap-[12px]">
+<div class="flex flex-col gap-[4px]">
+<button class="flex w-full items-center gap-[8px] rounded-[6px] bg-[#E2A33C] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:box" stroke-width="1.75"></iconify-icon>
+<span>建模（白模）</span>
+</button>
+<p class="text-[11px] leading-[16px] text-[#8B93A3]">按参考图生成白模，先看体积和比例。</p>
+</div>
+<div class="flex flex-col gap-[4px]">
+<button class="flex w-full items-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:camera" stroke-width="1.75"></iconify-icon>
+<span>渲染基准图与深度图</span>
+</button>
+<p class="text-[11px] leading-[16px] text-[#8B93A3]">正交相机出基准图，同步输出深度图。</p>
+</div>
+<div class="flex flex-col gap-[4px]">
+<button class="flex w-full items-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:slice" stroke-width="1.75"></iconify-icon>
+<span>剖面生图</span>
+</button>
+<p class="text-[11px] leading-[16px] text-[#8B93A3]">沿指定平面切一刀，出剖面结构图。</p>
+</div>
+<div class="flex flex-col gap-[4px]">
+<button class="flex w-full items-center gap-[8px] rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" type="button">
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:scissors" stroke-width="1.75"></iconify-icon>
+<span>拆件</span>
+</button>
+<p class="text-[11px] leading-[16px] text-[#8B93A3]">把主体拆成可单独确认的零件。</p>
+</div>
+</div>
+<!-- 当前作业 -->
+<div class="flex flex-col gap-[12px] border-t border-white/[0.08] pt-[16px]">
+<span class="text-[13px] font-medium text-[#E6E9EF]">当前作业</span>
+<div class="flex flex-col gap-[12px] rounded-[10px] border border-white/[0.08] bg-[#171B24] p-[16px]">
+<div class="flex items-center gap-[8px]">
+<span class="text-[13px] text-[#E6E9EF]">正交六视图</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">62%</span>
+</div>
+<span class="text-[12px] text-[#8B93A3]">阶段 · 渲染 顶视</span>
+<div class="h-[4px] w-full overflow-hidden rounded-full bg-[#1E232E]">
+<div class="h-full rounded-full bg-[#E2A33C]" style="width:62%"></div>
+</div>
+<div class="flex items-center gap-[8px]">
+<span class="mono text-[12px] text-[#8B93A3]">已用 00:42</span>
+<button class="ml-auto rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" type="button">取消</button>
+</div>
+</div>
+</div>
+<!-- 作业历史 -->
+<div class="flex flex-col gap-[8px] border-t border-white/[0.08] pt-[16px]">
+<div class="flex items-center gap-[8px]">
+<span class="text-[13px] font-medium text-[#E6E9EF]">作业历史</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">4</span>
+</div>
+<div class="flex flex-col gap-[4px]">
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]">
+<span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#E2A33C]"></span>
+<span class="truncate">正交六视图</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">00:42</span>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]">
+<span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#57A773]"></span>
+<span class="truncate">白模重建</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">02:10</span>
+</div>
+<div class="flex flex-col gap-[4px] rounded-[6px] px-[8px] py-[8px] transition-colors hover:bg-[#171B24]">
+<div class="flex items-center gap-[8px] text-[13px] text-[#E6E9EF]">
+<span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#D9615A]"></span>
+<span class="truncate">STEP 拆件</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">00:18</span>
+</div>
+<p class="pl-[14px] text-[12px] text-[#8B93A3]">Blender 退出码 1</p>
+</div>
+<div class="flex items-center gap-[8px] rounded-[6px] px-[8px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:bg-[#171B24]">
+<span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#57A773]"></span>
+<span class="truncate">参考图入库</span>
+<span class="mono ml-auto text-[11px] text-[#8B93A3]">00:34</span>
+</div>
+</div>
+</div>
+<!-- 能力缺失提示 -->
+<div class="flex items-start gap-[8px] border-t border-white/[0.08] pt-[16px]">
+<iconify-icon class="mt-[2px] shrink-0 text-[14px] text-[#8B93A3]" icon="lucide:info" stroke-width="1.75"></iconify-icon>
+<p class="text-[12px] leading-[18px] text-[#8B93A3]">本机未安装 FreeCAD，STEP 拆件不可用</p>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- 删除确认弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0A0C11]/70" id="delete-modal">
+<div class="w-[380px] rounded-[10px] border border-white/[0.08] bg-[#12151C]">
+<div class="flex items-center justify-between border-b border-white/[0.08] px-[16px] py-[12px]">
+<h2 class="text-[15px] font-medium text-[#E6E9EF]">删除确认</h2>
+<button class="rounded-[6px] p-[4px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" id="del-close" type="button">
+<iconify-icon class="text-[16px]" icon="lucide:x" stroke-width="1.75"></iconify-icon>
+</button>
+</div>
+<div class="p-[16px]">
+<p class="text-[12px] leading-[18px] text-[#8B93A3]" id="del-desc">确定要删除吗？此操作不可撤销。</p>
+</div>
+<div class="flex justify-end gap-[8px] border-t border-white/[0.08] px-[16px] py-[12px]">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" id="del-cancel" type="button">取消</button>
+<button class="rounded-[6px] bg-[#D9615A] px-[12px] py-[8px] text-[13px] font-medium text-[#0A0C11] transition-opacity hover:opacity-90" id="del-confirm" type="button">删除</button>
+</div>
+</div>
+</div>
+<script>
+  /* 视图页签切换 */
+  var viewTabs = document.querySelectorAll('.view-tab');
+  var viewPanels = {};
+  var viewKeys = ['ref', 'six', 'effect', 'files', 'parts', 'graph'];
+  for (var v = 0; v < viewKeys.length; v++) {
+    viewPanels[viewKeys[v]] = document.getElementById('view-' + viewKeys[v]);
+  }
+  function showView(key) {
+    for (var i = 0; i < viewKeys.length; i++) {
+      var panel = viewPanels[viewKeys[i]];
+      if (!panel) { continue; }
+      if (viewKeys[i] === key) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+      }
+    }
+    for (var t = 0; t < viewTabs.length; t++) {
+      var tab = viewTabs[t];
+      var underline = tab.querySelector('.tab-underline');
+      var isActive = tab.getAttribute('data-view') === key;
+      tab.classList.toggle('text-[#E6E9EF]', isActive);
+      tab.classList.toggle('text-[#8B93A3]', !isActive);
+      if (underline) {
+        if (isActive) { underline.classList.remove('hidden'); } else { underline.classList.add('hidden'); }
+      }
+    }
+  }
+  for (var vt = 0; vt < viewTabs.length; vt++) {
+    viewTabs[vt].addEventListener('click', function () {
+      showView(this.getAttribute('data-view'));
+    });
+  }
+
+  /* 资产树展开收起 */
+  var treeGroups = document.querySelectorAll('.tree-group');
+  for (var g = 0; g < treeGroups.length; g++) {
+    treeGroups[g].addEventListener('click', function () {
+      var key = this.getAttribute('data-group');
+      var body = document.querySelector('[data-group-body="' + key + '"]');
+      var chevron = this.querySelector('.tree-chevron');
+      if (!body) { return; }
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        if (chevron) { chevron.style.transform = 'rotate(0deg)'; }
+      } else {
+        body.classList.add('hidden');
+        if (chevron) { chevron.style.transform = 'rotate(-90deg)'; }
+      }
+    });
+  }
+
+  /* 删除确认 */
+  var deleteModal = document.getElementById('delete-modal');
+  var delDesc = document.getElementById('del-desc');
+  var pendingAction = null;
+
+  function openDelete(name, action) {
+    delDesc.textContent = '确定要删除「' + name + '」吗？此操作不可撤销。';
+    pendingAction = action;
+    deleteModal.classList.remove('hidden');
+    deleteModal.classList.add('flex');
+  }
+  function closeDelete() {
+    deleteModal.classList.add('hidden');
+    deleteModal.classList.remove('flex');
+    pendingAction = null;
+  }
+
+  var delButtons = document.querySelectorAll('[data-del]');
+  for (var d = 0; d < delButtons.length; d++) {
+    delButtons[d].addEventListener('click', function () {
+      var name = this.getAttribute('data-del') || '该条目';
+      var scope = this.closest('[data-removable]');
+      openDelete(name, function () {
+        if (scope) { scope.parentNode.removeChild(scope); }
+      });
+    });
+  }
+
+  document.getElementById('del-cancel').addEventListener('click', closeDelete);
+  document.getElementById('del-close').addEventListener('click', closeDelete);
+  deleteModal.addEventListener('click', function (event) {
+    if (event.target === deleteModal) { closeDelete(); }
+  });
+  document.getElementById('del-confirm').addEventListener('click', function () {
+    if (pendingAction) { pendingAction(); }
+    closeDelete();
+  });
+</script>
+</body>
+</html>

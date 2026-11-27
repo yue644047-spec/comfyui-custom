@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\app\\comfyui\\docs\\交付文档-1022\\07 镜头台账.docx",
+  "sourceSha256": "c3058dde8663b44a44d41f290a38648fd5f0ee43156247cf29dba13e79c5ca14",
+  "dpi": 110,
+  "pageCount": 7,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0001.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 67060
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0002.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 76774
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0003.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 72259
+    },
+    {
+      "index": 4,
+      "page": 4,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0004.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 81895
+    },
+    {
+      "index": 5,
+      "page": 5,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0005.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 76608
+    },
+    {
+      "index": 6,
+      "page": 6,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0006.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 54267
+    },
+    {
+      "index": 7,
+      "page": 7,
+      "path": "D:\\app\\comfyui\\deliverables\\preview8\\h1\\page-0007.png",
+      "width": 1287,
+      "height": 910,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 31431
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

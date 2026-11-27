@@ -24,3 +24,50 @@ web_custom_versions/
 filtered-openapi.yaml
 uv.lock
 .comfy_environment
+
+# ---- 本地产物：素材库、探查脚本、迁移快照 ----
+# 素材库目录由用户在运行时填充，不进版本库
+/assets/
+# pytest 临时目录（每次跑测试都会新建一批）
+.pytest_tmp_*/
+.tmp_split_ab/
+# 探查/调试产物
+/_ui-check/
+/_cnet_probe/
+/_backup_cnet_*/
+/.playwright-mcp/
+/.agents/
+/.comfyflow/
+.workbuddy-ai/tmp/
+# 迁移与打包快照
+/_deploy/
+# 随包分发的浏览器与旧副本（体积大，运行时存在即可）
+/chrome-win64/
+/comfyui_browser/
+/comfyui/
+# 交付压缩包与录屏
+*.zip
+*.mp4
+# 轮转日志（*.log 挡不住 director.log.20260916 这种）
+*.log.*
+
+# === GitHub 同步安全忽略（自动补充）===
+python_embeded/
+ollama-portable/
+neo4j-comfyui/
+tool/
+h3社区资料/
+my.ini
+.workbuddy-ai/
+*.db
+*.db-*
+*.exe
+*.dll
+*.pyd
+*.bin
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf

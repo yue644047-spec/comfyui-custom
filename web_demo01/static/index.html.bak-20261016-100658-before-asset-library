@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html class="w-full min-h-full bg-[#0b0b11] text-slate-100" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 视频导演台</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<script src="/static/vendor/tailwind.js"></script>
+<script src="/static/vendor/iconify-icon.min.js"></script>
+<script src="/static/vendor/lucide-icons.js"></script>
+<script src="/static/vendor/cytoscape.min.js"></script>
+<style>
+:root, [data-theme="violet"] {
+  --accent1:#22d3ee; --accent2:#0891b2;
+  --t300:#67e8f9; --t200:#a5f3fc; --t100:#cffafe; --f300:#67e8f9;
+  --b60:rgba(34,211,238,.6); --b40:rgba(34,211,238,.4); --b30:rgba(34,211,238,.3); --b20:rgba(34,211,238,.2);
+  --bg15:rgba(34,211,238,.15); --bg10:rgba(34,211,238,.1); --bg20:rgba(34,211,238,.2);
+  --fbs15:rgba(34,211,238,.15); --ring60:rgba(34,211,238,.6); --sh:rgba(8,51,68,.3);
+  --glow1:rgba(34,211,238,.12); --glow2:rgba(8,145,178,.08);
+}
+[data-theme="ocean"] {
+  --accent1:#0ea5e9; --accent2:#22d3ee;
+  --t300:#7dd3fc; --t200:#bae6fd; --t100:#e0f2fe; --f300:#67e8f9;
+  --b60:rgba(56,189,248,.6); --b40:rgba(56,189,248,.4); --b30:rgba(56,189,248,.3); --b20:rgba(56,189,248,.2);
+  --bg15:rgba(14,165,233,.15); --bg10:rgba(56,189,248,.1); --bg20:rgba(56,189,248,.2);
+  --fbs15:rgba(34,211,238,.15); --ring60:rgba(14,165,233,.6); --sh:rgba(12,74,110,.3);
+  --glow1:rgba(14,165,233,.12); --glow2:rgba(34,211,238,.08);
+}
+[data-theme="jade"] {
+  --accent1:#10b981; --accent2:#2dd4bf;
+  --t300:#6ee7b7; --t200:#a7f3d0; --t100:#d1fae5; --f300:#5eead4;
+  --b60:rgba(52,211,153,.6); --b40:rgba(52,211,153,.4); --b30:rgba(52,211,153,.3); --b20:rgba(52,211,153,.2);
+  --bg15:rgba(16,185,129,.15); --bg10:rgba(52,211,153,.1); --bg20:rgba(52,211,153,.2);
+  --fbs15:rgba(45,212,191,.15); --ring60:rgba(16,185,129,.6); --sh:rgba(6,78,59,.3);
+  --glow1:rgba(16,185,129,.12); --glow2:rgba(45,212,191,.08);
+}
+[data-theme="ember"] {
+  --accent1:#f97316; --accent2:#f59e0b;
+  --t300:#fdba74; --t200:#fed7aa; --t100:#ffedd5; --f300:#fcd34d;
+  --b60:rgba(251,146,60,.6); --b40:rgba(251,146,60,.4); --b30:rgba(251,146,60,.3); --b20:rgba(251,146,60,.2);
+  --bg15:rgba(249,115,22,.15); --bg10:rgba(251,146,60,.1); --bg20:rgba(251,146,60,.2);
+  --fbs15:rgba(245,158,11,.15); --ring60:rgba(249,115,22,.6); --sh:rgba(124,45,18,.3);
+  --glow1:rgba(249,115,22,.12); --glow2:rgba(245,158,11,.08);
+}
+[data-theme="rose"] {
+  --accent1:#ec4899; --accent2:#f43f5e;
+  --t300:#f9a8d4; --t200:#fbcfe8; --t100:#fce7f3; --f300:#fda4af;
+  --b60:rgba(244,114,182,.6); --b40:rgba(244,114,182,.4); --b30:rgba(244,114,182,.3); --b20:rgba(244,114,182,.2);
+  --bg15:rgba(236,72,153,.15); --bg10:rgba(244,114,182,.1); --bg20:rgba(244,114,182,.2);
+  --fbs15:rgba(244,63,94,.15); --ring60:rgba(236,72,153,.6); --sh:rgba(136,19,55,.3);
+  --glow1:rgba(236,72,153,.12); --glow2:rgba(244,63,94,.08);
+}
+[class~="from-[#6d5cff]"] { --tw-gradient-from: var(--accent1) !important; }
+[class~="to-[#a855f7]"] { --tw-gradient-to: var(--accent2) !important; }
+[class~="text-violet-300"] { color: var(--t300) !important; }
+[class~="text-violet-300/80"] { color: var(--t300) !important; }
+[class~="text-violet-200"] { color: var(--t200) !important; }
+[class~="text-violet-100"] { color: var(--t100) !important; }
+[class~="text-fuchsia-300"] { color: var(--f300) !important; }
+[class~="border-violet-400/30"] { border-color: var(--b30) !important; }
+[class~="border-violet-400/20"] { border-color: var(--b20) !important; }
+[class~="bg-violet-500/15"] { background-color: var(--bg15) !important; }
+[class~="bg-violet-400/10"] { background-color: var(--bg10) !important; }
+[class~="bg-fuchsia-500/15"] { background-color: var(--fbs15) !important; }
+[class~="ring-violet-500/60"] { --tw-ring-color: var(--ring60) !important; }
+[class~="shadow-violet-900/20"], [class~="shadow-violet-900/30"], [class~="shadow-violet-950/30"] { --tw-shadow-color: var(--sh) !important; }
+[class~="hover:bg-violet-400/10"]:hover { background-color: var(--bg10) !important; }
+[class~="hover:bg-violet-400/20"]:hover { background-color: var(--bg20) !important; }
+[class~="hover:border-violet-400/40"]:hover { border-color: var(--b40) !important; }
+[class~="hover:text-violet-300"]:hover { color: var(--t300) !important; }
+[class~="focus:border-violet-400/60"]:focus { border-color: var(--b60) !important; }
+.theme-swatch { border-color: rgba(255,255,255,.1); }
+.theme-swatch[data-active="1"] { border-color: var(--t300); color:#fff; background-color: var(--bg15); }
+.graph-tab[data-active="1"] { background-color: var(--bg15); color: var(--t300); }
+/* 端口要一眼看得见：原来 10px 深灰圈和卡片底色一样，等于没有 */
+.board-port { position:absolute; width:14px; height:14px; border-radius:9999px; background:#22d3ee;
+  border:3px solid #14171f; box-shadow:0 0 0 1px rgba(34,211,238,.45); z-index:5;
+  transition:transform .1s, box-shadow .1s; }
+.board-port:hover { transform:scale(1.4); box-shadow:0 0 0 5px rgba(34,211,238,.28); }
+.board-port.flow { background:#3d4450; box-shadow:none; cursor:default; }
+.board-port.flow:hover { transform:none; box-shadow:none; }
+.board-port.hot { box-shadow:0 0 0 6px rgba(34,211,238,.35), 0 0 12px rgba(34,211,238,.7); transform:scale(1.3); }
+/* 画布末尾的「+ 新增镜头」：虚线框，和列头同一行 */
+.board-add { position:absolute; display:flex; align-items:center; justify-content:center; gap:6px;
+  border:1px dashed rgba(255,255,255,.22); border-radius:12px; background:rgba(255,255,255,.015);
+  color:#8b93a3; font-size:11px; cursor:pointer; transition:border-color .12s, color .12s, background .12s; }
+.board-add:hover { border-color:rgba(34,211,238,.65); color:#67e8f9; background:rgba(34,211,238,.09); }
+
+/* 卡片里的候选帧是横向滚动的，系统滚动条会横在卡片底部挡住画面，隐藏掉但保留滚动 */
+#boardNodes .overflow-x-auto { scrollbar-width:none; -ms-overflow-style:none; }
+#boardNodes .overflow-x-auto::-webkit-scrollbar { display:none; }
+</style>
+</head>
+<body class="w-full min-h-screen m-0 overflow-x-hidden bg-[#0b0b11] font-sans text-slate-100 antialiased lg:h-screen lg:overflow-hidden">
+  <div id="staleBar" class="hidden fixed inset-x-0 top-0 z-[60] items-center justify-center gap-3 bg-amber-400 px-4 py-2 text-sm font-bold text-black shadow-lg">
+    这一页跑的是旧版前端（<span id="staleBarOld"></span> → <span id="staleBarNew"></span>），新加的东西看不到
+    <button id="staleBarBtn" class="rounded-md bg-black px-3 py-1 text-xs font-bold text-amber-300 transition hover:brightness-125">点这里刷新</button>
+  </div>
+<div class="min-h-screen lg:flex lg:h-screen lg:flex-col" style="background-image:radial-gradient(circle at 15% 0%,var(--glow1),transparent 30%),radial-gradient(circle at 90% 10%,var(--glow2),transparent 26%);">
+
+<header class="sticky top-0 z-20 shrink-0 border-b border-white/10 bg-[#0d1019]/95 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 lg:px-8">
+    <div class="flex min-w-0 items-center gap-3">
+      <a href="/" title="返回首页 · 项目选择" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-400 text-[#08101c] shadow-lg shadow-cyan-500/20 transition hover:brightness-110"><iconify-icon height="24" icon="lucide:clapperboard" width="24"></iconify-icon></a>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2"><h1 class="truncate text-lg font-bold tracking-tight">导演台</h1><span class="rounded-md border border-violet-400/20 bg-violet-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-300">Studio 01</span><span id="projectName" class="hidden rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-400"></span><span id="buildTag" title="当前页面加载的前端 app.js 与后端 app.py 的时间；前端比后端旧就说明这一页该刷新了" class="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-500"></span></div>
+        <p class="truncate text-xs text-slate-500">脚本 → 分镜 → MiniMax H3 成片</p>
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+      <button id="btnConcat" disabled class="flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#08101c] shadow-lg shadow-cyan-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"><iconify-icon icon="lucide:film" width="16"></iconify-icon>合成成片</button>
+      <div class="ml-2 hidden items-center gap-2 border-l border-white/10 pl-4 text-xs text-slate-400 sm:flex"><span id="comfyDot" class="h-2 w-2 rounded-full bg-slate-500"></span><span id="comfyStatus">检测 ComfyUI…</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="flex min-h-0 lg:flex-1">
+  <aside class="flex w-[72px] shrink-0 flex-col items-center border-r border-white/10 bg-[#0d1019] py-4">
+    <a href="/" title="项目首页" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5"><iconify-icon icon="lucide:folder-open" width="22"></iconify-icon></a>
+    <button id="btnImport" title="导入脚本" class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-cyan-400 text-[#08101c] transition hover:brightness-110"><iconify-icon icon="lucide:file-input" width="22"></iconify-icon></button>
+    <button id="btnGlobal" title="全局设置" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:settings-2" width="22"></iconify-icon></button>
+    <button id="btnAssets" title="素材库" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:images" width="22"></iconify-icon></button>
+    <button id="btnStudio3D" title="三维资产生产" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-cyan-400/10 hover:text-cyan-300"><iconify-icon icon="lucide:box" width="22"></iconify-icon></button>
+    <button id="btnSaved" title="保存区" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:download" width="22"></iconify-icon></button>
+    <button id="btnGraph" title="知识图谱" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:network" width="22"></iconify-icon></button>
+    <button id="btnPaint" title="画板：上传参考图，涂出要改的地方，写一句想要什么，交给 AI 重画" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-cyan-400/10 hover:text-cyan-300"><iconify-icon icon="lucide:brush" width="22"></iconify-icon></button>
+    <div class="mt-auto"><button id="btnSettings" title="设置" class="grid h-11 w-11 place-items-center rounded-xl text-slate-500 transition hover:bg-white/5 hover:text-slate-200"><iconify-icon icon="lucide:settings" width="22"></iconify-icon></button></div>
+  </aside>
+
+<main class="mx-auto w-full min-w-0 max-w-[1600px] flex-1 space-y-5 px-5 py-5 lg:flex lg:min-h-0 lg:flex-col lg:space-y-4 lg:overflow-hidden lg:px-6 lg:py-4">
+
+  <div id="importPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="importPanel"></div>
+  <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-6 shadow-2xl">
+    <div class="mb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300"><iconify-icon icon="lucide:file-text" width="17"></iconify-icon></span><h3 class="font-semibold">脚本输入</h3></div>
+      <div class="flex items-center gap-2">
+        <button id="btnCleanup" title="清掉当前项目已生成的画面与片段，或连分镜一起清，或删掉磁盘上没人引用的帧文件" class="flex items-center gap-1.5 rounded-lg border border-red-400/25 bg-red-400/[0.08] px-2.5 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-400/20"><iconify-icon icon="lucide:trash-2" width="14"></iconify-icon>一键清理</button>
+        <button id="btnImportClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="收起">−</button>
+      </div>
+    </div>
+    <textarea id="script" class="min-h-[320px] w-full resize-y rounded-xl border border-white/10 bg-black/20 p-3 text-sm leading-6 text-slate-200 outline-none placeholder:text-slate-600 focus:border-violet-400/60" placeholder="粘贴脚本，例如分镜表：&#10;时间 | 画面 | 台词/文案 | 音效/BGM&#10;0-5s | 特写手敲键盘 | 画外音：深夜赶稿 | 键盘声&#10;5-10s | 窗外霓虹夜色 | 画外音：总有人，在偷偷爱着你 | 环境音"></textarea>
+    <div class="mt-2 flex items-center justify-between text-xs text-slate-500"><span id="charCount">0 字</span><span id="docxName"></span></div>
+    <div class="mt-3 flex items-center gap-2">
+      <input id="scriptTopic" type="text" class="flex-1 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-violet-400/60" placeholder="🤖 一句话创意，剧本大脑自动生成分镜脚本（本地知识图谱 + DeepSeek）">
+      <button id="btnScriptAI" class="flex items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-400/10 px-4 py-2 text-sm font-semibold text-violet-200 transition hover:bg-violet-400/20"><iconify-icon icon="lucide:brain" width="16"></iconify-icon>AI 写剧本</button>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <input type="file" id="docx" accept=".md,.markdown,.txt,.xls,.xlsx,.doc,.docx" class="hidden"/>
+      <button id="btnDocx" title="上传文档，或直接把文档拖进本窗口" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-slate-300 transition hover:border-violet-400/40 hover:bg-violet-400/10"><iconify-icon icon="lucide:upload" width="16"></iconify-icon>上传文档</button>
+      <label class="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer"><input id="optAppend" type="checkbox" class="h-3.5 w-3.5 accent-violet-400">追加到现有分镜（不覆盖）</label>
+      <label class="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer" title="勾选后由 AI 把剧本拆成分镜，模型不可用时自动改为按格式拆分"><input id="optAI" type="checkbox" class="h-3.5 w-3.5 accent-violet-400" checked>AI 解析分镜</label>
+      <button id="btnOptimize" class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition hover:brightness-110"><iconify-icon icon="lucide:sparkles" width="16"></iconify-icon>解析分镜</button>
+      <div class="mt-3 rounded-xl border border-violet-400/20 bg-violet-400/[0.06] p-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-violet-200">Agent 流水线</p>
+          <span class="text-[10px] text-slate-500">每一步可单独跑，也可串联</span>
+        </div>
+        <div class="mt-2 flex items-center gap-2">
+          <input id="autoIdea" type="text" placeholder="一句话 / 脚本，比如：雨夜茶馆，她端起杯子又放下" class="flex-1 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-slate-300 outline-none focus:border-violet-400/60">
+          <button id="btnAuto" title="按下面勾选的顺序，从前到后跑一遍" class="shrink-0 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] px-4 py-2 text-xs font-bold text-white transition hover:brightness-110">串联执行</button>
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-[10px] text-slate-400">
+          <span class="shrink-0">变化帧细度</span>
+          <select id="frameGranularity" class="flex-1 rounded-md border border-white/10 bg-black/20 px-2 py-1 text-[11px] text-slate-300 outline-none" title="H3 单次只能生成 4-15 秒，镜头越短能拆的帧越少，超了会自动压到上限">
+            <option value="fine" selected>细 — 每个画面变化一帧</option>
+            <option value="normal">中 — 取几个关键状态</option>
+            <option value="coarse">粗 — 只取两三个状态</option>
+          </select>
+        </div>
+        <div id="agentList" class="mt-2 flex flex-col gap-1.5"></div>
+        <p class="mt-2 text-[10px] text-slate-600">勾选 = 加入串联。串联从「拆分镜」开始；单个「运行」用的是当前项目里已有的分镜。</p>
+      </div>
+      <button id="btnReset" class="hidden items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-slate-300 transition hover:text-white">清空</button>
+    </div>
+    <p class="mt-3 text-xs text-slate-600">支持分镜表 / 纯文字 / 一句话 / .md .xls .xlsx .doc .docx 文档。<b class="text-slate-400">分镜表（表格）按行列逐行解析，一行一个镜头</b>，时间/时长、台词/字幕、旁白、音效列都会被识别，表里的图片自动挂成该镜首帧；纯文字/故事勾选「AI 解析分镜」时按所选引擎拆镜（本地 Ollama 离线可用，DeepSeek 需先在「设置」里填 Key），引擎不可用时回退格式规则拆分，不中断。解析后可逐镜修改景别、运镜、时长等导演参数。Ctrl+Enter 快捷解析。</p>
+  </div>
+</div>
+
+<div id="paintPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="paintPanel"></div>
+  <div class="relative flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-3 flex shrink-0 items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400/15 text-cyan-300"><iconify-icon icon="lucide:brush" width="17"></iconify-icon></span>
+        <h3 class="font-semibold">画板</h3>
+        <span class="text-xs text-slate-500">上传参考图 → 涂出要改的地方 → 写一句想要什么</span>
+      </div>
+      <button id="btnPaintClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="收起">−</button>
+    </div>
+
+    <div class="grid min-h-0 flex-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div class="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1">
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3">
+          <p class="mb-2 text-xs text-slate-400">1 · 参考图</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnPaintPick" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-400/10">上传参考图</button>
+            <button id="btnPaintClear" class="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-400 transition hover:text-white">清空画布</button>
+          </div>
+          <input type="file" id="paintFile" accept="image/*" class="hidden"/>
+          <p class="mt-2 text-[11px] text-slate-600">不上传也行，直接写提示词就是从零画一张。</p>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3">
+          <p class="mb-2 text-xs text-slate-400">2 · 涂出要改的地方</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btnPaintBrush" class="rounded-lg bg-cyan-400/20 px-2.5 py-1 text-[11px] text-cyan-200">画笔</button>
+            <button id="btnPaintEraser" class="rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-slate-400">橡皮</button>
+            <button id="btnPaintUndo" class="rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-slate-400">撤销</button>
+            <button id="btnPaintWipe" class="rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-slate-400">擦掉涂抹</button>
+          </div>
+          <label class="mt-2 block text-[11px] text-slate-500">笔头粗细 <span id="paintBrushVal">56</span> 像素</label>
+          <input id="paintBrush" type="range" min="8" max="240" step="4" value="56" class="mt-1 w-full accent-cyan-400"/>
+          <p id="paintModeHint" class="mt-2 text-[11px] text-slate-500">从零画：只按提示词生成一张新图</p>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3">
+          <p class="mb-2 text-xs text-slate-400">3 · 想要什么</p>
+          <textarea id="paintPrompt" rows="4" class="w-full resize-y rounded-lg border border-white/10 bg-black/30 p-2 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:border-cyan-400/50" placeholder="例如：一把长枪，枪头明显更大更厚重，枪杆保持细长不变"></textarea>
+          <label class="mt-2 block text-[11px] text-slate-500">不要出现什么（可选）</label>
+          <input id="paintNegative" type="text" class="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-2 py-1.5 text-[11px] text-slate-300 outline-none placeholder:text-slate-600" placeholder="blurry, low quality"/>
+
+          <details class="mt-2">
+            <summary class="cursor-pointer text-[11px] text-slate-500 hover:text-slate-300">细节参数</summary>
+            <div class="mt-2 space-y-1">
+              <label class="block text-[11px] text-slate-500">步数 <span id="paintStepsVal">28</span>（越高越细越慢）</label>
+              <input id="paintSteps" type="range" min="8" max="60" value="28" class="w-full accent-cyan-400"/>
+              <label class="block text-[11px] text-slate-500">听话程度 <span id="paintCfgVal">6.5</span></label>
+              <input id="paintCfg" type="range" min="1" max="14" step="0.5" value="6.5" class="w-full accent-cyan-400"/>
+              <label class="block text-[11px] text-slate-500">改动幅度 <span id="paintDenoiseVal">0.75</span>（低于 0.4 几乎不改）</label>
+              <input id="paintDenoise" type="range" min="0.1" max="1" step="0.05" value="0.75" class="w-full accent-cyan-400"/>
+              <label class="block text-[11px] text-slate-500">随机种子（-1 = 每次不一样）</label>
+              <input id="paintSeed" type="number" value="-1" class="w-full rounded-lg border border-white/10 bg-black/30 px-2 py-1.5 text-[11px] text-slate-300 outline-none"/>
+            </div>
+          </details>
+
+          <button id="btnPaintRun" class="mt-3 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 px-4 py-2.5 text-sm font-semibold text-[#06121c] transition hover:brightness-110">生成</button>
+          <p id="paintStatus" class="mt-2 hidden text-[11px] text-slate-400"></p>
+        </div>
+      </div>
+
+      <div class="flex min-h-0 flex-col gap-3">
+        <div class="flex min-h-0 flex-1 flex-col rounded-xl border border-white/10 bg-black/20 p-3">
+          <div class="mb-2 flex shrink-0 items-center justify-between">
+            <span class="text-xs text-slate-400">画布</span>
+            <span id="paintMeta" class="text-[11px] text-slate-600">还没上传参考图</span>
+          </div>
+          <div class="grid min-h-0 flex-1 place-items-center overflow-hidden">
+            <canvas id="paintBase" class="col-start-1 row-start-1 max-h-full max-w-full rounded-lg" width="1024" height="1024"></canvas>
+            <canvas id="paintInk" class="col-start-1 row-start-1 max-h-full max-w-full cursor-crosshair touch-none rounded-lg" width="1024" height="1024"></canvas>
+            <p id="paintEmpty" class="col-start-1 row-start-1 text-center text-xs leading-6 text-slate-600">画布是空的<br/>左边上传一张参考图，或者直接写提示词从零画</p>
+          </div>
+        </div>
+
+        <div class="shrink-0 rounded-xl border border-white/10 bg-black/20 p-3">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-xs text-slate-400">出图</span>
+            <div class="flex gap-2">
+              <button id="btnPaintUse" class="hidden rounded-lg border border-white/10 px-2 py-1 text-[11px] text-slate-300 transition hover:text-white">拿来接着改</button>
+              <a id="btnPaintSave" class="hidden rounded-lg border border-white/10 px-2 py-1 text-[11px] text-slate-300 transition hover:text-white" download="paint.png">下载</a>
+            </div>
+          </div>
+          <div class="grid h-[32vh] place-items-center overflow-hidden rounded-lg bg-black/25">
+            <img id="paintResult" class="hidden max-h-[30vh] max-w-full rounded-lg" alt="生成结果"/>
+            <p id="paintResultEmpty" class="text-[11px] text-slate-600">还没有出图</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="flex shrink-0 flex-wrap items-end justify-between gap-3">
+    <div><p class="mb-1 text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">PROJECT / SCRIPT TO VIDEO</p><h2 class="text-2xl font-bold tracking-tight lg:text-3xl">AI 视频导演台<span class="ml-3 text-sm font-normal text-slate-500">导演控制台</span></h2></div>
+    <div class="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#16161f] px-3 py-2 text-xs text-slate-400"><iconify-icon icon="lucide:clock-3" width="15"></iconify-icon><span id="lastSaved">尚未解析脚本</span></div>
+  </div>
+
+  <!-- 故事板是主区，监视器退成左侧窄栏：分镜画布需要的是面积。 -->
+  <section class="grid items-stretch gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+    <aside class="flex flex-col rounded-2xl border border-white/10 bg-[#111520] shadow-2xl shadow-black/20 lg:min-h-0 lg:overflow-hidden">
+      <div class="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-4">
+        <div><p class="text-xs text-violet-300">AI 导演</p><h3 class="mt-1 font-semibold">监视器</h3></div>
+        <span class="flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] text-emerald-300"><span id="monitorModeDot" class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>实时预览</span>
+      </div>
+      <div class="flex min-h-0 flex-1 flex-col overflow-y-auto p-5">
+        <div class="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black lg:grow">
+          <video id="monitorVideo" class="hidden h-full w-full object-contain" controls autoplay muted loop playsinline></video>
+          <div id="monitorEmpty" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-600">
+            <iconify-icon icon="lucide:clapperboard" width="42"></iconify-icon>
+            <p id="monitorEmptyText" class="px-6 text-center text-sm">解析脚本后，点选分镜在此预览</p>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2">
+          <button id="btnPrev" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-sm text-slate-300 transition hover:bg-white/[0.06]"><iconify-icon icon="lucide:chevron-left" width="17"></iconify-icon>上一镜</button>
+          <button id="btnNext" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-sm text-slate-300 transition hover:bg-white/[0.06]">下一镜<iconify-icon icon="lucide:chevron-right" width="17"></iconify-icon></button>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <div><p class="text-xs text-slate-500">当前镜头</p><p id="monitorShot" class="mt-1 text-sm font-semibold">—</p></div>
+          <div><p class="text-xs text-slate-500">镜头规格</p><p id="monitorSpec" class="mt-1 text-sm font-semibold">—</p></div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">输出分辨率 <span id="monitorRes" class="text-slate-300">—</span></p>
+        <div class="mt-5">
+          <div class="mb-2 flex items-center justify-between text-xs"><span class="font-medium text-slate-300">整体生成进度</span><span id="progressText" class="font-bold text-violet-300">0 / 0</span></div>
+          <div class="h-2 overflow-hidden rounded-full bg-white/[0.07]"><div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#6d5cff] to-[#a855f7] transition-all duration-300"></div></div>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <button id="btnGenAll" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] py-3 text-sm font-bold text-white shadow-xl shadow-violet-950/30 transition hover:brightness-110"><iconify-icon icon="lucide:play-circle" width="18"></iconify-icon>生成剩余全部</button>
+          <button id="btnPause" class="hidden items-center justify-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm font-semibold text-amber-200 transition hover:bg-amber-400/20"><iconify-icon icon="lucide:pause" width="16"></iconify-icon>暂停</button>
+          <button id="btnCancel" class="hidden items-center justify-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-200 transition hover:bg-red-400/20"><iconify-icon icon="lucide:x-circle" width="16"></iconify-icon>取消当前</button>
+          <button id="btnStop" class="hidden items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.06]">■</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="flex flex-col rounded-2xl border border-white/10 bg-[#111520] shadow-2xl shadow-black/20 lg:min-h-0 lg:overflow-hidden">
+      <div class="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-4">
+        <div><p class="text-xs text-fuchsia-300">Storyboard</p><div class="mt-1 flex items-center gap-2"><h3 class="font-semibold">分镜台</h3><span id="shotCount" class="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-slate-500"></span></div></div>
+        <div class="flex items-center gap-2">
+          <div class="flex rounded-lg border border-white/10 bg-black/20 p-0.5">
+            <button id="viewBoard" class="rounded-md bg-white/[0.10] px-3 py-1.5 text-xs font-semibold text-slate-100 transition">故事板画布</button>
+            <button id="viewList" class="rounded-md px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200">分镜卡片</button>
+          </div>
+          <button id="btnAddScene" class="flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-semibold text-[#08101c] transition hover:brightness-110"><iconify-icon icon="lucide:plus" width="14"></iconify-icon>新增镜头</button>
+        </div>
+      </div>
+      <div id="listView" class="hidden min-h-0 flex-1 flex-col">
+      <div class="flex shrink-0 flex-wrap items-center gap-3 border-b border-white/[0.08] px-5 py-2.5">
+        <button id="btnGenKfAll" title="给所有镜头补齐关键帧：缺哪帧出哪帧，出的图自动取第一张" class="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-violet-400/40 hover:text-violet-200"><iconify-icon icon="lucide:clapperboard" width="13"></iconify-icon>一键生成关键帧</button>
+        <button id="btnSplitAll" title="给所有还没拆过变化帧的镜头依次拆一遍" class="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"><iconify-icon icon="lucide:scissors" width="13"></iconify-icon>一键拆变化帧</button>
+        <label class="flex items-center gap-1.5 text-xs text-slate-500">模型<select id="videoModelSel" class="rounded-md border border-white/10 bg-[#111119] px-1.5 py-1 text-[11px] font-semibold text-fuchsia-200 outline-none focus:border-fuchsia-400/60"><option value="MiniMax H3">MiniMax H3</option><option value="Wan2.2 5B">Wan2.2 5B</option><option value="Wan2.2 14B">Wan2.2 14B</option><option value="Wan2.2 S2V">Wan2.2 S2V</option></select></label>
+        <span class="flex items-center gap-1.5 text-xs text-slate-500"><iconify-icon icon="lucide:settings-2" width="13"></iconify-icon>音频/字幕/过渡/负面词在「全局设置」中配置，角色与场景改用左侧「资产」</span>
+      </div>
+      <div id="scenePager" class="hidden shrink-0 items-center justify-between px-5 py-2.5 text-xs text-slate-400">
+        <button id="btnPagePrev" class="flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 transition hover:bg-white/[0.06] disabled:opacity-30">← 上一镜</button>
+        <span id="pageInfo" class="font-semibold text-slate-300">第 1 / 1 面</span>
+        <button id="btnPageNext" class="flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 transition hover:bg-white/[0.06] disabled:opacity-30">下一镜 →</button>
+      </div>
+      <div class="min-h-0 flex-1 overflow-y-auto p-4">
+        <!-- min-h-full 而不是 h-full：h-full 会把网格高度钉死在面板高，卡片一长高内容就被压扁 -->
+          <div id="scenes" class="grid min-h-full gap-3"></div>
+        <div id="scenesEmpty" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/10 py-16 text-slate-600">
+          <iconify-icon icon="lucide:clapperboard" width="42"></iconify-icon>
+          <p class="text-sm">点击顶部「导入脚本」粘贴脚本并解析，分镜将显示在这里</p>
+        </div>
+      </div>
+      <div class="shrink-0 border-t border-white/[0.08] px-5 py-3">
+        <div id="timeline" class="hidden rounded-lg border border-white/[0.08] bg-[#1b1b25] px-3 py-2">
+          <div class="flex items-center justify-between text-[10px] text-slate-500"><span>时间线 · <span id="timelineTotal">0 秒</span></span><span id="timelinePos" class="font-mono">00:00</span></div>
+          <div class="relative mt-1.5">
+            <div id="trackVideo" class="flex h-5 w-full overflow-hidden rounded"></div>
+            <div id="trackSub" class="mt-1 flex h-3 w-full overflow-hidden rounded"></div>
+            <div id="timelineRuler" class="relative h-3.5 text-[9px] text-slate-500"></div>
+            <div id="timelinePlayhead" class="pointer-events-none absolute bottom-0 top-0 z-10 w-px bg-white/90 shadow-[0_0_5px_rgba(255,255,255,.8)]" style="left:0%"><i class="absolute -left-[3px] -top-0.5 h-1.5 w-1.5 rotate-45 bg-white"></i></div>
+          </div>
+          <div class="mt-1 flex items-center justify-between text-[10px] text-slate-500"><span id="timelineShot">—</span><span>画面 / 字幕 · 点击跳转镜头</span></div>
+        </div>
+      </div>
+      </div>
+
+      <div id="boardView" class="relative min-h-0 flex-1 overflow-hidden bg-[#1a1a1a]">
+        <div id="boardSurface" class="absolute inset-0 cursor-grab overflow-hidden active:cursor-grabbing">
+          <div id="boardWorld" class="absolute left-0 top-0 origin-top-left">
+            <svg id="boardEdges" class="pointer-events-none absolute left-0 top-0 overflow-visible" width="1" height="1"></svg>
+            <div id="boardNodes" class="absolute left-0 top-0"></div>
+          </div>
+        </div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
+          <details class="pointer-events-auto rounded-lg border border-white/10 bg-black/55 text-[11px] text-slate-400 backdrop-blur">
+            <summary class="cursor-pointer list-none px-3 py-1.5 text-slate-300 transition hover:text-white">画布操作说明</summary>
+            <div class="max-w-[430px] space-y-1 px-3 pb-2 leading-5">
+              <p>拖动空白处平移 · 滚轮缩放 · 拖动卡片移动 · 双击空白处回到当前镜头 ·
+                 列头那一行：<b>列与列之间的「+」</b>插到那个位置，最右边的虚线「<b>+ 新增镜头</b>」加到最后（加完视角自动跟过去）</p>
+              <p>镜头卡上的 <b>↑ ↓ 🗑</b> 在画布上也能用：调顺序、删掉这一镜</p>
+              <p><b>手动连线</b>：从资产卡右边的圆点拖到镜头卡左边的圆点，这一镜就引用上它（引用顺序 = 提示词里的 Subject N）；
+                 嫌圆点小就先点一下资产圆点「拿起」，再点镜头卡。点一下连线本身 = 取消这条引用。</p>
+              <p>故事主轴左→右：一列一个镜头，列内变化帧自上而下推进</p>
+              <p>最左一栏是资产，有几条画几张卡：「+ 资产」加一条（两个角色就加两条），填好<b>名称</b>后按名字自动连到用到它的镜头，连线即参考图顺序</p>
+              <p><b>素材库分两层</b>：画布最左一栏是<b>当前故事素材</b>（角上标「待入库」）。「拆资产」之后素材库 agent 先拿实体名去全局素材里找，命中的直接复用（标「复用」）；没命中的自己出图，满意了点「一键入库」进全局素材库 —— 入库会建索引、打标签、建图谱，以后别的故事写到同一个名字直接复用</p>
+              <p>点描述可改名称/描述，「六视图」用底图出前後左右上下六面，锁住设备与场景；镜头卡里手动删过引用的那一镜，点「自动连线」交回自动</p>
+              <p>相邻两帧 = 一段 H3 首尾帧视频 · 右下角小地图点哪跳哪</p>
+              <p>出片后两个按钮：<b>「换物体」</b>改关键帧再重出（快）；<b>「视频修补」</b>用 SAM3 圈出目标、VACE 只重画那一块，其余像素原样保留（慢但精细）</p>
+            </div>
+          </details>
+          <div class="pointer-events-auto flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/55 px-2 py-1.5 backdrop-blur">
+            <span id="boardFilmInfo" class="hidden max-w-[220px] truncate text-[11px] text-slate-300"></span>
+            <select id="addAssetKind" title="要加的资产类型" class="rounded-md border border-white/12 bg-[#141420] px-1.5 py-1 text-[11px] text-slate-300 outline-none">
+              <option value="character">角色</option>
+              <option value="scene">场景</option>
+              <option value="equipment">设备</option>
+            </select>
+            <button id="btnAddAsset" title="加一条资产，填好名称后会自动连到用到它的镜头" class="rounded-md border border-white/25 bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20">+ 资产</button>
+            <button id="btnRelinkAssets" title="所有镜头按资产名字重新连线（手动改过引用的镜头也一并交回自动）" class="rounded-md border border-white/12 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/30 hover:text-white">自动连线</button>
+            <button id="btnAssetImgAll" title="给画布上还没出图的资产各出一张设定图（人物/物品/场景各用对应模板），批量跑完自动取第一张——资产有图、连线也连好了，才允许生成画面和视频" class="rounded-md border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[11px] text-slate-200 transition hover:bg-white/[0.12]">全部出图</button>
+            <button id="btnIngestAll" title="把当前故事素材入全局素材库：图与六视图复制进 assets/，建索引、打标签、建图谱；入过库的实体，别的故事写到同一个名字直接复用" class="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 text-[11px] text-cyan-200 transition hover:bg-cyan-400/20">一键入库</button>
+            <button id="boardSplitAll" class="rounded-md border border-white/12 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/30 hover:text-white">全部拆变化帧</button>
+            <button id="btnGenKfAllBoard" class="rounded-md border border-white/12 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-violet-400/40 hover:text-violet-200">一键生成关键帧</button>
+            <button id="boardFilm" class="rounded-md border border-white/25 bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20">整板出片</button>
+            <button id="boardZoomOut" class="h-6 w-6 rounded-md border border-white/12 text-slate-300 transition hover:bg-white/[0.08]">−</button>
+            <span id="boardZoomLabel" class="w-10 text-center text-[11px] text-slate-400">100%</span>
+            <button id="boardZoomIn" class="h-6 w-6 rounded-md border border-white/12 text-slate-300 transition hover:bg-white/[0.08]">+</button>
+            <button id="board100" class="rounded-md border border-white/12 px-2 py-1 text-[11px] text-slate-300 transition hover:bg-white/[0.08]">100%</button>
+            <button id="boardClean" title="清空画布：删掉画布上的所有东西（镜头、变化帧、资产、位置记录）。磁盘上的图片视频不动，之后可用「一键清理」回收" class="rounded-md border border-red-400/25 bg-red-400/[0.08] px-2 py-1 text-[11px] text-red-200 transition hover:bg-red-400/20">清理画布</button>
+          <button id="boardTidy" title="把拖乱的卡片按网格重新排好（手工拖过的位置会清掉），镜头框就不会互相压了" class="rounded-md border border-white/12 px-2 py-1 text-[11px] text-slate-300 transition hover:bg-white/[0.08]">整理布局</button>
+            <button id="boardFit" class="rounded-md border border-white/12 px-2 py-1 text-[11px] text-slate-300 transition hover:bg-white/[0.08]">适应全部</button>
+            <button id="boardLocate" class="rounded-md border border-white/12 bg-white/[0.06] px-2 py-1 text-[11px] text-slate-200 transition hover:bg-white/[0.12]">定位当前镜头</button>
+          </div>
+        </div>
+        <div id="boardMini" title="小地图：点哪里跳哪里" class="absolute bottom-3 right-3 h-[118px] w-[180px] cursor-pointer rounded-lg border border-white/15 bg-black/60 backdrop-blur"></div>
+      </div>
+    </section>
+  </section>
+
+  <div id="assetPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="assetPanel"></div>
+  <div class="relative w-full max-w-6xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-300"><iconify-icon icon="lucide:folder-open" width="17"></iconify-icon></span><h3 class="font-semibold">全局素材库</h3><span id="assetCount" class="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-slate-500"></span></div>
+      <div class="flex items-center gap-2">
+        <input id="assetSearch" type="text" class="w-40 rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-violet-400/60" placeholder="搜索素材/标签">
+        <button id="btnAssetSearch" class="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.06]"><iconify-icon icon="lucide:search" width="14"></iconify-icon>搜索</button>
+        <button id="btnAssetUpload" class="flex items-center gap-1.5 rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/20"><iconify-icon icon="lucide:upload" width="14"></iconify-icon>上传素材</button>
+        <button id="btnAssetRefresh" class="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.06]"><iconify-icon icon="lucide:refresh-cw" width="14"></iconify-icon>刷新</button>
+        <input id="assetFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
+      </div>
+    </div>
+    <div id="assetPickerBanner" class="mb-4 hidden items-center justify-between gap-3 rounded-xl border border-cyan-400/25 bg-cyan-400/[0.07] px-3 py-2.5">
+      <div class="flex min-w-0 items-center gap-2"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/15 text-cyan-300"><iconify-icon icon="lucide:mouse-pointer-click" width="14"></iconify-icon></span><div class="min-w-0"><p class="text-xs font-semibold text-cyan-100">选择一张图片作为资产底图</p><p class="truncate text-[10px] text-cyan-200/60">当前资产：<span id="assetPickerName"></span> · 点击下方任意图片即可选用</p></div></div>
+      <button id="btnAssetPickerCancel" class="shrink-0 rounded-lg border border-white/10 px-3 py-1.5 text-[11px] text-slate-300 transition hover:bg-white/[0.06]">取消选择</button>
+    </div>
+    <p id="assetLibraryHelp" class="mb-3 -mt-3 text-[11px] text-slate-500">这里的素材跨项目复用。当前故事的素材在画布最左一栏（角上标着「待入库」），点「一键入库」或卡片上的「入库」才进这里 —— 入库会建索引、打标签、建图谱。</p>
+    <div id="assets" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    <div id="assetsEmpty" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/10 py-12 text-slate-600">
+      <iconify-icon icon="lucide:folder-open" width="36"></iconify-icon>
+      <p class="text-sm">暂无图片素材，点「上传素材」添加（生成产物不会进入素材库）</p>
+    </div>
+  </div>
+</div>
+
+  <div id="studio3dPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 lg:p-5">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-studio-close></div>
+  <section class="relative flex h-[94vh] w-full max-w-[1540px] flex-col overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#111520] shadow-2xl shadow-black/60">
+    <header class="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#0d1019] px-5 py-3.5">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300"><iconify-icon icon="lucide:box" width="19"></iconify-icon></span>
+        <div class="min-w-0"><div class="flex items-center gap-2"><h3 class="font-semibold">三维资产生产台</h3><span class="rounded border border-cyan-400/20 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-cyan-300">DIRECTOR / 3D</span></div><p id="studio3dProjectName" class="truncate text-[11px] text-slate-500">读取当前导演台项目…</p></div>
+      </div>
+      <div class="flex items-center gap-2"><div id="studio3dCapabilities" class="hidden items-center gap-1.5 xl:flex"></div><button id="studio3dQuickUpload" class="flex items-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"><iconify-icon icon="lucide:image-plus" width="14"></iconify-icon><span class="hidden sm:inline">上传参考图</span></button><button id="studio3dRefresh" class="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-slate-400 transition hover:border-cyan-400/30 hover:text-cyan-200" title="刷新资产与任务"><iconify-icon icon="lucide:refresh-cw" width="15"></iconify-icon></button><button id="studio3dClose" class="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button></div>
+    </header>
+
+    <div class="grid min-h-0 flex-1 lg:grid-cols-[270px_minmax(0,1fr)_330px]">
+      <aside class="flex min-h-0 flex-col border-b border-white/10 bg-[#0d1019]/55 lg:border-b-0 lg:border-r">
+        <div class="flex items-center justify-between border-b border-white/[0.08] px-4 py-3"><div><p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300/80">Asset tree</p><p class="mt-0.5 text-xs text-slate-400">项目资产与拆分零件</p></div><div class="flex items-center gap-1.5"><span id="studio3dAssetCount" class="rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] text-slate-500">0</span><button id="studio3dNewAsset" title="新建资产并上传参考图" class="grid h-7 w-7 place-items-center rounded-md border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 transition hover:bg-cyan-400/20"><iconify-icon icon="lucide:plus" width="13"></iconify-icon></button></div></div>
+        <div id="studio3dAssets" class="min-h-0 flex-1 space-y-1 overflow-y-auto p-2"></div>
+        <div id="studio3dAssetsEmpty" class="hidden p-5 text-center text-xs leading-5 text-slate-600">先在故事板创建资产，或从脚本自动拆解资产。</div>
+      </aside>
+
+      <main class="flex min-h-0 min-w-0 flex-col bg-[#111520]">
+        <div class="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-2.5">
+          <div class="flex items-center rounded-lg border border-white/10 bg-black/20 p-0.5">
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="references">参考图</button>
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="geometry">工程六视图</button>
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="files">三维文件</button>
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="concepts">AI 效果图</button>
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="graph">资产图谱</button>
+            <button class="studio3d-tab rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-400 transition" data-studio-preview="parts">零件确认</button>
+          </div>
+          <div class="text-right"><p id="studio3dPreviewTitle" class="max-w-[320px] truncate text-xs font-semibold text-slate-300">未选择资产</p><p id="studio3dPreviewMeta" class="text-[10px] text-slate-600">—</p></div>
+        </div>
+        <div id="studio3dPreview" class="min-h-0 flex-1 overflow-y-auto p-4 lg:p-5"></div>
+        <div class="shrink-0 border-t border-white/[0.08] bg-[#0d1019]/45">
+          <div class="flex items-center justify-between px-4 py-2"><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Job queue</p><span id="studio3dJobSummary" class="text-[10px] text-slate-600">暂无任务</span></div>
+          <div id="studio3dJobs" class="max-h-36 space-y-1 overflow-y-auto px-3 pb-3"></div>
+        </div>
+      </main>
+
+      <aside class="min-h-0 overflow-y-auto border-t border-white/10 bg-[#0d1019]/55 p-4 lg:border-l lg:border-t-0">
+        <div id="studio3dInspectorEmpty" class="rounded-xl border border-cyan-400/15 bg-cyan-400/[0.025] p-3">
+          <div class="mb-3 flex items-center gap-2"><span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300"><iconify-icon icon="lucide:image-plus" width="16"></iconify-icon></span><div><p class="text-xs font-semibold text-slate-300">新建资产并上传参考图</p><p class="text-[10px] text-slate-600">当前没有可选资产时也能直接上传</p></div></div>
+          <label class="block text-[10px] text-slate-500">资产名称<input id="studio3dCreateName" class="mt-1 w-full rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-cyan-400/50" placeholder="例：六轴机械臂"></label>
+          <label class="mt-2 block text-[10px] text-slate-500">资产类型<select id="studio3dCreateKind" class="mt-1 w-full rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-xs text-slate-300 outline-none"><option value="equipment">设备 / 产品</option><option value="scene">场景 / 环境</option><option value="character">角色</option></select></label>
+          <label class="mt-2 block text-[10px] text-slate-500">描述（可选）<textarea id="studio3dCreateDescription" class="mt-1 h-20 w-full resize-none rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:border-cyan-400/50" placeholder="结构、形态、材质、尺度与需要保留的细节"></textarea></label>
+          <button id="studio3dCreateButton" class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-3 py-2.5 text-xs font-bold text-[#08101c] transition hover:brightness-110"><iconify-icon icon="lucide:upload" width="14"></iconify-icon>创建资产并选择图片</button>
+        </div>
+        <div id="studio3dInspector" class="hidden space-y-4">
+          <section class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><p id="studio3dAssetName" class="truncate text-sm font-semibold text-slate-200"></p><p id="studio3dAssetKind" class="mt-0.5 text-[10px] uppercase tracking-wider text-cyan-300/80"></p></div><span id="studio3dAssetStatus" class="shrink-0 rounded-md border px-2 py-0.5 text-[10px]"></span></div><p id="studio3dAssetDescription" class="mt-3 text-[11px] leading-5 text-slate-500"></p></section>
+
+          <section class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3"><div class="mb-2 flex items-center gap-2"><iconify-icon icon="lucide:image-plus" width="15" class="text-cyan-300"></iconify-icon><p class="text-xs font-semibold text-slate-300">上传参考图</p></div><p class="mb-2 text-[10px] leading-4 text-slate-600">可手动补充外观、形态、材质、细节、尺度或正交图。</p><select id="studio3dRefRole" class="w-full rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-xs text-slate-300 outline-none"><option value="appearance">外观</option><option value="shape">形态</option><option value="material">材质</option><option value="detail">细节</option><option value="scale">尺度</option><option value="orthographic">正交视图</option><option value="sketch">草图</option></select><input id="studio3dRefInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden"><button id="studio3dRefButton" class="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"><iconify-icon icon="lucide:upload" width="14"></iconify-icon>选择参考图</button></section>
+
+          <section class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3"><div class="mb-2 flex items-center gap-2"><iconify-icon icon="lucide:boxes" width="15" class="text-amber-300"></iconify-icon><p class="text-xs font-semibold text-slate-300">导入白模并拆件</p></div><p class="mb-2 text-[10px] leading-4 text-slate-600">支持 BLEND / GLB / FBX / OBJ / STL；STEP/STP 与 .MAX 依赖右上角显示的本机适配器。</p><input id="studio3dImportInput" type="file" accept=".blend,.glb,.fbx,.obj,.stl,.step,.stp,.max,.3ds" class="hidden"><button id="studio3dImportButton" class="flex w-full items-center justify-center gap-2 rounded-lg border border-amber-400/25 bg-amber-400/10 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/20"><iconify-icon icon="lucide:file-up" width="14"></iconify-icon>选择三维白模</button></section>
+
+          <section class="rounded-xl border border-cyan-400/15 bg-cyan-400/[0.035] p-3"><div class="mb-2 flex items-center gap-2"><iconify-icon icon="lucide:wand-sparkles" width="15" class="text-cyan-300"></iconify-icon><p class="text-xs font-semibold text-slate-300">Blender 自动生产</p></div><p class="mb-3 text-[10px] leading-4 text-slate-500">根据资产描述和参考图生成可编辑白模，再从同一几何体渲染前、后、左、右、顶、底六个正交视图。</p><button id="studio3dModelButton" class="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-3 py-2.5 text-xs font-bold text-[#08101c] shadow-lg shadow-cyan-500/15 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"><iconify-icon icon="lucide:play" width="14"></iconify-icon>建模并生成工程六视图</button></section>
+
+          <section class="rounded-xl border border-violet-400/20 bg-violet-400/[0.035] p-3">
+            <div class="mb-2 flex items-center gap-2"><iconify-icon icon="lucide:sparkles" width="15" class="text-violet-300"></iconify-icon><p class="text-xs font-semibold text-slate-300">AI 效果图</p></div>
+            <p class="mb-2 text-[10px] leading-4 text-slate-500">两条路都出效果图：拿已上传的参考图直接重绘；或让 Blender 先把三维模型渲染成结构基准图，再补材质与光影。指令留空则用默认指令。</p>
+            <textarea id="studio3dConceptPrompt" class="mb-2 h-14 w-full resize-none rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-[11px] leading-4 text-slate-200 outline-none placeholder:text-slate-600 focus:border-violet-400/50" placeholder="重绘指令（可选）：例 换成磨砂黑金属外壳，青色指示灯，冷调影棚光"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="studio3dConceptButton" class="flex items-center justify-center gap-1.5 rounded-lg border border-violet-400/25 bg-violet-400/10 px-2 py-2 text-[11px] font-semibold text-violet-200 transition hover:bg-violet-400/20 disabled:cursor-not-allowed disabled:opacity-40"><iconify-icon icon="lucide:image" width="13"></iconify-icon>参考图生图</button>
+              <button id="studio3dRenderImageButton" class="flex items-center justify-center gap-1.5 rounded-lg border border-violet-400/25 bg-violet-400/10 px-2 py-2 text-[11px] font-semibold text-violet-200 transition hover:bg-violet-400/20 disabled:cursor-not-allowed disabled:opacity-40"><iconify-icon icon="lucide:boxes" width="13"></iconify-icon>模型生图</button>
+            </div>
+            <button id="studio3dSectionButton" class="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-violet-400/25 bg-violet-400/10 px-3 py-2 text-[11px] font-semibold text-violet-200 transition hover:bg-violet-400/20 disabled:cursor-not-allowed disabled:opacity-40"><iconify-icon icon="lucide:scissors" width="13"></iconify-icon>剖面生图（切开后交给工作流）</button>
+          </section>
+
+          <section class="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.035] p-3">
+            <div class="mb-2 flex items-center gap-2"><iconify-icon icon="lucide:library" width="15" class="text-emerald-300"></iconify-icon><p class="text-xs font-semibold text-slate-300">从素材库复用</p></div>
+            <p class="mb-2 text-[10px] leading-4 text-slate-500">同名资产上次出过的底图与六视图，直接取一份进本项目，不用重新生成。作业完成后会自动入库并打标签。</p>
+            <div class="flex gap-2">
+              <input id="studio3dLibraryQuery" class="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#111119] px-2.5 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-emerald-400/50" placeholder="按名字或标签搜，留空看全部">
+              <button id="studio3dLibrarySearch" class="shrink-0 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-400/20">搜索</button>
+            </div>
+            <div id="studio3dLibraryResults" class="mt-2 max-h-64 space-y-1.5 overflow-y-auto"></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+  <!-- 挂白模参考：列出三维台给本项目出的白模产物，点一张就复制进 input/frames 并挂到该镜头。
+       配色沿用三维区那套 cyan —— 它和「3D生产」是同一件事的两个入口。 -->
+  <div id="whiteboxPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 lg:p-5">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-close="whiteboxPanel"></div>
+  <section class="relative flex max-h-[88vh] w-full max-w-[900px] flex-col overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#111520] shadow-2xl shadow-black/60">
+    <header class="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#0d1019] px-5 py-3.5">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300"><iconify-icon icon="lucide:box" width="19"></iconify-icon></span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2"><h3 class="font-semibold">挂白模参考</h3><span id="whiteboxShotNo" class="rounded border border-cyan-400/20 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-cyan-300">—</span></div>
+          <p class="truncate text-[11px] text-slate-500">选一张白模产物挂上去，出片时它会当参考图锁住构图与空间关系</p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="whiteboxRefresh" title="重新读一遍三维台的产物" class="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.06]"><iconify-icon icon="lucide:refresh-cw" width="14"></iconify-icon>刷新</button>
+        <button data-close="whiteboxPanel" title="关闭" class="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white">✕</button>
+      </div>
+    </header>
+    <div id="whiteboxList" class="min-h-0 flex-1 overflow-y-auto p-4 lg:p-5"></div>
+    <footer class="shrink-0 border-t border-white/[0.08] bg-[#0d1019]/45 px-5 py-2.5 text-[10px] leading-4 text-slate-500">这里只列工程产物：渲染基准图 / 工程六视图 / 深度图 / 剖面。概念图不在这里，它是模型照着白模画的外观稿，本身已经带一次自由发挥，不能当空间基准。</footer>
+  </section>
+</div>
+
+  <div id="savedPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="savedPanel"></div>
+  <div class="relative w-full max-w-6xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300"><iconify-icon icon="lucide:download" width="17"></iconify-icon></span><h3 class="font-semibold">保存区</h3><span id="savedCount" class="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-slate-500"></span></div>
+      <button id="btnSavedRefresh" class="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.06]"><iconify-icon icon="lucide:refresh-cw" width="14"></iconify-icon>刷新</button>
+    </div>
+    <div id="saved" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    <div id="savedEmpty" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/10 py-12 text-slate-600">
+      <iconify-icon icon="lucide:download" width="36"></iconify-icon>
+      <p class="text-sm">暂无保存的成片/镜头视频，生成后会自动出现在这里</p>
+    </div>
+  </div>
+</div>
+
+  <div id="finalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-close="finalModal"></div>
+  <div class="relative w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300"><iconify-icon icon="lucide:film" width="17"></iconify-icon></span><div><h3 class="font-semibold">成片已生成</h3><p id="finalModalMeta" class="text-xs text-slate-500"></p></div></div>
+      <div class="flex items-center gap-2">
+        <a id="finalModalDownload" class="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.06]" href="#" download><iconify-icon icon="lucide:download" width="14"></iconify-icon>下载成片</a>
+        <button id="btnFinalClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button>
+      </div>
+    </div>
+    <video id="finalModalVideo" class="aspect-video w-full rounded-xl border border-white/10 bg-black" controls autoplay playsinline></video>
+  </div>
+</div>
+
+  <div id="dingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" data-close="dingModal"></div>
+  <div class="relative flex w-full max-w-5xl flex-col rounded-2xl border border-white/[0.09] bg-[#16161f] p-4 shadow-2xl">
+    <div class="mb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300"><iconify-icon icon="lucide:images" width="17"></iconify-icon></span><div><h3 class="font-semibold">大图查看</h3><p id="dingModalMeta" class="text-xs text-slate-500"></p></div></div>
+      <button id="btnDingClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭（Esc）">✕</button>
+    </div>
+    <img id="dingModalImg" class="max-h-[68vh] w-full rounded-xl border border-white/10 bg-black object-contain" alt="定帧大图">
+    <div class="mt-3 flex items-center justify-center gap-2">
+      <button id="btnDingPrev" class="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-30" title="上一张（←）"><iconify-icon icon="lucide:chevron-left" width="14"></iconify-icon>上一张</button>
+      <button id="btnDingUse" class="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition hover:brightness-110"><iconify-icon icon="lucide:check" width="15"></iconify-icon><span id="btnDingUseText">选用为首帧</span></button>
+      <button id="btnDingNext" class="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-30" title="下一张（→）">下一张<iconify-icon icon="lucide:chevron-right" width="14"></iconify-icon></button>
+    </div>
+  </div>
+</div>
+
+  <div id="settingsPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="settingsPanel"></div>
+  <div class="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300"><iconify-icon icon="lucide:settings" width="17"></iconify-icon></span><h3 class="font-semibold">设置（AI 配置 &amp; 提示词）</h3></div>
+      <button id="btnSettingsClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3.5">
+        <h4 class="mb-2 text-sm font-semibold text-violet-300">🧠 剧本大脑 / 拆镜（DeepSeek）</h4>
+        <label class="mb-2 block text-[11px] text-slate-500">API Key<input id="set_deepseek_key" type="password" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60" placeholder="sk-..."></label>
+        <label class="mb-2 block text-[11px] text-slate-500">Base URL<input id="set_deepseek_url" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+        <label class="block text-[11px] text-slate-500">模型<input id="set_deepseek_model" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+        <button id="btnTestDeepseek" type="button" class="mt-2 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-violet-400/40 hover:text-white">测试连通</button>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3.5">
+        <h4 class="mb-2 text-sm font-semibold text-sky-300">🧠 素材大脑（Qwen-VL）</h4>
+        <label class="mb-2 block text-[11px] text-slate-500">API Key<input id="set_qwen_key" type="password" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60" placeholder="sk-..."></label>
+        <label class="mb-2 block text-[11px] text-slate-500">Base URL<input id="set_qwen_url" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+        <label class="block text-[11px] text-slate-500">模型<input id="set_qwen_model" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+        <button id="btnTestQwen" type="button" class="mt-2 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-sky-400/40 hover:text-white">测试连通</button>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3.5">
+      <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <h4 class="text-sm font-semibold text-slate-200">🤖 Agent 模型</h4>
+        <span class="text-[11px] text-slate-500">每个 agent 各自用哪个引擎 / 模型 / Key</span>
+      </div>
+      <p class="mb-2 text-[11px] leading-4 text-slate-500">上面三个调对话模型，引擎、模型、Key、URL 都可以各配各的（Key 留空就用环境变量里的 DeepSeek Key）。下面三个跑本机 ComfyUI，模型是工作流里的权重文件，装了几个就只有几个选项。</p>
+      <div class="overflow-x-auto">
+        <table class="w-full table-fixed text-[11px]">
+          <thead class="text-slate-500"><tr>
+            <th class="w-[20%] py-1.5 pr-3 text-left font-normal">Agent</th>
+            <th class="w-[14%] py-1.5 pr-3 text-left font-normal">引擎</th>
+            <th class="w-[28%] py-1.5 pr-3 text-left font-normal">模型</th>
+            <th class="w-[19%] py-1.5 pr-3 text-left font-normal">API Key</th>
+            <th class="w-[19%] py-1.5 text-left font-normal">Base URL</th>
+          </tr></thead>
+          <tbody id="agentModelRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-4">
+      <label class="block text-[11px] text-slate-500">🎬 风格后缀（追加到每个镜头提示词末尾）<input id="set_style_suffix" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+      <label class="block text-[11px] text-slate-500">📜 剧本大脑系统提示词<textarea id="set_script_prompt" class="mt-1 w-full resize-y rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] leading-5 text-slate-200 outline-none focus:border-violet-400/60" rows="3"></textarea></label>
+      <label class="block text-[11px] text-slate-500">🏷 素材打标签提示词<input id="set_tag_prompt" type="text" class="mt-1 w-full rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] text-slate-200 outline-none focus:border-violet-400/60"></label>
+    </div>
+
+    <div class="mt-4 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3.5">
+      <h4 class="mb-2 text-sm font-semibold text-slate-200">🎨 界面主题</h4>
+      <div id="themePicker" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-theme="violet" class="theme-swatch flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-slate-300 transition hover:border-white/25"><span class="h-4 w-4 rounded-full" style="background:linear-gradient(135deg,#22d3ee,#0891b2)"></span>墨刀青</button>
+        <button type="button" data-theme="ocean" class="theme-swatch flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-slate-300 transition hover:border-white/25"><span class="h-4 w-4 rounded-full" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)"></span>深海蓝</button>
+        <button type="button" data-theme="jade" class="theme-swatch flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-slate-300 transition hover:border-white/25"><span class="h-4 w-4 rounded-full" style="background:linear-gradient(135deg,#10b981,#2dd4bf)"></span>翡翠绿</button>
+        <button type="button" data-theme="ember" class="theme-swatch flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-slate-300 transition hover:border-white/25"><span class="h-4 w-4 rounded-full" style="background:linear-gradient(135deg,#f97316,#f59e0b)"></span>熔岩橙</button>
+        <button type="button" data-theme="rose" class="theme-swatch flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-slate-300 transition hover:border-white/25"><span class="h-4 w-4 rounded-full" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"></span>蔷薇粉</button>
+      </div>
+    </div>
+
+    <div class="mt-4 flex items-center gap-2">
+      <button id="btnSettingsSave" class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition hover:brightness-110"><iconify-icon icon="lucide:check" width="16"></iconify-icon>保存设置</button>
+      <button id="btnSettingsReset" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 transition hover:text-white">恢复默认</button>
+    </div>
+  </div>
+</div>
+
+  <div id="cleanupPanel" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="cleanupPanel"></div>
+  <div class="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/15 text-red-300"><iconify-icon icon="lucide:trash-2" width="17"></iconify-icon></span><h3 class="font-semibold">一键清理</h3></div>
+      <button id="btnCleanupClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button>
+    </div>
+    <p id="cleanupSummary" class="mb-3 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3 text-xs leading-5 text-slate-400">统计中…</p>
+    <label class="mb-2 flex cursor-pointer items-start gap-2 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3 transition hover:border-red-400/30">
+      <input id="ckArtifacts" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-red-400" checked>
+      <span class="text-xs leading-5"><b class="text-slate-200">A · 清空已生成的产物</b><br><span id="ckArtifactsNum" class="text-slate-500">—</span><br><span class="text-slate-600">分镜文字和资产都留着，回到「排好分镜、一张图没出」的状态。</span></span>
+    </label>
+    <label class="mb-2 flex cursor-pointer items-start gap-2 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3 transition hover:border-red-400/30">
+      <input id="ckScenes" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-red-400">
+      <span class="text-xs leading-5"><b class="text-slate-200">B · 连分镜一起清空</b><br><span id="ckScenesNum" class="text-slate-500">—</span><br><span class="text-slate-600">勾上这一项就等于 A，不必同时勾。</span></span>
+    </label>
+    <label class="flex cursor-pointer items-start gap-2 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-3 transition hover:border-red-400/30">
+      <input id="ckOrphans" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-red-400" checked>
+      <span class="text-xs leading-5"><b class="text-slate-200">C · 删掉磁盘上没人引用的帧文件</b><br><span id="ckOrphansNum" class="text-slate-500">—</span><br><span class="text-slate-600">跨项目：只要还有任何一个项目或素材库引用着，就不删。</span></span>
+    </label>
+    <p class="mt-3 text-[11px] leading-5 text-slate-500">资产（角色设定图、场景图、六视图）不会被删；上传的引导图（<span class="text-slate-400">guide_*</span>）也不会被删。删掉的文件不进回收站，撤销不了；项目存档本身会先存一份 <span class="text-slate-400">.bak</span>。</p>
+    <div class="mt-4 flex items-center gap-2">
+      <button id="btnCleanupRun" class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-red-900/20 transition hover:brightness-110 disabled:opacity-50"><iconify-icon icon="lucide:trash-2" width="16"></iconify-icon>确定清理</button>
+      <button id="btnCleanupCancel" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 transition hover:text-white">取消</button>
+    </div>
+  </div>
+</div>
+
+  <div id="globalPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="globalPanel"></div>
+  <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-6 shadow-2xl">
+    <div class="mb-5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300"><iconify-icon icon="lucide:settings-2" width="18"></iconify-icon></span><h3 class="text-lg font-semibold">全局设置（应用到本项目所有镜头）</h3></div>
+      <button id="btnGlobalClose" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#1b1b25] px-4 py-3.5 text-sm text-slate-200"><input id="gblNeedAudio" type="checkbox" class="h-4 w-4 shrink-0 accent-cyan-400" checked><span>需要音频<span class="block text-[11px] text-slate-500">生成合入原生音频/配音</span></span></label>
+      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#1b1b25] px-4 py-3.5 text-sm text-slate-200"><input id="gblSubtitle" type="checkbox" class="h-4 w-4 shrink-0 accent-cyan-400" checked><span>需要字幕<span class="block text-[11px] text-slate-500">合成时烧录镜头字幕</span></span></label>
+      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#1b1b25] px-4 py-3.5 text-sm text-slate-200"><input id="gblBridge" type="checkbox" class="h-4 w-4 shrink-0 accent-cyan-400" checked><span>过渡补帧<span class="block text-[11px] text-slate-500">合成成片时在两镜之间插一段 H3 过渡片，关掉就是硬切（衔接靠尾帧续接时建议关）</span></span></label>
+      <label class="col-span-2 flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#1b1b25] px-4 py-3.5 text-sm text-slate-200"><input id="gblChain" type="checkbox" class="h-4 w-4 shrink-0 accent-cyan-400"><span>上一镜尾帧续接<span class="block text-[11px] text-slate-500">生成第 2 镜起自动抽上一镜成片的尾帧当本镜首帧，动作接着上一镜演（手动上传的首帧优先；默认关）</span></span></label>
+    </div>
+
+
+    <div class="mt-4 rounded-xl border border-white/[0.08] bg-[#1b1b25] p-4">
+      <h4 class="mb-3 flex items-center gap-2 text-base font-semibold text-red-300"><iconify-icon icon="lucide:x-circle" width="17"></iconify-icon>全局负面提示词</h4>
+      <textarea id="gblNegPrompt" class="w-full resize-y rounded-md border border-white/10 bg-[#111119] px-2.5 py-2 text-[13px] leading-6 text-slate-200 outline-none focus:border-red-400/60" rows="3" placeholder="例：模糊，低质量，畸形的手，多余的手指，文字水印"></textarea>
+      <p class="mt-1.5 text-[11px] text-slate-600">追加到每个镜头的负向提示词（全局在前，镜头自身在后）</p>
+    </div>
+
+    <div class="mt-5 flex items-center gap-2">
+      <button id="btnGlobalSave" class="flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#08101c] shadow-lg shadow-cyan-500/20 transition hover:brightness-110"><iconify-icon icon="lucide:check" width="16"></iconify-icon>保存全局设置</button>
+    </div>
+  </div>
+</div>
+  <div id="graphPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close="graphPanel"></div>
+  <div class="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#16161f] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-fuchsia-500/15 text-fuchsia-300"><iconify-icon icon="lucide:network" width="17"></iconify-icon></span><h3 class="font-semibold">🧠 知识图谱</h3><span class="text-xs text-slate-500">可视化 + 编辑 · 存储于 Neo4j（neo4j-comfyui）</span></div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-lg border border-white/10 bg-black/20 p-0.5">
+          <button id="btnGraphScript" class="graph-tab rounded-md px-3 py-1.5 text-xs font-semibold text-slate-400 transition" data-active="1">剧本图谱</button>
+          <button id="btnGraphAssets" class="graph-tab rounded-md px-3 py-1.5 text-xs font-semibold text-slate-400 transition" data-active="0">素材图谱</button>
+        </div>
+        <button id="btnGraphClose" class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:text-white" title="关闭">✕</button>
+      </div>
+    </div>
+    <div id="graphCanvas" class="mb-4 h-80 w-full rounded-xl border border-white/[0.08] bg-black/40"></div>
+    <div id="graphNodes" class="grid gap-3 md:grid-cols-2"></div>
+    <div id="assetGraphNodes" class="hidden grid gap-2 md:grid-cols-2"></div>
+    <div id="graphScriptTools" class="mt-4 flex items-center gap-2">
+      <button id="btnGraphAdd" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 transition hover:text-white"><iconify-icon icon="lucide:plus" width="16"></iconify-icon>添加节点</button>
+      <button id="btnGraphSave" class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6d5cff] to-[#a855f7] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition hover:brightness-110"><iconify-icon icon="lucide:check" width="16"></iconify-icon>保存图谱</button>
+    </div>
+    <label id="graphEdgesLabel" class="mt-4 block text-[11px] text-slate-500">关系（每行：起点 -> 终点 : 关系说明）<textarea id="graphEdges" class="mt-1 w-full resize-y rounded-md border border-white/10 bg-[#111119] px-2 py-1.5 text-[12px] leading-5 text-slate-200 outline-none focus:border-violet-400/60" rows="4"></textarea></label>
+  </div>
+</div>
+
+</main>
+</div>
+<div id="autoPanel" class="hidden fixed bottom-4 right-4 z-40 w-72 rounded-2xl border border-white/10 bg-[#111520] p-4 shadow-2xl shadow-black/40">
+  <div class="flex items-center justify-between">
+    <p class="text-xs font-semibold text-violet-200">自动出片</p>
+    <button id="btnAutoCancel" class="text-[10px] text-red-300/80 transition hover:text-red-300">取消</button>
+  </div>
+  <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]"><div id="autoBar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#6d5cff] to-[#a855f7] transition-all duration-300"></div></div>
+  <p id="autoStatus" class="mt-2 text-[11px] text-slate-400">准备中…</p>
+</div>
+
+<div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl border border-violet-400/30 bg-[#242232] px-4 py-3 text-sm text-violet-100 shadow-2xl">操作已更新</div>
+</div>
+<script src="/static/app.js"></script>
+<script src="/static/studio3d.js"></script>
+</body>
+</html>

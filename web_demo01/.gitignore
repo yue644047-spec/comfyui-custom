@@ -1,0 +1,13 @@
+server.out.log
+server.err.log
+.env
+asset_library.json
+asset_library.json.tmp
+asset_library.json.lock
+assets_tags.json
+assets_tags.json.lock
+*.lock
+*.bak
+*.log
+__pycache__/
+studio_data/

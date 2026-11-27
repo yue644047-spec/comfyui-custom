@@ -818,7 +818,7 @@ class PromptServer():
                 out[node_class] = node_info(node_class)
             return web.json_response(out)
 
-        @routes.get("/api/jobs")
+        @routes.get("/jobs")
         async def get_jobs(request):
             """List all jobs with filtering, sorting, and pagination.
 
@@ -916,7 +916,7 @@ class PromptServer():
                 }
             })
 
-        @routes.get("/api/jobs/{job_id}")
+        @routes.get("/jobs/{job_id}")
         async def get_job_by_id(request):
             """Get a single job by ID."""
             job_id = request.match_info.get("job_id", None)
@@ -968,7 +968,7 @@ class PromptServer():
             classification = cancel_job(job_id, running, queued, history, interrupt, dequeue)
             return classification in (CANCEL_RUNNING, CANCEL_PENDING)
 
-        @routes.post("/api/jobs/{job_id}/cancel")
+        @routes.post("/jobs/{job_id}/cancel")
         async def cancel_job_by_id(request):
             """Cancel a single job by id, regardless of state.
 
@@ -986,7 +986,7 @@ class PromptServer():
             cancelled = _cancel_job_by_id(job_id)
             return web.json_response({"cancelled": cancelled})
 
-        @routes.post("/api/jobs/cancel")
+        @routes.post("/jobs/cancel")
         async def cancel_jobs_batch(request):
             """Cancel a batch of jobs by id.
 
@@ -1069,10 +1069,24 @@ class PromptServer():
             queue_info['queue_pending'] = _remove_sensitive_from_queue(current_queue[1])
             return web.json_response(queue_info)
 
+        @routes.get("/user.css")
+        async def get_user_css(request):
+            user_root = folder_paths.get_public_user_directory("default") or folder_paths.get_user_directory()
+            path = os.path.join(user_root, "user.css")
+            if os.path.exists(path):
+                return web.FileResponse(path, headers={"Content-Type": "text/css"})
+            return web.Response(status=404)
+
         @routes.post("/prompt")
         async def post_prompt(request):
             logging.info("got prompt")
-            json_data =  await request.json()
+            try:
+                json_data = await request.json()
+            except json.JSONDecodeError:
+                return web.json_response(
+                    {"error": "Request body must be valid JSON"},
+                    status=400
+                )
             json_data = self.trigger_on_prompt(json_data)
 
             if "number" in json_data:
@@ -1145,7 +1159,13 @@ class PromptServer():
 
         @routes.post("/queue")
         async def post_queue(request):
-            json_data =  await request.json()
+            try:
+                json_data = await request.json()
+            except json.JSONDecodeError:
+                return web.json_response(
+                    {"error": "Request body must be valid JSON"},
+                    status=400
+                )
             if "clear" in json_data:
                 if json_data["clear"]:
                     self.prompt_queue.wipe_queue()
@@ -1191,7 +1211,13 @@ class PromptServer():
 
         @routes.post("/free")
         async def post_free(request):
-            json_data = await request.json()
+            try:
+                json_data = await request.json()
+            except json.JSONDecodeError:
+                return web.json_response(
+                    {"error": "Request body must be valid JSON"},
+                    status=400
+                )
             unload_models = json_data.get("unload_models", False)
             free_memory = json_data.get("free_memory", False)
             if unload_models:
@@ -1202,7 +1228,13 @@ class PromptServer():
 
         @routes.post("/history")
         async def post_history(request):
-            json_data =  await request.json()
+            try:
+                json_data = await request.json()
+            except json.JSONDecodeError:
+                return web.json_response(
+                    {"error": "Request body must be valid JSON"},
+                    status=400
+                )
             if "clear" in json_data:
                 if json_data["clear"]:
                     self.prompt_queue.wipe_history()

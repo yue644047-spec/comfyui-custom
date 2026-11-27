@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新风，从山野来 · 镜界导演台</title>
+  <script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+  <script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-[#080a10] text-slate-100 antialiased">
+  <div class="flex h-full flex-col">
+    <header class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 bg-[#0d1019] px-5">
+      <div class="flex items-center gap-4"><a href="home.html" class="grid h-9 w-9 place-items-center rounded-lg bg-cyan-400 text-[#08101c]"><iconify-icon icon="solar:clapperboard-play-bold" width="20"></iconify-icon></a><div class="h-6 w-px bg-white/10"></div><div><div class="flex items-center gap-2 text-sm font-semibold">新风，从山野来 <button class="text-slate-500"><iconify-icon icon="solar:pen-linear" width="15"></iconify-icon></button></div><p class="text-[11px] text-slate-500">青岚茶园 · 品牌片 · 01:30</p></div></div>
+      <div class="flex items-center gap-2"><span class="mr-3 flex items-center gap-2 text-xs text-slate-400"><i class="h-2 w-2 rounded-full bg-emerald-400"></i>自动保存于 18:02</span><button class="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300"><iconify-icon icon="solar:share-linear" class="mr-1"></iconify-icon>分享</button><button class="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#08101c]"><iconify-icon icon="solar:export-bold" class="mr-1"></iconify-icon>导出成片</button></div>
+    </header>
+    <div class="flex min-h-0 flex-1">
+      <aside class="flex w-[72px] shrink-0 flex-col items-center border-r border-white/10 bg-[#0d1019] py-4">
+        <a href="home.html" title="项目" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5"><iconify-icon icon="solar:folder-with-files-linear" width="22"></iconify-icon></a>
+        <button title="剧本" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5"><iconify-icon icon="solar:document-text-linear" width="22"></iconify-icon></button>
+        <button title="分镜" class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-cyan-400 text-[#08101c]"><iconify-icon icon="solar:clapperboard-text-bold" width="22"></iconify-icon></button>
+        <button title="素材库" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5"><iconify-icon icon="solar:gallery-linear" width="22"></iconify-icon></button>
+        <button title="声音" class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5"><iconify-icon icon="solar:music-note-4-linear" width="22"></iconify-icon></button>
+        <div class="mt-auto"><button class="grid h-11 w-11 place-items-center rounded-xl text-slate-500"><iconify-icon icon="solar:settings-linear" width="22"></iconify-icon></button></div>
+      </aside>
+      <div class="grid min-h-0 flex-1 grid-cols-2 gap-5 overflow-hidden p-5">
+        <section class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111520]">
+          <div class="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4"><div><p class="text-xs text-cyan-300">AI 导演</p><h2 class="mt-1 font-semibold">监视器</h2></div><span class="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] text-emerald-300">实时预览</span></div>
+          <div class="shrink-0 border-b border-white/10 p-5"><div class="relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(145deg,#152f30,#355044_48%,#c98a51)] shadow-2xl shadow-black/30"><div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_15%,rgba(255,224,148,.6),transparent_18%),linear-gradient(180deg,rgba(5,15,21,.08),rgba(4,11,15,.25))]"></div><div class="absolute bottom-0 left-0 right-0 h-[38%] bg-[linear-gradient(175deg,transparent_15%,rgba(14,35,26,.3)_16%,rgba(11,37,22,.75))]"></div><span class="absolute left-4 top-4 rounded-md bg-black/35 px-2 py-1 text-[11px] text-white/80">AI 生成预览 · 1080P</span><button onclick="togglePlay()" class="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 pl-1 text-[#12201d] shadow-xl"><iconify-icon id="monPlayIcon" icon="solar:play-bold" width="25"></iconify-icon></button><div class="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-[11px]"><span id="monTime">00:00</span><div class="h-1 flex-1 overflow-hidden rounded bg-white/30"><div id="monProgress" class="h-full bg-cyan-300" style="width:0%"></div></div><span id="monDur">00:06</span></div></div><div class="mt-4 flex items-center gap-2"><button onclick="stepShot(-1)" class="flex-1 rounded-lg border border-white/10 py-2 text-xs text-slate-300 hover:bg-white/5"><iconify-icon icon="solar:arrow-left-linear" class="mr-1"></iconify-icon>上一镜</button><button onclick="stepShot(1)" class="flex-1 rounded-lg border border-white/10 py-2 text-xs text-slate-300 hover:bg-white/5">下一镜<iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon></button></div><div class="mt-4"><p class="text-[11px] text-slate-500">当前镜头 <span id="shotNo" class="text-cyan-300">01</span></p><h3 id="shotTitle" class="mt-1 text-base font-semibold">云海之上，茶山苏醒</h3><p id="shotDesc" class="mt-1 text-xs leading-5 text-slate-400">清晨航拍掠过云雾缭绕的山脊，阳光从远山后透出，整片茶园被唤醒。</p></div><div class="mt-4"><div class="mb-2 flex justify-between text-[11px] text-slate-500"><span>整体生成进度</span><span class="text-cyan-300">42%</span></div><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full w-[42%] rounded-full bg-cyan-300"></div></div></div><button onclick="queueAll(this)" class="mt-4 w-full rounded-lg bg-cyan-400 py-2.5 text-xs font-semibold text-[#08101c]"><iconify-icon icon="solar:magic-stick-3-bold" class="mr-1"></iconify-icon>生成剩余全部</button></div>
+          <div class="flex min-h-0 flex-1 flex-col p-5 pt-0"><div class="mb-3 flex shrink-0 items-center justify-between"><h3 class="text-sm font-medium">镜头列表</h3><span class="text-[11px] text-slate-500" id="shotCount">4 个镜头</span></div><div class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" id="shotList"></div></div>
+        </section>
+        <section class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111520]"><div class="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4"><div><p class="text-xs text-cyan-300">Storyboard</p><h2 class="mt-1 font-semibold">分镜台</h2></div><button onclick="addShot()" class="rounded-lg bg-cyan-400 px-3 py-2 text-xs font-semibold text-[#08101c]"><iconify-icon icon="solar:add-circle-linear" class="mr-1"></iconify-icon>新增镜头</button></div><div class="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 py-3 text-xs"><label class="flex items-center gap-2 text-slate-400"><input type="checkbox" checked class="accent-cyan-400">需要音频</label><label class="flex items-center gap-2 text-slate-400"><input type="checkbox" checked class="accent-cyan-400">字幕</label><select class="ml-auto rounded-lg border border-white/10 bg-[#0a0d15] px-2.5 py-2 text-xs text-slate-300"><option>青岚导演模型</option><option>电影叙事模型</option></select></div><div class="shrink-0 border-b border-white/10 p-5"><div class="mb-3 flex items-center justify-between text-xs text-slate-500"><span>分镜时间线 · <span id="tlTotal" class="text-slate-300">00:25</span><span class="ml-1 text-cyan-300">自动匹配 <span id="tlCount">4</span> 镜</span><span class="ml-1 text-slate-600">· 目标 01:30</span></span><span>画面 / 字幕双轨</span></div><div class="flex gap-3"><div class="flex w-10 shrink-0 flex-col text-right text-[11px] text-slate-500"><span class="h-7 leading-7">画面</span><span class="mt-2 h-7 leading-7">字幕</span></div><div class="relative min-w-0 flex-1"><div class="relative h-4 text-[10px] text-slate-500" id="tlRuler"></div><div class="relative h-7 overflow-hidden rounded bg-cyan-400/10" id="tlVideo"></div><div class="relative mt-2 h-7 overflow-hidden rounded bg-amber-400/10" id="tlSub"></div><div class="pointer-events-none absolute bottom-0 top-0 z-10 w-px bg-white/90 shadow-[0_0_6px_rgba(255,255,255,.7)]" id="tlPlayhead"><i class="absolute -left-[3px] -top-1 h-2 w-2 rotate-45 bg-white"></i></div></div></div><div class="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span id="tlTime">00:00 / 00:25</span><span id="tlShotLabel" class="text-cyan-300">镜 01 · 云海之上，茶山苏醒</span></div></div><div class="flex shrink-0 items-center justify-between px-5 py-3 text-xs"><button class="text-slate-500 hover:text-slate-200">上一面</button><span class="rounded-md bg-white/5 px-3 py-1.5 text-slate-300">第 1 / 3 面</span><button class="text-cyan-300 hover:text-cyan-200">下一面</button></div><div class="min-h-0 flex-1 overflow-y-auto px-5 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"><div id="storyGrid" class="grid h-full grid-cols-2 grid-rows-2 gap-3"></div></div></section>
+      </div>
+    </div>
+  </div>
+  <script>
+    var SHOTS = [
+      { no: '01', title: '云海之上，茶山苏醒', desc: '清晨航拍掠过云雾缭绕的山脊，阳光从远山后透出，整片茶园被唤醒。', dur: 6, status: 'done', type: '航拍', sub: '有些风，来自很远的山野。' },
+      { no: '02', title: '露珠落入掌心', desc: '微距镜头捕捉露珠从叶尖轻落，采茶人的掌心接住清晨的馈赠。', dur: 6, status: 'doing', type: '微距', sub: '露珠，是清晨的馈赠。' },
+      { no: '03', title: '一芽一叶的时间', desc: '镜头沿着指尖移动，停在刚刚舒展的一芽一叶，风吹出细微起伏。', dur: 6, status: 'todo', type: '近景', sub: '一芽一叶，皆是时间。' },
+      { no: '04', title: '山路蜿蜒向远方', desc: '跟随镜头沿茶山小径延伸，山路的尽头是薄雾与远山。', dur: 7, status: 'todo', type: '跟拍', sub: '山路蜿蜒，通向远方。' }
+    ];
+    var starts = [];
+    var total = 0;
+    var currentShot = -1;
+    var tlTime = 0;
+    var playing = false;
+    var playTimer = null;
+
+    function fmt(s) {
+      var m = Math.floor(s / 60), r = Math.floor(s % 60);
+      return (m < 10 ? '0' + m : m) + ':' + (r < 10 ? '0' + r : r);
+    }
+
+    function buildTimeline() {
+      var acc = 0;
+      SHOTS.forEach(function (s) { starts.push(acc); acc += s.dur; });
+      total = acc;
+      document.getElementById('tlTotal').textContent = fmt(total);
+      document.getElementById('tlCount').textContent = SHOTS.length;
+      document.getElementById('tlRuler').innerHTML = SHOTS.map(function (s, i) {
+        var cls = i === 0 ? '' : ' -translate-x-1/2';
+        return '<span class="absolute top-0' + cls + '" style="left:' + (starts[i] / total * 100) + '%">' + fmt(starts[i]) + '</span>';
+      }).join('') + '<span class="absolute top-0 right-0">' + fmt(total) + '</span>';
+      document.getElementById('tlVideo').innerHTML = SHOTS.map(function (s, i) {
+        var tint = s.status === 'done' ? 'border-cyan-400/60 bg-cyan-400/40'
+          : s.status === 'doing' ? 'border-amber-300/60 bg-amber-400/40'
+          : 'border-slate-400/50 bg-slate-500/50';
+        return '<button onclick="selectShot(' + i + ')" class="tlseg absolute bottom-0 top-0 flex items-center justify-center overflow-hidden whitespace-nowrap rounded border text-[10px] text-white/90 ' + tint + ' hover:brightness-125" style="left:calc(' + (starts[i] / total * 100) + '% + 1px);width:calc(' + (s.dur / total * 100) + '% - 2px)">' + s.no + ' ' + s.title + '</button>';
+      }).join('');
+      document.getElementById('tlSub').innerHTML = SHOTS.map(function (s, i) {
+        return '<div class="absolute bottom-0 top-0 flex items-center overflow-hidden whitespace-nowrap rounded bg-amber-400/25 px-2 text-[10px] text-amber-200/90" style="left:calc(' + (starts[i] / total * 100) + '% + 1px);width:calc(' + (s.dur / total * 100) + '% - 2px)">' + s.sub + '</div>';
+      }).join('');
+    }
+
+    function buildShotList() {
+      document.getElementById('shotList').innerHTML = SHOTS.map(function (s, i) {
+        var dot = s.status === 'done' ? 'bg-emerald-400' : s.status === 'doing' ? 'bg-amber-400' : 'bg-slate-600';
+        return '<button onclick="selectShot(' + i + ')" class="shot mb-2 flex w-full items-center gap-3 rounded-lg border border-transparent p-3 text-left hover:bg-white/5"><b class="text-xs text-slate-500">' + s.no + '</b><i class="h-2 w-2 rounded-full ' + dot + '"></i><span class="min-w-0 flex-1 truncate text-xs">' + s.title + '</span><em class="text-[11px] not-italic text-slate-500">' + fmt(s.dur) + '</em></button>';
+      }).join('');
+      document.getElementById('shotCount').textContent = SHOTS.length + ' 个镜头';
+    }
+
+    function renderStoryboard() {
+      var labels = { done: '已完成', doing: '生成中', todo: '待生成' };
+      var heads = { done: 'text-cyan-300', doing: 'text-amber-300', todo: 'text-slate-500' };
+      var borders = { done: 'border-cyan-400/30 bg-cyan-400/5', doing: 'border-amber-300/30 bg-amber-400/5', todo: 'border-white/10 bg-white/[.02]' };
+      var thumbs = {
+        done: '<div class="mt-3 grid min-h-0 flex-1 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(145deg,#152f30,#355044_48%,#c98a51)]"><iconify-icon icon="solar:play-circle-bold" class="text-white/70" width="26"></iconify-icon></div>',
+        doing: '<div class="mt-3 grid min-h-0 flex-1 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(145deg,#2e2415,#55402a)]"><iconify-icon icon="solar:clock-circle-bold" class="text-amber-300/70" width="26"></iconify-icon></div>',
+        todo: '<div class="mt-3 grid min-h-0 flex-1 place-items-center overflow-hidden rounded-lg border border-white/10 bg-[#171c29]"><iconify-icon icon="solar:gallery-add-linear" class="text-slate-600" width="26"></iconify-icon></div>'
+      };
+      document.getElementById('storyGrid').innerHTML = SHOTS.map(function (s) {
+        return '<div class="flex flex-col rounded-xl border p-3 ' + borders[s.status] + '"><div class="flex justify-between text-[11px] ' + heads[s.status] + '"><span>' + s.no + '</span><span>' + labels[s.status] + '</span></div>' + thumbs[s.status] + '<p class="mt-3 text-xs font-medium">' + s.title + '</p><p class="mt-1 text-[11px] text-slate-500">' + s.type + ' · ' + fmt(s.dur) + '</p></div>';
+      }).join('');
+    }
+
+    function shotAt(t) {
+      for (var i = 0; i < SHOTS.length; i++) {
+        if (t < starts[i] + SHOTS[i].dur) return i;
+      }
+      return SHOTS.length - 1;
+    }
+
+    function refreshMonitor(i) {
+      document.getElementById('shotNo').textContent = SHOTS[i].no;
+      document.getElementById('shotTitle').textContent = SHOTS[i].title;
+      document.getElementById('shotDesc').textContent = SHOTS[i].desc;
+      document.getElementById('monDur').textContent = fmt(SHOTS[i].dur);
+      document.getElementById('tlShotLabel').textContent = '镜 ' + SHOTS[i].no + ' · ' + SHOTS[i].title;
+      document.querySelectorAll('#shotList .shot').forEach(function (b, j) {
+        b.classList.toggle('active', j === i);
+        b.classList.toggle('border-cyan-400/50', j === i);
+        b.classList.toggle('bg-cyan-400/10', j === i);
+        b.classList.toggle('border-transparent', j !== i);
+      });
+      document.querySelectorAll('#tlVideo .tlseg').forEach(function (b, j) {
+        b.classList.toggle('ring-1', j === i);
+        b.classList.toggle('ring-white/60', j === i);
+      });
+    }
+
+    function setTime(t) {
+      tlTime = Math.max(0, Math.min(total, t));
+      var i = shotAt(tlTime);
+      if (i !== currentShot) { currentShot = i; refreshMonitor(i); }
+      document.getElementById('tlPlayhead').style.left = (tlTime / total * 100) + '%';
+      document.getElementById('tlTime').textContent = fmt(tlTime) + ' / ' + fmt(total);
+      var inShot = tlTime - starts[i];
+      document.getElementById('monTime').textContent = fmt(inShot);
+      document.getElementById('monProgress').style.width = (inShot / SHOTS[i].dur * 100) + '%';
+    }
+
+    function selectShot(i) {
+      setTime(starts[i]);
+    }
+
+    function stepShot(direction) {
+      selectShot(Math.max(0, Math.min(SHOTS.length - 1, currentShot + direction)));
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById('monPlayIcon').setAttribute('icon', playing ? 'solar:pause-bold' : 'solar:play-bold');
+      if (playing) {
+        playTimer = setInterval(function () {
+          if (tlTime >= total) { setTime(total); togglePlay(); return; }
+          setTime(tlTime + 0.2);
+        }, 50);
+      } else if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+    }
+
+    function queueAll(button) {
+      button.innerHTML = '<iconify-icon icon="solar:check-circle-bold" class="mr-1"></iconify-icon>已加入生成队列';
+      button.classList.replace('bg-cyan-400', 'bg-emerald-400');
+    }
+
+    function addShot() {
+      var button = document.querySelector('button[onclick="addShot()"]');
+      button.innerHTML = '<iconify-icon icon="solar:check-circle-linear" class="mr-1"></iconify-icon>已新增镜头';
+      button.classList.replace('bg-cyan-400', 'bg-emerald-400');
+    }
+
+    buildShotList();
+    buildTimeline();
+    renderStoryboard();
+    setTime(0);
+  </script>
+</body>
+</html>

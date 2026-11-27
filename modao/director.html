@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>新风，从山野来 · 镜界导演台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-[#080a10] text-slate-100 antialiased">
+<div class="flex h-full flex-col">
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 bg-[#0d1019] px-5">
+<div class="flex items-center gap-4"><a class="grid h-9 w-9 place-items-center rounded-lg bg-cyan-400 text-[#08101c]" href="home.html"><iconify-icon icon="solar:clapperboard-play-bold" width="20"></iconify-icon></a><div class="h-6 w-px bg-white/10"></div><div><div class="flex items-center gap-2 text-sm font-semibold">新风，从山野来 <button class="text-slate-500"><iconify-icon icon="solar:pen-linear" width="15"></iconify-icon></button></div><p class="text-[11px] text-slate-500">青岚茶园 · 品牌片 · 01:30</p></div></div>
+<div class="flex items-center gap-2"><span class="mr-3 flex items-center gap-2 text-xs text-slate-400"><i class="h-2 w-2 rounded-full bg-emerald-400"></i>自动保存于 18:02</span><button class="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300"><iconify-icon class="mr-1" icon="solar:share-linear"></iconify-icon>分享</button><button class="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#08101c]"><iconify-icon class="mr-1" icon="solar:export-bold"></iconify-icon>导出成片</button></div>
+</header>
+<div class="flex min-h-0 flex-1">
+<aside class="flex w-[72px] shrink-0 flex-col items-center border-r border-white/10 bg-[#0d1019] py-4">
+<a class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5" href="home.html" title="项目"><iconify-icon icon="solar:folder-with-files-linear" width="22"></iconify-icon></a>
+<button class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5" title="剧本"><iconify-icon icon="solar:document-text-linear" width="22"></iconify-icon></button>
+<button class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-cyan-400 text-[#08101c]" title="分镜"><iconify-icon icon="solar:clapperboard-text-bold" width="22"></iconify-icon></button>
+<button class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5" title="素材库"><iconify-icon icon="solar:gallery-linear" width="22"></iconify-icon></button>
+<button class="mb-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-white/5" title="声音"><iconify-icon icon="solar:music-note-4-linear" width="22"></iconify-icon></button>
+<div class="mt-auto"><button class="grid h-11 w-11 place-items-center rounded-xl text-slate-500"><iconify-icon icon="solar:settings-linear" width="22"></iconify-icon></button></div>
+</aside>
+<aside class="flex w-[295px] shrink-0 flex-col border-r border-white/10 bg-[#111520]">
+<div class="flex items-center justify-between border-b border-white/10 px-5 py-4"><div><p class="text-xs text-cyan-300">AI 导演</p><h2 class="mt-1 font-semibold">镜头规划</h2></div><button class="text-slate-500"><iconify-icon icon="solar:menu-dots-linear" width="20"></iconify-icon></button></div>
+<div class="border-b border-white/10 px-5 py-3"><button class="flex w-full items-center justify-center gap-2 rounded-lg bg-white/6 py-2.5 text-sm text-slate-300"><iconify-icon icon="solar:stars-minimalistic-linear"></iconify-icon>让 AI 续写分镜</button></div>
+<div class="flex-1 overflow-y-auto px-3 py-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<p class="px-2 pb-2 text-[11px] font-medium tracking-wider text-slate-500">序章 · 山醒</p>
+<button class="shot active mb-2 w-full rounded-xl border border-cyan-400/50 bg-cyan-400/10 p-3 text-left" onclick="selectShot(this, '01', '云海之上，茶山苏醒', '清晨航拍掠过云雾缭绕的山脊，阳光从远山后透出，整片茶园被唤醒。')"><div class="flex justify-between"><span class="text-xs font-bold text-cyan-300">01 · 00:00—00:06</span><iconify-icon class="text-cyan-300" icon="solar:play-circle-bold"></iconify-icon></div><b class="mt-2 block text-sm">云海之上，茶山苏醒</b><span class="mt-1 block text-xs text-slate-400">航拍 · 清晨 · 广角</span></button>
+<button class="shot mb-2 w-full rounded-xl border border-transparent p-3 text-left hover:bg-white/5" onclick="selectShot(this, '02', '露珠落入掌心', '微距镜头捕捉露珠从叶尖轻落，采茶人的掌心接住清晨的馈赠。')"><span class="text-xs font-bold text-slate-500">02 · 00:06—00:12</span><b class="mt-2 block text-sm">露珠落入掌心</b><span class="mt-1 block text-xs text-slate-500">微距 · 露珠 · 手部</span></button>
+<button class="shot mb-5 w-full rounded-xl border border-transparent p-3 text-left hover:bg-white/5" onclick="selectShot(this, '03', '一芽一叶的时间', '镜头沿着指尖移动，停在刚刚舒展的一芽一叶，风吹出细微起伏。')"><span class="text-xs font-bold text-slate-500">03 · 00:12—00:18</span><b class="mt-2 block text-sm">一芽一叶的时间</b><span class="mt-1 block text-xs text-slate-500">近景 · 慢动作 · 自然风</span></button>
+<p class="px-2 pb-2 text-[11px] font-medium tracking-wider text-slate-500">第一幕 · 叶的远行</p>
+<button class="mb-2 w-full rounded-xl border border-transparent p-3 text-left hover:bg-white/5"><span class="text-xs font-bold text-slate-500">04 · 00:18—00:25</span><b class="mt-2 block text-sm">山路蜿蜒向远方</b><span class="mt-1 block text-xs text-slate-500">跟拍 · 货车 · 山路</span></button>
+<button class="w-full rounded-xl border border-dashed border-slate-700 p-3 text-sm text-slate-500 hover:border-cyan-400/50"><iconify-icon class="mr-1" icon="solar:add-circle-linear"></iconify-icon>添加镜头</button>
+</div>
+</aside>
+<main class="flex min-w-0 flex-1 flex-col bg-[#090b12]">
+<div class="flex shrink-0 items-center justify-between px-6 py-4"><div class="flex rounded-lg bg-white/5 p-1 text-xs"><button class="rounded-md bg-white/10 px-3 py-1.5 text-white">画面预览</button><button class="px-3 py-1.5 text-slate-500">脚本视图</button></div><div class="flex items-center gap-3 text-sm text-slate-400"><button><iconify-icon icon="solar:undo-left-round-linear" width="20"></iconify-icon></button><button><iconify-icon icon="solar:undo-right-round-linear" width="20"></iconify-icon></button><span class="h-5 w-px bg-white/10"></span><button class="flex items-center gap-1"><iconify-icon icon="solar:expand-linear"></iconify-icon>全屏</button></div></div>
+<div class="flex min-h-0 flex-1 items-center justify-center px-8 pb-5"><div class="relative aspect-video w-full max-w-[870px] overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(145deg,#152f30,#355044_48%,#c98a51)] shadow-2xl shadow-black/40"><div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_15%,rgba(255,224,148,.6),transparent_18%),linear-gradient(180deg,rgba(5,15,21,.08),rgba(4,11,15,.25))]"></div><div class="absolute bottom-0 left-0 right-0 h-[38%] bg-[linear-gradient(175deg,transparent_15%,rgba(14,35,26,.3)_16%,rgba(11,37,22,.75))]"></div><div class="absolute bottom-[26%] left-[20%] h-2 w-[48%] rotate-[-5deg] rounded-full bg-[#1b3d28] opacity-70"></div><div class="absolute left-5 top-5 rounded-md bg-black/35 px-2 py-1 text-xs text-white/80">AI 生成预览 · 1080P</div><button class="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 pl-1 text-[#12201d] shadow-xl"><iconify-icon icon="solar:play-bold" width="28"></iconify-icon></button><div class="absolute bottom-4 left-5 right-5 flex items-center gap-3 text-xs"><button><iconify-icon icon="solar:play-linear" width="21"></iconify-icon></button><span>00:00</span><div class="h-1 flex-1 overflow-hidden rounded bg-white/30"><div class="h-full w-[18%] bg-cyan-300"></div></div><span>00:06</span><button><iconify-icon icon="solar:volume-loud-linear" width="19"></iconify-icon></button></div></div></div>
+<section class="h-[192px] shrink-0 border-t border-white/10 bg-[#0d1019] p-4"><div class="mb-3 flex items-center justify-between text-xs text-slate-500"><span>时间线 · 01:30</span><div class="flex gap-3"><button>−</button><span>100%</span><button>＋</button></div></div><div class="flex h-[122px] gap-3"><div class="w-14 shrink-0 pt-2 text-right text-[10px] text-slate-600"><p>视频</p><p class="mt-8">旁白</p><p class="mt-5">音乐</p></div><div class="relative flex-1 overflow-hidden"><div class="absolute left-[18%] top-0 z-10 h-full w-px bg-cyan-300"><i class="absolute -left-1.5 -top-1 h-3 w-3 rounded-full bg-cyan-300"></i></div><div class="absolute left-0 right-0 top-0 h-8 rounded bg-cyan-500/25"><div class="h-full w-[44%] rounded border border-cyan-400/50 bg-[linear-gradient(90deg,rgba(34,211,238,.25),rgba(14,116,144,.4))]"></div></div><div class="absolute left-[44%] right-0 top-0 h-8 rounded bg-violet-500/15"></div><div class="absolute left-0 top-11 h-5 w-[65%] rounded bg-amber-400/20 px-2 pt-0.5 text-[10px] text-amber-200">「有些风，来自很远的山野。」</div><div class="absolute left-0 right-0 top-[74px] h-5 rounded bg-fuchsia-400/15"><div class="h-full w-[82%] rounded bg-fuchsia-400/25"></div></div></div></div></section>
+</main>
+<aside class="w-[320px] shrink-0 border-l border-white/10 bg-[#111520]">
+<div class="flex border-b border-white/10 px-4"><button class="border-b-2 border-cyan-300 px-3 py-4 text-sm font-medium text-cyan-300">导演指令</button><button class="px-3 py-4 text-sm text-slate-500">镜头属性</button></div>
+<div class="p-5"><div class="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4"><div class="flex gap-3"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-400 text-[#08101c]"><iconify-icon icon="solar:stars-bold"></iconify-icon></span><div><p class="text-xs text-cyan-200">AI 导演建议</p><p class="mt-1 text-xs leading-5 text-slate-400">开场保留 2 秒环境留白，让音乐与云雾先进入观众视线。</p></div></div></div><div class="mt-6"><p class="text-xs font-medium text-slate-500">当前镜头 <span class="text-slate-300" id="shotNo">01</span></p><h2 class="mt-2 text-lg font-semibold" id="shotTitle">云海之上，茶山苏醒</h2><p class="mt-2 text-sm leading-6 text-slate-400" id="shotDesc">清晨航拍掠过云雾缭绕的山脊，阳光从远山后透出，整片茶园被唤醒。</p></div><div class="mt-6 space-y-3"><label class="block text-xs text-slate-500">视觉风格<select class="mt-1.5 w-full rounded-lg border border-white/10 bg-[#0a0d15] px-3 py-2.5 text-sm text-slate-200"><option>纪实电影 · 胶片质感</option><option>清透自然 · 现代商业</option></select></label><label class="block text-xs text-slate-500">镜头运动<div class="mt-1.5 flex gap-2"><button class="rounded-md bg-cyan-400/15 px-3 py-2 text-xs text-cyan-200">缓慢推进</button><button class="rounded-md bg-white/5 px-3 py-2 text-xs text-slate-400">悬停</button></div></label></div><button class="mt-7 w-full rounded-xl bg-cyan-400 py-3 text-sm font-semibold text-[#08101c]" onclick="this.innerHTML='&lt;iconify-icon icon=\'solar:check-circle-bold\' class=\'mr-1\'&gt;&lt;/iconify-icon&gt;已加入渲染队列'; this.classList.replace('bg-cyan-400','bg-emerald-400')"><iconify-icon class="mr-1" icon="solar:magic-stick-3-bold"></iconify-icon>生成此镜头</button></div>
+</aside>
+</div>
+</div>
+<script>
+    function selectShot(element, number, title, description) {
+      document.querySelectorAll('.shot').forEach(function(shot) { shot.classList.remove('active', 'border-cyan-400/50', 'bg-cyan-400/10'); shot.classList.add('border-transparent'); });
+      element.classList.add('active', 'border-cyan-400/50', 'bg-cyan-400/10');
+      element.classList.remove('border-transparent');
+      document.getElementById('shotNo').textContent = number;
+      document.getElementById('shotTitle').textContent = title;
+      document.getElementById('shotDesc').textContent = description;
+    }
+  </script>
+</body>
+</html>

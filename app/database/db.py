@@ -42,14 +42,6 @@ def dependencies_available():
     return _DB_AVAILABLE
 
 
-def can_create_session():
-    """
-    Temporary function to check if the database is available to create a session
-    During initial release there may be environmental issues (or missing dependencies) that prevent the database from being created
-    """
-    return dependencies_available() and Session is not None
-
-
 def get_alembic_config():
     root_path = os.path.join(os.path.dirname(__file__), "../..")
     config_path = os.path.abspath(os.path.join(root_path, "alembic.ini"))
@@ -143,6 +135,16 @@ def _is_memory_db(db_url):
     return db_url in ("sqlite:///:memory:", "sqlite://")
 
 
+def _enable_sqlite_foreign_keys(engine):
+    """SQLite needs an explicit pragma per connection to enforce foreign keys."""
+
+    @event.listens_for(engine, "connect")
+    def set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+
 def init_db():
     db_url = get_database_url()
     logging.debug(f"Database URL: {db_url}")
@@ -166,11 +168,7 @@ def _init_memory_db(db_url):
         connect_args={"check_same_thread": False},
     )
 
-    @event.listens_for(engine, "connect")
-    def set_sqlite_pragma(dbapi_connection, connection_record):
-        cursor = dbapi_connection.cursor()
-        cursor.execute("PRAGMA foreign_keys=ON")
-        cursor.close()
+    _enable_sqlite_foreign_keys(engine)
 
     Base.metadata.create_all(engine)
 
@@ -189,12 +187,7 @@ def _init_file_db(db_url):
     # Check if we need to upgrade
     engine = create_engine(db_url)
 
-    # Enable foreign key enforcement for SQLite
-    @event.listens_for(engine, "connect")
-    def set_sqlite_pragma(dbapi_connection, connection_record):
-        cursor = dbapi_connection.cursor()
-        cursor.execute("PRAGMA foreign_keys=ON")
-        cursor.close()
+    _enable_sqlite_foreign_keys(engine)
 
     conn = engine.connect()
 

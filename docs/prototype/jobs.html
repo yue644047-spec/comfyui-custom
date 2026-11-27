@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>鲸界导演台 · 作业</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0A0C11;
+    color: #E6E9EF;
+    font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", -apple-system, system-ui, sans-serif;
+  }
+  .mono {
+    font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .frame-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .frame-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  iconify-icon { display: inline-flex; align-items: center; }
+</style>
+</head>
+<body class="h-full w-full overflow-hidden">
+<div class="flex h-full w-full overflow-hidden">
+<!-- 左侧固定导航 176px -->
+<aside class="flex h-full w-[176px] shrink-0 flex-col border-r border-white/[0.08] bg-[#0A0C11]">
+<!-- 品牌区 -->
+<a class="flex items-center gap-[8px] px-[12px] py-[16px]" href="overview.html">
+<div class="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[6px] bg-[#E2A33C] text-[#0A0C11]">
+<iconify-icon class="text-[20px]" icon="lucide:clapperboard" stroke-width="1.75"></iconify-icon>
+</div>
+<div class="min-w-0">
+<div class="truncate text-[13px] font-semibold tracking-wide text-[#E6E9EF]">鲸界导演台</div>
+<div class="truncate text-[11px] text-[#8B93A3]">STUDIO / 本地生产线</div>
+</div>
+</a>
+<!-- 导航项 -->
+<nav class="flex flex-1 flex-col gap-[4px] px-[8px] pt-[4px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="overview.html">
+<iconify-icon class="text-[16px]" icon="lucide:folder-kanban" stroke-width="1.75"></iconify-icon>
+<span>项目</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="script.html">
+<iconify-icon class="text-[16px]" icon="lucide:file-text" stroke-width="1.75"></iconify-icon>
+<span>剧本</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="storyboard.html">
+<iconify-icon class="text-[16px]" icon="lucide:layout-template" stroke-width="1.75"></iconify-icon>
+<span>分镜</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="shot.html">
+<iconify-icon class="text-[16px]" icon="lucide:video" stroke-width="1.75"></iconify-icon>
+<span>镜头台</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="assets.html">
+<iconify-icon class="text-[16px]" icon="lucide:package" stroke-width="1.75"></iconify-icon>
+<span>资产</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="three-d.html">
+<iconify-icon class="text-[16px]" icon="lucide:boxes" stroke-width="1.75"></iconify-icon>
+<span>三维</span>
+</a>
+<a class="nav-item relative flex items-center gap-[8px] rounded-[6px] bg-[#171B24] px-[12px] py-[8px] text-[13px] text-[#E6E9EF]" href="jobs.html">
+<span class="nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]"></span>
+<iconify-icon class="text-[16px] text-[#E2A33C]" icon="lucide:list-checks" stroke-width="1.75"></iconify-icon>
+<span>作业</span>
+<span class="mono ml-auto rounded-[6px] bg-[#171B24] px-[4px] text-[11px] leading-[16px] text-[#E2A33C]">2</span>
+</a>
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="deliver.html">
+<iconify-icon class="text-[16px]" icon="lucide:film" stroke-width="1.75"></iconify-icon>
+<span>成片</span>
+</a>
+</nav>
+<!-- 底部设置 -->
+<div class="border-t border-white/[0.08] px-[8px] py-[8px]">
+<a class="nav-item flex items-center gap-[8px] rounded-[6px] px-[12px] py-[8px] text-[13px] text-[#8B93A3] transition-colors hover:bg-[#171B24] hover:text-[#E6E9EF]" href="settings.html">
+<iconify-icon class="text-[16px]" icon="lucide:settings" stroke-width="1.75"></iconify-icon>
+<span>设置</span>
+</a>
+</div>
+</aside>
+<!-- 右侧主区 -->
+<div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+<!-- 顶部条 64px -->
+<header class="flex h-[64px] shrink-0 items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px]">
+<div class="flex items-baseline gap-[8px]">
+<h1 class="text-[20px] font-semibold text-[#E6E9EF]">作业</h1>
+<span class="text-[12px] text-[#8B93A3]">2 个进行中 · 共 14 条</span>
+</div>
+<div class="ml-auto flex items-center gap-[12px]">
+<!-- 分段筛选 -->
+<div class="flex items-center rounded-[6px] border border-white/[0.08] bg-[#12151C] p-[2px]" id="status-filter">
+<button class="seg-btn rounded-[4px] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-filter="all" type="button">全部</button>
+<button class="seg-btn rounded-[4px] bg-[#171B24] px-[12px] py-[6px] text-[12px] text-[#E6E9EF] transition-colors" data-filter="running" type="button">进行中</button>
+<button class="seg-btn rounded-[4px] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-filter="done" type="button">已完成</button>
+<button class="seg-btn rounded-[4px] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-filter="failed" type="button">失败</button>
+</div>
+<!-- 项目下拉 -->
+<div class="relative">
+<button class="flex items-center gap-[8px] rounded-[6px] border border-white/[0.08] bg-[#12151C] px-[12px] py-[8px] text-[13px] text-[#E6E9EF] transition-colors hover:border-white/20" id="project-btn" type="button">
+<span id="project-label">全部项目</span>
+<iconify-icon class="text-[14px] text-[#8B93A3]" icon="lucide:chevron-down" stroke-width="1.75"></iconify-icon>
+</button>
+<div class="absolute right-0 top-[44px] z-30 hidden w-[196px] flex-col gap-[4px] rounded-[6px] border border-white/[0.08] bg-[#171B24] p-[4px]" id="project-menu">
+<button class="proj-option rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#E6E9EF] hover:bg-[#12151C]" data-project="all" type="button">全部项目</button>
+<button class="proj-option rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#8B93A3] hover:bg-[#12151C]" data-project="新凤，从山野来" type="button">新凤，从山野来</button>
+<button class="proj-option rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#8B93A3] hover:bg-[#12151C]" data-project="星桥智能台灯" type="button">星桥智能台灯</button>
+<button class="proj-option rounded-[6px] px-[8px] py-[8px] text-left text-[13px] text-[#8B93A3] hover:bg-[#12151C]" data-project="青岚茶园 秋日采风" type="button">青岚茶园 秋日采风</button>
+</div>
+</div>
+</div>
+</header>
+<!-- 列表滚动区 -->
+<div class="frame-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+<!-- 表头（吸顶） -->
+<div class="sticky top-0 z-10 grid h-[40px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] border-b border-white/[0.08] bg-[#0A0C11] px-[24px] text-[12px] text-[#8B93A3]">
+<span></span>
+<span>作业名</span>
+<span>所属项目</span>
+<span>类型</span>
+<span>进度</span>
+<span class="text-right">耗时</span>
+<span class="text-right">操作</span>
+</div>
+<div id="job-list">
+<!-- 1 正交六视图 -->
+<div class="job-row border-b border-white/[0.08]" data-project="新凤，从山野来" data-status="running">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#E2A33C]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">正交六视图</span>
+<span class="truncate text-[12px] text-[#8B93A3]">新凤，从山野来</span>
+<span class="truncate text-[12px] text-[#8B93A3]">六视图</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<div class="h-[4px] flex-1 overflow-hidden rounded-full bg-[#1E232E]"><div class="h-full rounded-full bg-[#E2A33C]" style="width:62%"></div></div>
+<span class="mono w-[40px] shrink-0 text-right text-[12px] text-[#8B93A3]">62%</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">00:42</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="cancel" type="button">取消</button>
+</div>
+</div>
+</div>
+<!-- 2 效果图（ControlNet） -->
+<div class="job-row border-b border-white/[0.08]" data-project="新凤，从山野来" data-status="running">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#E2A33C]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">效果图（ControlNet）</span>
+<span class="truncate text-[12px] text-[#8B93A3]">新凤，从山野来</span>
+<span class="truncate text-[12px] text-[#8B93A3]">出图</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<div class="h-[4px] flex-1 overflow-hidden rounded-full bg-[#1E232E]"><div class="h-full rounded-full bg-[#E2A33C]" style="width:18%"></div></div>
+<span class="mono w-[40px] shrink-0 text-right text-[12px] text-[#8B93A3]">18%</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">00:11</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="cancel" type="button">取消</button>
+</div>
+</div>
+</div>
+<!-- 3 拆件 -->
+<div class="job-row border-b border-white/[0.08]" data-project="星桥智能台灯" data-status="done">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#57A773]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">拆件</span>
+<span class="truncate text-[12px] text-[#8B93A3]">星桥智能台灯</span>
+<span class="truncate text-[12px] text-[#8B93A3]">拆件</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<span class="text-[12px] text-[#57A773]">已完成</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">01:26</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="open" type="button">打开</button>
+</div>
+</div>
+</div>
+<!-- 4 合成成片 -->
+<div class="job-row border-b border-white/[0.08]" data-project="星桥智能台灯" data-status="done">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#57A773]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">合成成片</span>
+<span class="truncate text-[12px] text-[#8B93A3]">星桥智能台灯</span>
+<span class="truncate text-[12px] text-[#8B93A3]">合成</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<span class="text-[12px] text-[#57A773]">已完成</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">03:12</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="open" type="button">打开</button>
+</div>
+</div>
+</div>
+<!-- 5 剖面生图（失败） -->
+<div class="job-row border-b border-white/[0.08]" data-project="星桥智能台灯" data-status="failed">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#D9615A]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">剖面生图</span>
+<span class="truncate text-[12px] text-[#8B93A3]">星桥智能台灯</span>
+<span class="truncate text-[12px] text-[#8B93A3]">出图</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<span class="text-[12px] text-[#D9615A]">失败</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">00:33</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="retry" type="button">重试</button>
+</div>
+</div>
+<div class="job-error px-[24px] pb-[12px]">
+<p class="pl-[44px] text-[12px] leading-[18px] text-[#8B93A3]">ControlNet 权重缺失：qwen_image_2.1_fun_controlnet_union_bf16.safetensors</p>
+</div>
+</div>
+<!-- 6 白模建模 -->
+<div class="job-row border-b border-white/[0.08]" data-project="青岚茶园 秋日采风" data-status="done">
+<div class="grid h-[56px] grid-cols-[28px_minmax(0,1fr)_170px_110px_220px_90px_100px] items-center gap-[16px] px-[24px]">
+<span class="status-dot h-[8px] w-[8px] rounded-full bg-[#57A773]"></span>
+<span class="truncate text-[13px] text-[#E6E9EF]">白模建模</span>
+<span class="truncate text-[12px] text-[#8B93A3]">青岚茶园 秋日采风</span>
+<span class="truncate text-[12px] text-[#8B93A3]">建模</span>
+<div class="progress-cell flex items-center gap-[12px]">
+<span class="text-[12px] text-[#57A773]">已完成</span>
+</div>
+<span class="mono text-right text-[12px] text-[#8B93A3]">00:58</span>
+<div class="action-cell flex justify-end">
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="open" type="button">打开</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 列表底部 -->
+<div class="flex h-[56px] items-center justify-between px-[24px]">
+<span class="mono text-[12px] text-[#8B93A3]">共 14 条</span>
+<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[13px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="clear-done" type="button">清除已完成</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  /* 侧边导航切换选中态 */
+  var navItems = document.querySelectorAll('.nav-item');
+  for (var i = 0; i < navItems.length; i++) {
+    navItems[i].addEventListener('click', function (event) {
+      var href = this.getAttribute('href');
+      if (href && href !== '#') { return; }
+      event.preventDefault();
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+        navItems[j].classList.add('text-[#8B93A3]');
+        var oldBar = navItems[j].querySelector('.nav-bar');
+        if (oldBar) { oldBar.parentNode.removeChild(oldBar); }
+        var oldIcon = navItems[j].querySelector('iconify-icon');
+        if (oldIcon) { oldIcon.classList.remove('text-[#E2A33C]'); }
+      }
+      this.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      var bar = document.createElement('span');
+      bar.className = 'nav-bar absolute left-0 top-1/2 h-[16px] w-[2px] -translate-y-1/2 rounded-r bg-[#E2A33C]';
+      this.insertBefore(bar, this.firstChild);
+      var icon = this.querySelector('iconify-icon');
+      if (icon) { icon.classList.add('text-[#E2A33C]'); }
+    });
+  }
+
+  /* 筛选与项目下拉 */
+  var listEl = document.getElementById('job-list');
+  var activeFilter = null;
+  var activeProject = 'all';
+  var segBtns = document.querySelectorAll('.seg-btn');
+
+  function applyFilters() {
+    var rows = listEl.querySelectorAll('.job-row');
+    for (var k = 0; k < rows.length; k++) {
+      var row = rows[k];
+      var okStatus = activeFilter === null || row.getAttribute('data-status') === activeFilter;
+      var okProject = activeProject === 'all' || row.getAttribute('data-project') === activeProject;
+      if (okStatus && okProject) {
+        row.classList.remove('hidden');
+      } else {
+        row.classList.add('hidden');
+      }
+    }
+  }
+
+  function setActiveSeg(target) {
+    for (var s = 0; s < segBtns.length; s++) {
+      segBtns[s].classList.remove('bg-[#171B24]', 'text-[#E6E9EF]');
+      segBtns[s].classList.add('text-[#8B93A3]');
+    }
+    target.classList.add('bg-[#171B24]', 'text-[#E6E9EF]');
+    target.classList.remove('text-[#8B93A3]');
+  }
+
+  for (var s2 = 0; s2 < segBtns.length; s2++) {
+    segBtns[s2].addEventListener('click', function () {
+      activeFilter = this.getAttribute('data-filter');
+      setActiveSeg(this);
+      applyFilters();
+    });
+  }
+
+  var projectBtn = document.getElementById('project-btn');
+  var projectMenu = document.getElementById('project-menu');
+  var projectLabel = document.getElementById('project-label');
+  projectBtn.addEventListener('click', function () {
+    projectMenu.classList.toggle('hidden');
+    projectMenu.classList.toggle('flex');
+  });
+  var projOptions = document.querySelectorAll('.proj-option');
+  for (var p = 0; p < projOptions.length; p++) {
+    projOptions[p].addEventListener('click', function () {
+      activeProject = this.getAttribute('data-project');
+      projectLabel.textContent = this.textContent;
+      for (var q = 0; q < projOptions.length; q++) {
+        projOptions[q].classList.remove('text-[#E6E9EF]');
+        projOptions[q].classList.add('text-[#8B93A3]');
+      }
+      this.classList.add('text-[#E6E9EF]');
+      this.classList.remove('text-[#8B93A3]');
+      projectMenu.classList.add('hidden');
+      projectMenu.classList.remove('flex');
+      applyFilters();
+    });
+  }
+  document.addEventListener('click', function (event) {
+    if (!projectBtn.contains(event.target) && !projectMenu.contains(event.target)) {
+      projectMenu.classList.add('hidden');
+      projectMenu.classList.remove('flex');
+    }
+  });
+
+  /* 行操作 */
+  function runningProgressHtml(pct) {
+    return '<div class="h-[4px] flex-1 overflow-hidden rounded-full bg-[#1E232E]">' +
+      '<div class="h-full rounded-full bg-[#E2A33C]" style="width:' + pct + '%"></div></div>' +
+      '<span class="mono w-[40px] shrink-0 text-right text-[12px] text-[#8B93A3]">' + pct + '%</span>';
+  }
+
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-act]') : null;
+    if (!btn) { return; }
+    var act = btn.getAttribute('data-act');
+    var row = btn.closest('.job-row');
+    if (act === 'cancel') {
+      if (row) { row.parentNode.removeChild(row); }
+    } else if (act === 'clear-done') {
+      var doneRows = listEl.querySelectorAll('.job-row[data-status="done"]');
+      for (var d = 0; d < doneRows.length; d++) {
+        doneRows[d].parentNode.removeChild(doneRows[d]);
+      }
+    } else if (act === 'retry') {
+      if (!row) { return; }
+      row.setAttribute('data-status', 'running');
+      var dot = row.querySelector('.status-dot');
+      if (dot) {
+        dot.classList.remove('bg-[#D9615A]');
+        dot.classList.add('bg-[#E2A33C]');
+      }
+      var progress = row.querySelector('.progress-cell');
+      if (progress) { progress.innerHTML = runningProgressHtml(4); }
+      var action = row.querySelector('.action-cell');
+      if (action) {
+        action.innerHTML = '<button class="rounded-[6px] border border-white/[0.08] px-[12px] py-[6px] text-[12px] text-[#8B93A3] transition-colors hover:text-[#E6E9EF]" data-act="cancel" type="button">取消</button>';
+      }
+      var err = row.querySelector('.job-error');
+      if (err) { err.parentNode.removeChild(err); }
+      applyFilters();
+    }
+  });
+</script>
+</body>
+</html>
